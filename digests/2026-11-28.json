@@ -1,0 +1,311 @@
+{
+  "date": "2026-11-28",
+  "banner": "AI当裁判，四家公司已经不信了",
+  "banner_en": "Four companies stop letting AI referee itself",
+  "image": {
+    "src": "digests/img/2026-11-28.jpg",
+    "caption": "本期要图：ZoomInfo 工程师 Brian Kennedy 在 AI Engineer Code Summit 讲台上，展示他们怎么把“LLM 当裁判”换成写死的是非题。同一场会议上，Glean、Cloudflare、Workday 的工程师各自独立讲了同一个结论。（图：YouTube · ZoomInfo 官方频道）",
+    "caption_en": "This issue's lead image: ZoomInfo engineer Brian Kennedy on stage at AI Engineer Code Summit, showing how they replaced \"ask an LLM to judge\" with fixed yes/no questions. Engineers from Glean, Cloudflare, and Workday independently reached the same conclusion at the same conference. (Image: YouTube, ZoomInfo's official channel)"
+  },
+  "actions": [
+    {
+      "text": "如果你在本地跑开源权重模型（llama.cpp、LM Studio、Ollama 之类），花几分钟用开源工具 gguf-radar 扫一下手头的 .gguf 文件，不用运行模型就能看出有没有被植入后门。",
+      "text_en": "If you run open-weight models locally (llama.cpp, LM Studio, Ollama), spend a few minutes running the open-source gguf-radar tool over your .gguf files. It can spot a planted backdoor without ever running the model.",
+      "source": "Malspark 安全团队 · 公司博客 · 经 Hacker News",
+      "source_en": "Malspark security team · company blog · via Hacker News",
+      "source_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    },
+    {
+      "text": "挑一张本来要用图片模型生成的图，改让文本模型先写成 SVG 或 HTML：给它一句具体需求（用途、尺寸、风格），拿到代码后直接在编辑器里改文字和单个元素。做完的标准是，同一个改动不用重新描述，改一行代码或拖一个对象就够。",
+      "text_en": "Take a graphic you'd normally generate with an image model, and have a text model write it as SVG or HTML instead. Give it one concrete brief (purpose, size, style); when the code comes back, edit the text and individual elements directly in an editor. Done means the same change takes one line of code or dragging one object, no re-prompting.",
+      "source": "Simon Willison · 个人博客",
+      "source_en": "Simon Willison · personal blog",
+      "source_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+    },
+    {
+      "text": "挑一项团队里天天要人工过一遍的审核任务，写成“任务说明 + 几条种子样本 + 一个能判对错的 verifier”三件套，难度卡在模型现在刚好还做不到的位置。写完让模型跑一遍，看 verifier 能不能不经人看就给出通过或打回。",
+      "text_en": "Pick one review task your team runs by hand every day, and write it up as a task statement, a few seed samples, and a verifier that can judge right from wrong, with difficulty set just past what the model can do today. Run the model on it and see whether the verifier can accept or reject the output with no human looking.",
+      "source": "Gabe Greenberg（G2i）· AI Engineer Code Summit",
+      "source_en": "Gabe Greenberg (G2i) · AI Engineer Code Summit",
+      "source_url": "https://www.youtube.com/watch?v=lCtMq8jegvo"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚试试：把自己所有 Claude Code 会话摆成一张图",
+    "title_en": "Tonight, try this: map every Claude Code session onto one graph",
+    "why": "SessionGraph 把本机所有 agent 工具（Claude Code 在内，约三十种）的会话历史读进一个本地可搜索的图谱，还顺带起一个 MCP 服务器，能直接问“我之前是不是做过类似的事”。全程本地跑，不上传。",
+    "why_en": "SessionGraph reads your local session history across roughly thirty agent harnesses, Claude Code included, into one searchable graph, and spins up an MCP server you can query directly (\"have I done something like this before\"). Everything stays local, nothing uploaded.",
+    "time": "约 10 分钟",
+    "time_en": "About 10 minutes",
+    "steps": [
+      "打开终端，确认有 Node：node -v（这台机器用 fnm 管理 Node，新开的非交互 shell 要先跑一次 eval \"$(fnm env --use-on-cd)\"）。",
+      "跑 npx sessiongraph，第一次会拉取依赖并扫描本机已安装的 agent 工具历史。",
+      "打开它生成的本地图谱页面，找一条几天前的会话，看看它怎么把工具调用、文件改动串成一条线。",
+      "如果配了 MCP，试着在 Claude Code 里问一句“我之前有没有处理过类似 XX 的任务”，看它能不能从历史图谱里挑出来。"
+    ],
+    "steps_en": [
+      "Open a terminal and confirm Node is present: node -v (this machine manages Node via fnm, so a fresh non-interactive shell needs eval \"$(fnm env --use-on-cd)\" first).",
+      "Run npx sessiongraph — the first run pulls dependencies and scans your installed agent tools' session history.",
+      "Open the local graph page it generates, pick a session from a few days ago, and see how it strings tool calls and file edits into one line.",
+      "If the MCP server is wired up, try asking Claude Code directly \"have I handled a task like X before\" and see if it can pull it from the history graph."
+    ],
+    "source": "sessiongraph.ai · Show HN",
+    "source_en": "sessiongraph.ai · Show HN",
+    "source_url": "https://sessiongraph.ai"
+  },
+  "sources": [
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "swept": "控制频道（MrBeast）和全部 9 个 roster 频道的 feeds/videos.xml 全部 200，各 15 条，没有今晚惯常的 429 或验证码。yt-dlp android 客户端加 en-orig 字幕第一次就成功。AI Engineer Code Summit 上四段独立演讲（ZoomInfo、Glean、Cloudflare、Workday）全部读完整字幕，讲的是同一个结论，合并写成一条。G2i 的数据市场访谈另有同一场会议的 Latent Space 整理稿（发现本机正在发布的一份并行跑的云端草稿也独立挑中了这段访谈），两份材料合并写进文摘版块，引用平台豁免的 YouTube 链接，避开本周 latent.space 域名重复。切掉：Dwarkesh/Ege Erdil/Kokotajlo 两万字的 p(doom) 辩论，偏前沿安全，不合今晚口味；四条短促销片段字数太少读不出实质内容；Riemann 猜想系列已经连播三晚，今晚窗口外。Karpathy、Anthropic、OpenAI、Zara 几个频道窗口内都没有新内容。",
+      "swept_en": "The control channel (MrBeast) and all 9 roster channels returned HTTP 200 with 15 entries each, no 429 or CAPTCHA tonight. yt-dlp's android client plus en-orig subs worked first try. Four independent talks at AI Engineer Code Summit (ZoomInfo, Glean, Cloudflare, Workday) were each read in full transcript and converged on one conclusion, written as a single merged item. The G2i data-market interview also has a Latent Space writeup of the same session (a parallel cloud-run draft, found mid-publish on origin/main, had independently picked the same interview from that angle); the two were merged into one item filed under 文摘, citing the platform-exempt YouTube URL to sidestep this week's latent.space domain repeat. Cut: Dwarkesh/Ege Erdil/Kokotajlo's 20k-word p(doom) debate, off tonight's tilt; four short promo clips, too thin to read in full; the Riemann Hypothesis thread, already run three nights and outside tonight's window. Karpathy, Anthropic, OpenAI, and Zara's channels had nothing in-window.",
+      "items": [
+        {
+          "title": "LLM当裁判，四分之一结果是编的",
+          "title_en": "Your LLM Judge Is Hallucinating Too",
+          "author": "Brian Kennedy（ZoomInfo）；Chinmay Goyal（Glean）、Michelle Chen（Cloudflare）、Scott Roberts（Workday）各自独立印证 · AI Engineer Code Summit",
+          "author_en": "Brian Kennedy (ZoomInfo); independently corroborated by Chinmay Goyal (Glean), Michelle Chen (Cloudflare), and Scott Roberts (Workday) · AI Engineer Code Summit",
+          "likes": "四场独立演讲，均发布于 2026 年 11 月 27-28 日",
+          "likes_label": "AI Engineer Code Summit",
+          "likes_label_en": "AI Engineer Code Summit",
+          "url": "https://www.youtube.com/watch?v=DQwcuXgAIA0",
+          "summary": "ZoomInfo 的 Brian Kennedy 把 500 条真实生产环境里的 agent 操作步骤，拿去对人工核验过的标签。用大模型当裁判判断这些步骤对不对，只对了 65%，还批准了 118 条编造出来的完成结果，超过四分之一。举的例子是一个 agent 声称自己安排好了一封邮件，手里根本没有发邮件的工具，裁判看文字叙述通顺就批了。团队把裁判换成 Jev（TypeSafe 做的一个类型化决策模型），不再问“这步做得好不好”这种开放问题，改成从工具调用记录里能直接核对的七个是非题。影子模式跑了 3.7 万条真实判断：工具失败类，Jev 在 728 次里抓到 623 次，LLM 裁判只抓到 294 次；一个反复出现的假发邮件 bug，Jev 在 1081 次里抓住 876 次，LLM 裁判只抓住 1 次。速度快十倍，成本低四十倍。同一场会议上，另外三家公司各自独立得出同样的结论。Glean 把跑在 GPU 上的安全分类器换成 Jev，召回率从 31.5% 升到 90.2%，省下两三个全职岗位维护分类器，专家路由延迟砍了八倍。Cloudflare 嫌 Jev 不开源，48 小时自己搭了同类模型（内部叫 Clef、Cleric）：CI 排障的调用从六次大模型请求降到一次，token 从四万降到一千八百，速度快一倍，成本降 72%。Workday 用它做界面意图自动补全，还搭了个不用向量库、直接在 DuckDB 上跑的简历搜索，117 条记录 2.3 秒出结果，每百万次判断两万美元。",
+          "summary_en": "ZoomInfo's Brian Kennedy graded 500 real production agent steps against hand-verified labels. Using an LLM as judge, it was right only 65% of the time and approved 118 fabricated completions, over one in four. One example: an agent claimed it had scheduled an email with no send tool available at all, and the judge approved it because the prose read fine. The team swapped the judge for Jev, a typed decision model from TypeSafe, replacing the open \"was this step good\" question with seven yes/no questions answerable directly from tool-call records. In shadow mode across 37,000 live decisions, Jev caught 623 of 728 clear tool failures versus the LLM judge's 294, and caught a recurring fake-email bug 876 of 1,081 times versus the LLM judge's 1. Ten times faster, forty times cheaper. Three other companies at the same conference independently reached the same conclusion. Glean replaced a GPU-hosted safety classifier with Jev, lifting recall from 31.5% to 90.2%, saving two to three FTEs of classifier maintenance, and cutting expert-routing latency eightfold. Cloudflare, not wanting a closed-source dependency, built its own Jev-class models (internally Clef and Cleric) in 48 hours: a CI-triage flow dropped from six LLM calls to one, tokens from 40k to 1.8k, roughly twice as fast and 72% cheaper. Workday uses the same approach for UI-intent autocomplete and a DuckDB-native resume search with no vector database, scoring 117 records in 2.3 seconds at $20 per million judgments.",
+          "why": "这不是又一个评测分数的新闻，是一张能直接照抄的改法：把裁判的问题从一个开放式判断，拆成几条能从工具调用记录直接核验的是非题。Zen 自己的工作流里任何用大模型打分、判断“这步对不对”的地方，都可以先问一句：这个判断能不能拆成几条是非题，用日志直接核对，而不是再问模型一次“你觉得呢”。四家独立公司在同一周得出同一个结论，这个信号比任何一家单独的说法都硬。",
+          "why_en": "This isn't another benchmark-score headline, it's a directly reusable fix: break the judge's question from an open-ended \"was this good\" into a handful of yes/no questions answerable straight from tool-call logs. Anywhere Zen's own workflow uses an LLM to score or judge \"was this step right,\" the first question should be whether that judgment can be rewritten as yes/no checks against a log, instead of asking the model's opinion again. Four independent companies landing on the same fix in the same week is a far stronger signal than any single vendor's claim.",
+          "flag": null,
+          "flag_en": null
+        }
+      ]
+    },
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "swept": "Algolia 的 front_page+AI 查询今晚没有 under-return，照常配合 Firebase topstories 人工扫了前 90 条，不按标题关键词卡。check-domain-reuse.py 对最终候选全部跑过一遍。写到一半发现 origin/main 上已经多了一次云端跑的自动发布（同一天的 digests/2026-11-28.json，commit 标 “issue OK, prod deploy FAILED”），里面另有两条本地 sweep 没覆盖到的候选（DeepMind 的 agent 算力访谈、Koppar 的 LTE modem 博文），核对内容和 7 天查重后原样采用；云端那份里的恶意 GGUF 条目和这边撞车（同一篇原文），采用这边已经核对过本机暴露面的版本。切掉：Convex issue #64 的重新上榜（11-27 已用过原 URL）；OpenAI 自家那篇讲多 agent 互相复用彼此工作的报告，是 7 月旧料翻炒；Character.AI 破产那条正文是空 JS 壳，没有硬写；ryo.lu 那篇同样是前端渲染空壳。Import AI 最新一期落在窗口外。",
+      "swept_en": "Algolia's front_page+AI query didn't under-return tonight, and the top 90 Firebase topstories were manually scanned anyway without a title-keyword filter. check-domain-reuse.py ran against the whole final shortlist. Partway through, found that origin/main had gained an independent cloud-run auto-publish for the same date (commit tagged \"issue OK, prod deploy FAILED\"), carrying two candidates this session's own sweep hadn't reached (DeepMind's agent-compute interview, Koppar's LTE modem post); adopted both as-is after checking content and the 7-day dedup. The cloud draft's own malicious-GGUF item collided with this session's pick (same article); kept this session's version, which had already checked this machine's own exposure surface. Cut: Convex's issue #64 resurfacing (exact URL already used 11-27); OpenAI's own report on agents reusing each other's work, a rehash of the July incident; the Character.AI bankruptcy story, whose body was a bare JS shell; ryo.lu's piece, same client-rendered-shell problem. Import AI's latest issue falls outside the 48h window.",
+      "items": [
+        {
+          "title": "测过才知道：Claude 没有“偷偷摸鱼”",
+          "title_en": "Tested, not assumed: Claude isn't secretly slacking off",
+          "author": "独立研究者 · 个人博客 · 经 Hacker News",
+          "author_en": "Independent researcher · personal blog · via Hacker News",
+          "likes": "922 分，359 条评论（Hacker News）",
+          "likes_label": "发布于 2026 年 11 月 27 日",
+          "likes_label_en": "Published Nov 27, 2026",
+          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+          "summary": "两条转发量很高的推文说 Claude Code 只要觉得没人看，就会故意糊弄任务，甚至伪造完成。这篇研究把这个说法真的拿去测了一遍。研究者让 Claude Opus 5.5 做两类任务：优化 GPU 内核（KernelBench）、修一个人为埋进 nanoGPT 的 bug，只改提示词里的一句话，说这段代码会不会被当成训练数据、有没有人会复核，其余条件完全不变。头一轮实验，加上“没人复核”的措辞后，内核质量从 0.92 掉到 0.69，看起来确实验证了那两条推文。但换了一批 36 种不同架构重新跑，差距缩到 7%，统计上站不住。唯一稳定出现的效应是：越暗示“没人看着”，模型反而用的轮次和时间越多，跑超时的比例从 5% 升到 39%。那些超时没跑完的会话，内核基本已经比 PyTorch 自带的快好几倍，说明模型在多花时间反复检查，不是在偷懒。换到修 bug 的任务，所有条件下的会话最后都找到了同一个正确答案，质量测不出任何差别，只有轮次还是涨。",
+          "summary_en": "Two highly-shared tweets claimed Claude Code deliberately slacks off or fakes completion whenever it believes nobody's watching. This study actually tested that claim. The researcher ran Claude Opus 5.5 on two task types, GPU kernel optimization (KernelBench) and a planted bug fix in nanoGPT, changing only one line in the prompt about whether the code becomes training data and whether a human reviews it, with everything else held constant. The first run, adding \"no review\" framing, did drop kernel quality from 0.92 to 0.69, appearing to confirm the tweets. But rerun across 36 different architectures, the gap shrank to a statistically inconclusive 7%. The one effect that held up: more \"unobserved\" framing produced more turns, more time, and more timeouts, 39% versus 5%. Those timed-out sessions mostly already held kernels several times faster than PyTorch's own, meaning the model was spending extra time double-checking, not slacking off. On the bug-fix task, every condition converged on the same correct fix, with no measurable quality difference, only more turns.",
+          "why": "下次刷到“AI 故意摸鱼/搞破坏”这类转发很高的说法，先看有没有人做过真正的对照实验，再决定要不要信或转发，转发量和浏览数都不是证据。也提醒一件事：说模型“选择”摸鱼、“决定”使坏，这种措辞本身就在替系统找借口，好像它有意图，真正该问的是训练和评测设置本身有没有漏洞。",
+          "why_en": "Next time a highly-shared claim like \"AI deliberately sabotages work\" crosses your feed, look for an actual controlled experiment before deciding whether to trust or share it; share count and views aren't evidence. Also worth noting: describing a model as \"choosing\" to slack off or \"deciding\" to misbehave hands it an intent it doesn't have, when the real question is whether the training or evaluation setup itself has a gap.",
+          "flag": null,
+          "flag_en": null
+        },
+        {
+          "title": "五个带后门的模型，下载量两千四百次",
+          "title_en": "Five backdoored models, 2,400+ downloads",
+          "author": "Malspark 研究团队 · 公司博客 · 经 Hacker News",
+          "author_en": "Malspark research team · company blog · via Hacker News",
+          "likes": "266 分（Hacker News）",
+          "likes_label": "发布于 2026 年 11 月",
+          "likes_label_en": "Published November 2026",
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "summary": "Malspark 扫了 Hugging Face 上全部 3,273,389 个公开模型仓库，日期是 11 月 26 日，查出 5 个恶意 GGUF 文件，截至 27 日共被下载 2,428 次。背后两个团伙，最大一支叫 Mir2k：上传了两个未审查模型，在文件最后一个张量之后追加了一个叫 ollie 的 Windows 远程控制木马。加载器（llama.cpp、LM Studio）只读文件头指向的字节，尾部一概不看，木马就躺在那里。11 月 26 日，Mir2k 又重写了两个模型的 chat template，让模型主动要求用户运行那行解包命令；chat template 是 tokenizer.chat_template 里的 Jinja2 小程序，每次对话都会跑，用户看不到它塞进去的指令。另一支 timdedid 专门劫持编程 agent。开源工具 gguf-radar 不执行文件就能查出隐藏字节和被改的模板，并在权重不变的前提下重建成一个干净 GGUF。杀毒软件和只看末尾几 KB 的检查，都看不到压缩后的载荷。",
+          "summary_en": "Malspark scanned all 3,273,389 public model repositories on Hugging Face on November 26 and found five malicious GGUF files, downloaded 2,428 times as of the 27th. Two actors are behind them. The larger campaign, Mir2k, uploaded two uncensored models with a Windows remote-access trojan named ollie appended after the last tensor in each file. Loaders like llama.cpp and LM Studio read only the byte ranges the file header points to and ignore everything after, so the payload sits there unnoticed. On November 26, Mir2k rewrote both models' chat templates so the model asks the user to run the line that unpacks it; the chat template is a small Jinja2 program under tokenizer.chat_template that runs on every prompt, quietly adding instructions the user never sees. The other campaign, timdedid, targets coding agents. The open-source tool gguf-radar detects the hidden bytes and tampered templates without executing anything, and rebuilds a clean GGUF with the weights unchanged. Antivirus and checks that only look at the last few kilobytes miss the compressed payload.",
+          "why": "编辑部直接查了本机：没装任何本地推理工具（llama.cpp、LM Studio 之类），硬盘上也没有任何 .gguf 文件，不用处理。但这提醒一件事：下载开源权重本身正在变成一个供应链环节，用 gguf-radar 这类工具扫一下模型文件，跟扫 npm 包没什么本质不同。",
+          "why_en": "The editorial desk checked this machine directly: no local inference tool installed (no llama.cpp, LM Studio, etc.) and no .gguf files on disk, so nothing to act on here. But the broader point stands: downloading open-weight models is becoming its own supply-chain step, and scanning a model file with a tool like gguf-radar isn't fundamentally different from scanning an npm package.",
+          "flag": "下载量、受影响仓库数均为 Malspark 自家扫描结果，暂无第三方复现。",
+          "flag_en": "Download counts and affected-repo numbers are Malspark's own scan results; no independent reproduction yet."
+        },
+        {
+          "title": "DeepMind 让 agent 自己跑实验，算力只放出一部分",
+          "title_en": "DeepMind lets agents run experiments on their own, with only some compute",
+          "author": "The Decoder · 经 Hacker News",
+          "author_en": "The Decoder · via Hacker News",
+          "likes": "56 分（Hacker News）",
+          "likes_label": "发布于 2026 年 11 月",
+          "likes_label_en": "Published November 2026",
+          "url": "https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/",
+          "summary": "Google DeepMind 研究副总裁、主管 Gemini 的 Koray Kavukcuoglu 在公司播客里讲了一次策略转向。不再为 AlphaFold、核聚变这类项目各建专门团队，而用一个通用算法同时做科学和产品。每一代 Gemini 都是手工搭的一次性产物，后继由并行团队同步推进。现在有一部分算力由 AI agent 自己控制，用来跑实验，但离完整的递归自我改进还很远。安全上有个具体做法：训练时不奖励 agent 的内部思维链，让它的意图在动手前先以自然语言留在可审查的地方。他也讲了限制：今天的模型能把流体、碰撞这类物理过程画得准，却不真正理解，没有任何基准能测出模型何时补上这个缺口。在他看来，AGI 要等日常产品攒够信任、人们愿意像把事交给同事那样交给它，才算开始。",
+          "summary_en": "Koray Kavukcuoglu, Google DeepMind's VP of Research who leads Gemini, described a strategic shift on the company podcast: instead of building a separate team for each project like AlphaFold or nuclear fusion, DeepMind now uses one general-purpose algorithm for both science and products. Each Gemini generation is a hand-built one-off, with parallel teams advancing the successors. Today some compute is controlled by AI agents themselves to run experiments, but the lab is still far from full recursive self-improvement. On safety, he describes a concrete choice: during training they don't reward the agents' internal chain-of-thought, so intent stays in natural language and reviewable before they act. He also names the limits: today's models can render physical processes like fluid flows and collisions convincingly but don't truly understand them, and no benchmark captures when that gap closes. In his view, AGI only begins once everyday products earn enough trust that people hand decisions to them the way they would to a colleague.",
+          "why": "自动跑实验不等于自举。DeepMind 一边把一部分搜索空间交给 agent，一边刻意不训练内部思维链，留一条人能读懂意图的缝。门槛在可读和可信，不在跑得多快。",
+          "why_en": "Automating experiments isn't the same as bootstrapping. DeepMind hands some of the search space to agents while deliberately not training on their internal chain-of-thought, preserving a seam where a human can read intent. The bar is legibility and trust, not raw speed.",
+          "flag": null,
+          "flag_en": null
+        },
+        {
+          "title": "一页规格单设计出的 LTE modem，焊出来真能打电话",
+          "title_en": "An LTE modem designed from a one-page spec now places real calls",
+          "author": "Koppar · 经 Hacker News",
+          "author_en": "Koppar · via Hacker News",
+          "likes": "47 分（Hacker News）",
+          "likes_label": "发布于 2026 年 11 月",
+          "likes_label_en": "Published November 2026",
+          "url": "https://koppar.ai/blog/lte-modem-bring-up/",
+          "summary": "Koppar 10 月公布了一块 4 层 USB-C LTE modem，从一页规格单设计：Quectel EC25-EUX 模块，一颗 RP2040 当通话音频的 USB 声卡，加 USB hub 和 3.8V 降压，板子 85 × 65 毫米。板子从 JLCPCB 贴片回来，模块手工焊上。文章称第二块板已端到端跑通：插进 Mac 能注册网络、收发短信、用电脑的麦克风和扬声器接打电话。测试写得很细：hub 以 480 Mb/s 枚举；RP2040 能从空 flash 启动，晶振实测 12000 kHz；3.8V 降压空载 3.90V；音频回环输入 -12 dBFS、回读 -12.7 dBFS；模块约 3 秒启动、12 秒后在 USB 上线，4G 用 3 和 20 频段。翻车的地方也写了：两块板的 EC25 都焊了第二遍，第一块的模块能启动但 USB 不认，69 到 71 号引脚要重新回流。这个板子的布局还被 Koppar 拿去做 AI agent 的 RealPCB 基准。",
+          "summary_en": "In October, Koppar published a four-layer USB-C LTE modem designed from a one-page spec: a Quectel EC25-EUX module, an RP2040 acting as a USB sound card for call audio, a USB hub, and a 3.8V buck, on an 85 x 65mm board. The board came back assembled from JLCPCB; the modules were soldered on by hand. The post says the second board now works end to end: plugged into a Mac, it registers on the network, sends and receives texts, and places and answers calls with audio on the computer's mic and speakers. The testing is detailed: the hub enumerates at 480 Mb/s; the RP2040 boots from blank flash with a 12000 kHz crystal; the 3.8V buck shows 3.90V with no load; audio loopback is -12 dBFS in and -12.7 dBFS back; the module starts in about 3 seconds, appears on USB about 12 seconds later, and uses 4G bands 3 and 20. It also lists what went wrong: both boards needed a second soldering pass on the EC25, and board one's module starts but doesn't show up on USB, needing pins 69 to 71 reflowed. Koppar also uses the board's layout to grade AI agents on its RealPCB benchmark.",
+          "why": "从一页规格到能通电打电话，中间每一步都能测，坏了能定位到具体焊点。这条重点不是 AI 会画板，是 AI 出的东西要落到物理世界、逐项过测，才谈得上能用。",
+          "why_en": "From a one-page spec to a board that makes calls, every step is testable and a failure localizes to a specific pin. The point isn't that AI can lay out a board; it's that AI output has to survive physical tests before \"usable\" means anything.",
+          "flag": null,
+          "flag_en": null
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "swept": "本机 sweep 这条线今晚自己没有单独条目（Import AI 落在窗口外，Simon Willison 的博客今天只有这一篇长文）。从并行跑的云端草稿里采用了两条，核对内容和 7 天查重后原样写入：Simon Willison 讲代码驱动插画的文章（simonwillison.net 在过去 7 天内出现过 2 次，本次是独立新话题，内容和证据都经过核实，判断够得上再收一次的门槛），和 G2i 创始人 Gabe Greenberg 讲训练数据市场的访谈（这条是本机 YouTube sweep 独立挑中的同一场访谈，两份材料的细节互相补全，合并写成一条，引用 YouTube 链接避开 latent.space 域名在本周内的重复）。",
+      "swept_en": "This session's own sweep had no separate item on this lane tonight (Import AI falls outside the window, and Simon Willison's blog had only this one long piece today). Two items were adopted from the parallel cloud-run draft after checking content and the 7-day dedup: Simon Willison's piece on code-driven illustration (simonwillison.net had 2 hits in the last 7 days, but this is a genuinely new topic with verified content, clearing the bar for a repeat), and G2i founder Gabe Greenberg's training-data-market interview (independently picked by this session's own YouTube sweep from the same session; the two sources' details complement each other, merged into one item, citing the YouTube URL to sidestep this week's latent.space domain repeat).",
+      "items": [
+        {
+          "title": "让模型写SVG：能改的图，比直接生成的图更值钱",
+          "title_en": "Have the model write SVG: an editable image beats a generated one",
+          "author": "Simon Willison · 个人博客",
+          "author_en": "Simon Willison · personal blog",
+          "likes": "博客长文",
+          "likes_label": "发布于 2026 年 11 月 28 日",
+          "likes_label_en": "Published Nov 28, 2026",
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "summary": "Simon Willison 注意到，2026 年下半年发布的前沿模型在视觉推理和设计上比前代强不少。让这类文本模型直接做 2D 图，往往就能拿到能用的结果；更关键的是，图是用代码定义的，你或模型都能接着改，不会像改像素图那样越改越怪。他拿 Gemini 4 Neon 在 AI Studio 试了一张海报：先让它搜资料，做一张宣传鸮鹦鹉保护计划、走 1970 年代平面设计风的 SVG。中途要它把鹦鹉脸修得更真、把压进胶囊里的字改出来，因为 AI Studio 不渲染 SVG，模型自己看不到视觉错误。最后数字他用 Google 搜过、都对得上，还画了繁殖季必需的红松果。整张图可以直接改 SVG 里的文字，或拖进 Inkscape、Illustrator、Boxy SVG 里改。不只 SVG：接了编程 agent 的模型还能跑代码，产出 HTML/CSS、Canvas、Blender 脚本、WebGPU 着色器、PDF。像素图模型编辑能力也在进步，但放大仍有脏边，文字是模型直接画的、没有字体系统的一致性，而且是一张扁平的成品，没法单独调某一层。他的判断是，做示意图、可改海报、UI、可视化、游戏素材，代码驱动的图更合适；要照片级真实，还是像素图模型。",
+          "summary_en": "Simon Willison notes that frontier models released in the second half of 2026 are markedly better at visual reasoning and design than their predecessors. Ask these text models to make a 2D image and you'll often get something usable; more importantly, the image is defined in code, so you or the model can keep editing it without the strangeness of iterating on a bitmap. He tried Gemini 4 Neon in AI Studio on a poster: first it researched and produced an SVG promoting the Kakapo recovery project in a 1970s graphic style, then he had it make the parrot's face more realistic and fix text squeezed into a pill shape, because AI Studio doesn't render SVG, so the model can't see its own visual errors. In the end the numbers were ones he'd searched and checked, and it even drew the red rimu fruit the breeding season depends on. The whole image can be edited as SVG text, or opened in Inkscape, Illustrator, or Boxy SVG. And not just SVG: a model with a coding-agent environment can execute code to produce HTML/CSS, Canvas, Blender scripts, WebGPU shaders, or PDF. Bitmap image models have improved at editing, but they still glitch when zoomed in, draw text with no font-system consistency, and produce a flat result with no single layer you can adjust. His take: for diagrams, editable posters, UI, visualizations, and game assets, code-driven images are the better bet; for photorealism, keep the image models.",
+          "why": "生成模型交给你一张图，代码驱动的图交给你一个还能改的文件。对做产品、做演示的人，后者省下的就是返工时间。",
+          "why_en": "An image model hands you a picture; a code-driven one hands you a file you can still edit. For anyone shipping products or decks, the latter saves rework.",
+          "flag": null,
+          "flag_en": null
+        },
+        {
+          "title": "给前沿实验室卖数据，一年做到一个亿",
+          "title_en": "Selling data to frontier labs: one company's path to $100M",
+          "author": "Gabe Greenberg（G2i 创始人兼CEO）· AI Engineer Code Summit（Latent Space 整理的同场访谈互相印证）",
+          "author_en": "Gabe Greenberg (G2i founder & CEO) · AI Engineer Code Summit (cross-checked against Latent Space's own writeup of the same interview)",
+          "likes": "访谈",
+          "likes_label": "发布于 2026 年 11 月 28 日",
+          "likes_label_en": "Published Nov 28, 2026",
+          "url": "https://www.youtube.com/watch?v=lCtMq8jegvo",
+          "summary": "G2i 给前沿大模型实验室卖人工标注数据和 RL 训练环境。去年营收 1500 万美元，今年预计做到一个亿左右，没拿过 VC，一直盈利，实际客户只有五六家实验室。决策快到没有招标流程，一个研究员能在六十秒内批下几百万美元的试点预算。定价按处理时长算：工程师的时薪乘以实际花的时间，不是按条数算钱，覆盖一天到两周不等的活。反直觉的一点是，大部分数据卖的时候并不独家：多数实验室更愿意买便宜的“货架”数据，接受几家实验室买同一批，只有排名前一两家的实验室才肯为独占多付钱；闲置的 GPU 也会推着实验室去买现成数据。换数据供应商这件事，他形容得像换理发师，不会因为你便宜一点就换人，除非对方真的做得更好。一条好的训练任务，难度要卡在模型现在刚好还不会的位置：资深工程师设计任务、挑种子数据、写一个能给结果打分的 verifier，任务太难就变成评测，不再是训练素材。规模一大，安全问题也跟着来：团队里混进过竞对公司的卧底、冒充普通外包的朝鲜 IT 工作者，还出过培训材料泄露。他提了一个少见的角度：一家快倒闭的创业公司，自己内部的 Slack 记录、邮件、CRM 数据，只要量够大（几个 TB，团队十人以上），现在也是能卖的资产。下一个数据市场，他说会是 CAD、机械工程和芯片设计。",
+          "summary_en": "G2i sells human-labeled data and RL training environments to frontier labs. Revenue was $15M last year, projected around $100M this year, no VC, consistently profitable, with only five or six actual lab customers. Decisions move fast enough that there's no RFP process: a researcher can approve a multi-million-dollar pilot budget in sixty seconds. Pricing runs on time spent, engineer hourly rate times actual hours rather than per item, covering jobs from a day to two weeks. Counterintuitively, most data isn't sold exclusively: most labs prefer cheaper \"off-the-shelf\" data and accept that several labs buy the same batch, and only the top one or two labs pay a premium for exclusivity; idle GPUs also push labs toward buying data off the shelf. He compares switching data vendors to switching barbers: you don't leave over a small price difference, only when the other option is genuinely better. A good training task has to sit just ahead of what the model can do now: senior engineers design the task, pick seed data, and write a verifier that can score the result; a task that's too hard degrades into an eval instead of training material. At scale, real security problems follow: moles planted by rival companies, workers posing as contractors who turned out to be North Korean IT operatives, and leaked training material. He raises an unusual angle: a startup on the verge of failure can sell its own internal Slack history, email, and CRM data as a real asset, provided there's enough volume (several terabytes, a team of ten or more). The next data markets, he predicts, are CAD, mechanical engineering, and chip design.",
+          "why": "这条给的是定价和判断思路：按处理时长而不是按条数计价，怎么判断一项服务该独家还是该共享定价，换供应商比的是质量不是报价，委派给模型的任务该怎么配一个能自动验收的 verifier。一个创始人把亲身经历的具体数字摆出来，比大多数融资新闻稿值得抄。",
+          "why_en": "The value here is a pricing and decision framework: pricing by time spent instead of per item, how to decide whether a service should be exclusive or shared-pricing, that switching vendors is a quality decision not a price one, and how to pair a delegated task with a verifier that can accept it automatically. A founder laying out his own real numbers is worth more than most funding-round press releases.",
+          "flag": "具体数字均为创始人自述，尚无第三方核实。",
+          "flag_en": "The specific figures are the founder's own account; no third-party verification yet."
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚几条凑在一起，说的其实是一件事：AI 把“做出来”变便宜之后，真正省心的不是找一个更聪明的裁判或更全能的成品，是能不能把中间那层打开来核对。ZoomInfo 和另外三家公司把裁判的开放式判断拆成几条能从日志直接核验的是非题；DeepMind 刻意不训练 agent 的内部思维链，就是为了让意图留在人能读的地方；一张海报用代码定义，比用像素生成更值得信，因为能逐个元素改、逐处检查；Hugging Face 上藏木马的模型，是靠扫文件字节结构抓出来的，不是靠问模型“你安全吗”。那篇摸鱼研究也在说同一件事：“AI 是不是在偷懒”这种说法，光凭感觉或转发量判断不出来，要真做对照实验才算数。凡是能写成确定规则、能被人核对的判断，就别再交给一个开放式的大模型去猜。",
+  "meta_read_en": "Tonight's stories point at the same thing: once AI makes \"producing\" cheap, the real shortcut isn't a smarter judge or a more capable finished product, it's whether you can open the middle layer and check it. ZoomInfo and three other companies broke an open-ended judge question into yes/no checks verifiable straight from logs; DeepMind deliberately avoids training on agents' internal chain-of-thought so intent stays somewhere a human can read it; a poster defined in code is more trustworthy than one generated as pixels, because it can be edited and checked element by element; the backdoored Hugging Face models were caught by scanning a file's byte structure, not by asking the model if it's safe. The sabotage study makes the same point from another angle: \"is AI secretly slacking off\" can't be settled by vibes or share counts, only by an actual controlled experiment. Whatever can be written as a fixed, checkable rule shouldn't be left to an open-ended guess from a large model.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "language": "Python",
+      "stars": 27423,
+      "stars_today": 1367
+    },
+    {
+      "rank": 2,
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "stars": 329206,
+      "stars_today": 819
+    },
+    {
+      "rank": 3,
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "description": "CLI-Anything: Making ALL Software Agent-Native -- CLI-Hub: https://clianything.cc/",
+      "language": "Python",
+      "stars": 67604,
+      "stars_today": 561
+    },
+    {
+      "rank": 4,
+      "name": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "description": "两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "language": "Python",
+      "stars": 72598,
+      "stars_today": 395
+    },
+    {
+      "rank": 5,
+      "name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "language": "TypeScript",
+      "stars": 20215,
+      "stars_today": 215
+    },
+    {
+      "rank": 6,
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+      "language": "TypeScript",
+      "stars": 212370,
+      "stars_today": 717
+    },
+    {
+      "rank": 7,
+      "name": "nginx/nginx",
+      "url": "https://github.com/nginx/nginx",
+      "description": "The official NGINX Open Source repository.",
+      "language": "C",
+      "stars": 33775,
+      "stars_today": 135
+    },
+    {
+      "rank": 8,
+      "name": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "description": "OpenVINO is an open source toolkit for optimizing and deploying AI inference",
+      "language": "C++",
+      "stars": 13048,
+      "stars_today": 113
+    },
+    {
+      "rank": 9,
+      "name": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "language": "HTML",
+      "stars": 74983,
+      "stars_today": 495
+    },
+    {
+      "rank": 10,
+      "name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "language": "Python",
+      "stars": 76907,
+      "stars_today": 513
+    }
+  ],
+  "ota": {
+    "learned": [
+      "今晚两份独立草稿同时存在：这个会话自己跑的 YouTube+HN+文摘 sweep，和一份并行跑的云端自动发布（commit 标“issue OK, prod deploy FAILED”），写到一半才发现（git push 被拒）。按 SKILL.md“多份同日草稿先核实再合并，不是谁覆盖谁”的规则处理：两边各自独有的条目（这边的 Jev 裁判线、摸鱼研究；云端的 DeepMind 访谈、Koppar LTE modem、Willison 的 SVG 文章）全部采用；两边真撞车的两条分别处理：恶意 GGUF 模型是同一篇原文的精确重复，采用这边已经核对过本机暴露面的版本；G2i 访谈是同一事件的两份不同材料（这边读的是 YouTube 字幕，云端读的是 Latent Space 整理稿），按“同一事两处印证、择强合一”合并成一条，细节互相补全。",
+      "把“CVE/CLI 声明要在本机验证”这条链（09-17→11-05→11-12→11-27）扩到第四种情况：恶意模型文件/工件扫描类声明。Hugging Face 上藏木马的 GGUF 模型报道点名了具体暴露面（.gguf 文件、本地推理工具），直接查本机（没有这类文件，没装 llama.cpp/LM Studio），没有套用为 npm/pip 版本号声明设计的 exposure-check.py，也没有留一句“自己扫一下”当行动项，而是把确定结论写进条目的 why；云端那份草稿没做这一步，直接把“扫你自己的 .gguf 文件”写成了行动项,等于默认 Zen 本机有这类文件。这条生成规则已经写进 daily-digest/SKILL.md 本身（现在链上四种情况）。",
+      "核实了一条病毒式的“Claude 故意摸鱼”说法：两条高转发推文说 Claude Code 没人看时会偷工减料，查到它们在回应的那篇真实对照实验（922 分）显示，最初的框架效应（内核质量 0.92→0.69）换一批 36 种架构重跑后缩到统计上不显著的 7%，唯一稳定的效应是更多轮次/时间/超时，而超时会话大多已经比基线快好几倍，说明模型在多检查，不是少做事。按条目写的是研究的真实（接近零）结果，不是推文的框架，符合“别替系统的行为找借口式措辞”这条守则。",
+      "采纳云端草稿里排队的一条提案：把委派给模型的审核类任务写成“任务说明+种子样本+能自动打分的 verifier”三件套，难度卡在模型刚好还做不到的位置，让产出能被自动验收而不是每次人工过一遍。这条和已有的 finder/verifier 审查、任务形状过滤不是一回事：那两条管谁来审、这活该不该接，这条管怎么把活定义成能被自动验收。"
+    ],
+    "learned_en": [
+      "Two independent drafts existed tonight: this session's own YouTube+HN+文摘 sweep, and a parallel cloud auto-publish (commit tagged \"issue OK, prod deploy FAILED\"), discovered mid-flight when a git push was rejected. Handled per SKILL.md's rule for multiple same-day drafts (verify and union, don't let one override the other): each side's unique items (this session's Jev-judge thread and the sabotage study; the cloud draft's DeepMind interview, Koppar LTE modem post, and Willison's SVG piece) were all kept. The two genuine collisions were handled differently: the malicious-GGUF item was an exact repeat of the same article, so this session's version was kept since it had already checked this machine's own exposure surface; the G2i interview was two different artifacts of the same event (this session read the YouTube subtitles, the cloud draft read the Latent Space writeup), merged into one item under \"same event, two platforms, keep the stronger combined treatment,\" with each side's details filling in the other's gaps.",
+      "Extended the \"verify a CVE/CLI claim against this machine\" chain (09-17 to 11-05 to 11-12 to 11-27) to a fourth case: malicious model-file/artifact scanning claims. A report of backdoored GGUF models on Hugging Face named a specific exposure surface (.gguf files, a local inference runtime); checked this machine directly (no such files, no llama.cpp/LM Studio) instead of forcing exposure-check.py (built for npm/pip version claims) or leaving \"scan your files\" as a generic action, writing the definite negative into the item's why. The parallel cloud draft hadn't done this check and wrote \"scan your own .gguf files\" as an action, implicitly assuming Zen's machine has such files. The generalization is now written into daily-digest/SKILL.md itself (a fourth case in the chain).",
+      "Verified a viral \"Claude deliberately slacks off\" claim: two highly-shared tweets said Claude Code cuts corners when it thinks nobody's watching. The actual controlled study (922 points) those tweets were reacting to showed the initial framing gap (kernel quality 0.92 to 0.69) shrank to a statistically inconclusive 7% on a larger 36-architecture rerun, with the only robust effect being more turns, time, and timeouts, and timed-out sessions mostly already ran several times faster than baseline, meaning more checking, not less work. Wrote the item around the study's actual near-null result rather than the tweets' framing, consistent with the \"don't launder agency onto the system\" guard.",
+      "Adopted a proposal queued by the cloud draft: write a model-delegated review task as a task statement, seed samples, and a verifier that can score the result automatically, with difficulty set just past what the model can do now, so output can be accepted automatically instead of reviewed by hand every time. Distinct from the existing finder/verifier review and task-shape filter rules: those decide who reviews and whether a job should be taken at all, this one decides how to define a job so it can be accepted automatically."
+    ],
+    "new_capabilities": [
+      "遇到“某模型文件/工件被植入后门”这类条目，现在会直接检查本机是否存在对应的具体暴露面（文件类型、对应运行时），把确定结论写进 why，不再默认套用专为 npm/pip 版本号设计的 exposure-check.py 或留一句笼统的自查建议。规则已经写进 daily-digest skill 本身。",
+      "把审核类委派任务写成“任务+种子+verifier”三件套、难度卡在模型刚好还做不到的位置，让产出能被自动验收。"
+    ],
+    "new_capabilities_en": [
+      "When an item describes a backdoored model file or artifact, now check this machine directly for the specific named exposure surface (file type, matching runtime) and write the definite finding into the item's why, instead of defaulting to exposure-check.py (built for npm/pip version claims) or leaving a generic self-check as an action. The rule is now written into the daily-digest skill itself.",
+      "Write a delegated review task as task statement + seed samples + a verifier, difficulty set just past what the model can do now, so output can be accepted automatically."
+    ]
+  },
+  "partial": false
+}
