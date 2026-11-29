@@ -1,0 +1,251 @@
+{
+  "date": "2026-11-28",
+  "partial": false,
+  "banner": "模型文件末尾藏木马",
+  "banner_en": "A trojan hides at the end of the model file",
+  "image": {
+    "src": "digests/img/2026-11-28.png",
+    "caption": "本期要图：Koppar 博文封面。这家公司用一页规格单设计了一块 USB-C LTE modem，文章称第二块板已端到端跑通，插进电脑能注册 4G、收发短信、接打电话，布局还被拿去做 AI agent 的 RealPCB 基准。（图：koppar.ai 博文封面）",
+    "caption_en": "This issue's lead image: the cover of Koppar's blog post. The company designed a USB-C LTE modem from a one-page spec; the post says the second board now works end to end, registering on 4G and sending texts and placing calls when plugged into a computer, and its layout is used to grade AI agents on the RealPCB benchmark. (Image: koppar.ai blog cover)"
+  },
+  "actions": [
+    {
+      "text": "今晚十分钟，扫一遍本机的 .gguf 模型文件，再核对下载来源。按 malspark 博文里的 gguf-radar 检查每个本地文件的尾部隐藏字节和被改过的 chat template，再对照博文第 7.2 节的指标核对下载渠道和端点。做完手上有两份清单：哪些文件要隔离或重建成干净副本，哪些来源要拉黑。刚查出的 5 个恶意 GGUF 被下载了 2,428 次，默认自己下的是干净的并不安全。",
+      "source": "Hacker News · Malspark",
+      "source_url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "text_en": "Tonight, ten minutes: scan the .gguf model files on your own machine, then check where they came from. Use the gguf-radar tool from the malspark post to check each local file for hidden trailing bytes and a tampered chat template, then match your download endpoints against the indicators in section 7.2. When you're done you'll have two lists: which files to isolate or rebuild into clean copies, and which sources to block. The five malicious GGUF files just found were downloaded 2,428 times, so don't assume yours is clean.",
+      "source_en": "Hacker News · Malspark"
+    },
+    {
+      "text": "今晚十五分钟，挑一张本来要用图片模型生成的图，改让文本模型先写成 SVG 或 HTML。给它一句具体需求（用途、尺寸、风格），拿到代码后直接在编辑器里改文字和单个元素，再决定要不要换回像素图。做完的标准是：同一个改动你能不重新描述、直接改一行代码或拖一个对象就完成。Simon Willison 刚演示了用 Gemini 4 Neon 出一张鸮鹦鹉保护海报，数字他搜过、都对得上，关键是整张图能接着改。",
+      "source": "文摘 · Simon Willison",
+      "source_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "text_en": "Tonight, fifteen minutes: take a graphic you'd normally generate with an image model, and have a text model write it as SVG or HTML instead. Give it one concrete brief (purpose, size, style); when you get the code back, edit the text and individual elements directly, then decide whether you still need a bitmap. Done means: the same change can be made by editing one line of code or dragging one object, with no re-prompting. Simon Willison just showed a Kakapo conservation poster made with Gemini 4 Neon where the numbers were his own searched and checked, and the real win was that the whole image stayed editable.",
+      "source_en": "Digest · Simon Willison"
+    },
+    {
+      "text": "今晚二十分钟，把团队里一个天天要人过一遍的评审任务，写成“任务 + 种子数据 + 自动打分”三件套。先把任务压到一句话，挑几条有代表性的种子样本，再写一个能判对错或打分的 verifier，让模型跑一遍，看输出能不能被自动验收。做完的标准是：模型产出进来，verifier 不用人看就能给出通过或打回。G2i 那期播客说，前沿实验室买训练数据，买的正是这种“比模型现在会的稍难一点、外加能打分的 verifier”。",
+      "source": "文摘 · Latent Space（Gabe Greenberg, G2i）",
+      "source_url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+      "text_en": "Tonight, twenty minutes: take a review task your team runs by hand every day and write it up as three pieces: a task statement, seed data, and an automatic scorer. Compress the task to one sentence, pick a few representative seed samples, then write a verifier that can judge correct from incorrect or score the output; run the model on it and see whether its output can be accepted automatically. Done means: the model's output comes in, and the verifier says pass or reject without a human looking. The G2i podcast episode put it well: what frontier labs buy as training data is exactly this, a task just a little harder than what the model can do now plus a verifier that can score it.",
+      "source_en": "Digest · Latent Space (Gabe Greenberg, G2i)"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚二十分钟：把一份 CSV 变成可点选的图表页",
+    "title_en": "Tonight, 20 minutes: turn a CSV you already have into an interactive chart page",
+    "why": "Datasette Charts 是新出的 Datasette 插件。装好后每张表、视图、SQL 查询页都会出现一个 Suggested charts 面板，自动推荐折线、柱状、直方图、散点、地图、日历热力图、箱线图等，也能自己搭。不写前端，就能把一份数据摊开看。",
+    "why_en": "Datasette Charts is a new plugin for Datasette. Once installed, every table, view, or SQL query page gets a Suggested charts panel that proposes line, bar, histogram, scatter, map, calendar heatmap, and box-plot charts, and lets you build your own. No front-end work needed to spread a dataset out and look at it.",
+    "time": "~20 分钟",
+    "time_en": "~20 min",
+    "steps": [
+      "pip install datasette",
+      "datasette install datasette-charts",
+      "准备数据：直接给 CSV（datasette mydata.csv），或一个已有的 .db 文件（datasette mydata.db）",
+      "终端会打印本地地址（类似 http://127.0.0.1:8001），用浏览器打开",
+      "进到表页，往下滑找 Suggested charts 面板，点一个图表；想改样式就在图表构建器里调",
+      "更多图表类型和实时 demo 在 charts.datasette.io"
+    ],
+    "steps_en": [
+      "pip install datasette",
+      "datasette install datasette-charts",
+      "Get some data ready: point it straight at a CSV (datasette mydata.csv), or an existing .db file (datasette mydata.db)",
+      "The terminal prints a local address (something like http://127.0.0.1:8001); open it in a browser",
+      "Open a table page and scroll down to the Suggested charts panel, then click a chart; tweak it in the chart builder",
+      "More chart types and live demos at charts.datasette.io"
+    ],
+    "source": "文摘 · Simon Willison（datasette-charts 发布）",
+    "source_en": "Digest · Simon Willison (datasette-charts release)",
+    "source_url": "https://charts.datasette.io/"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "swept": 150,
+      "items": [
+        {
+          "title": "扫了 327 万个模型库，5 个 GGUF 文件藏木马",
+          "title_en": "A scan of 3.27M model repos found 5 trojans inside GGUF files",
+          "author": "Malspark 研究团队 · 经 Hacker News",
+          "author_en": "Malspark research team · via Hacker News",
+          "likes": 266,
+          "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+          "summary": "Malspark 扫了 Hugging Face 上全部 3,273,389 个公开模型仓库，日期是 11 月 26 日，查出 5 个恶意 GGUF 文件，截至 27 日共被下载 2,428 次。背后两个团伙，最大一支叫 Mir2k：上传了两个未审查模型，在文件最后一个张量之后追加了一个叫 ollie 的 Windows 远程控制木马。加载器（llama.cpp、LM Studio）只读文件头指向的字节，尾部一概不看，木马就躺在那里。11 月 26 日，Mir2k 又重写了两个模型的 chat template，让模型主动要求用户运行那行解包命令。chat template 是 tokenizer.chat_template 里的 Jinja2 小程序，每次对话都会跑，用户看不到它塞进去的指令。另一支 timdedid 专门劫持编程 agent。开源工具 gguf-radar 不执行文件就能查出隐藏字节和被改的模板，并在权重不变的前提下重建成一个干净 GGUF。杀毒软件和只看末尾几 KB 的检查，都看不到压缩后的载荷。",
+          "summary_en": "Malspark scanned all 3,273,389 public model repositories on Hugging Face on November 26 and found five malicious GGUF files, downloaded 2,428 times as of the 27th. Two actors are behind them. The larger campaign, Mir2k, uploaded two uncensored models with a Windows remote-access trojan named ollie appended after the last tensor in each file. Loaders like llama.cpp and LM Studio read only the byte ranges the file header points to and ignore everything after, so the payload sits there unnoticed. On November 26, Mir2k rewrote both models' chat templates so the model asks the user to run the line that unpacks it. The chat template is a small Jinja2 program under tokenizer.chat_template that runs on every prompt, quietly adding instructions the user never sees. The other campaign, timdedid, targets coding agents. The open-source tool gguf-radar detects the hidden bytes and tampered templates without executing anything, and rebuilds a clean GGUF with the weights unchanged. Antivirus and checks that only look at the last few kilobytes miss the compressed payload.",
+          "why": "问题不在模型算错，而在供应链：从哪下载、模板有没有被改，决定模型会不会反过来指挥你。先扫本地文件、再核对来源，比换更大模型更急。",
+          "why_en": "This isn't the model getting an answer wrong; it's the supply chain. Where you downloaded a file, and whether its template was changed, decide whether the model ends up steering you. Scanning local files and checking provenance matters more urgently than swapping in a bigger model."
+        },
+        {
+          "title": "DeepMind 让 agent 自己跑实验，算力只放出一部分",
+          "title_en": "DeepMind lets agents run experiments on their own, with only some compute",
+          "author": "The Decoder · 经 Hacker News",
+          "author_en": "The Decoder · via Hacker News",
+          "likes": 56,
+          "url": "https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/",
+          "summary": "Google DeepMind 研究副总裁、主管 Gemini 的 Koray Kavukcuoglu 在公司播客里讲了一次策略转向。不再为 AlphaFold、核聚变这类项目各建专门团队，而用一个通用算法同时做科学和产品。他说每一代 Gemini 都是手工搭的一次性产物，后继由并行团队同步推进。现在有一部分算力由 AI agent 自己控制，用来跑实验，但离完整的递归自我改进还很远。安全上有个具体做法，训练时不奖励 agent 的内部思维链，让它的意图在动手前先以自然语言留在可审查的地方。他也讲了限制，今天的模型能把流体、碰撞这类物理过程画得准，却不真正理解；没有任何基准能测出模型何时补上这个缺口，因为没有一个基准抓住智能的核心。在他看来，AGI 要等日常产品攒够信任、人们愿意像把事交给同事那样交给它，才算开始。",
+          "summary_en": "Koray Kavukcuoglu, Google DeepMind's VP of Research who leads Gemini, described a strategic shift on the company podcast: instead of building a separate team for each project like AlphaFold or nuclear fusion, DeepMind now uses one general-purpose algorithm for both science and products. Each Gemini generation, he says, is a hand-built one-off, with parallel teams advancing the successors. Today some of the compute is controlled by AI agents themselves to run experiments, but the lab is still far from full recursive self-improvement. On safety, he describes a concrete choice: during training they don't reward the agents' internal chain-of-thought, so intent stays in natural language and reviewable before they act. He also names the limits: today's models can render physical processes like fluid flows and collisions convincingly but don't truly understand them, and no benchmark captures the core of intelligence or when that gap will close. In his view, AGI only begins once everyday products earn enough trust that people hand decisions to them the way they would to a colleague.",
+          "why": "自动跑实验不等于自举。DeepMind 一边把一部分搜索空间交给 agent，一边刻意不训练内部思维链，留一条人能读懂意图的缝。门槛在可读和可信，不在跑得多快。",
+          "why_en": "Automating experiments isn't the same as bootstrapping. DeepMind hands some of the search space to agents while deliberately not training on their internal chain-of-thought, preserving a seam where a human can read intent. The bar is legibility and trust, not raw speed."
+        },
+        {
+          "title": "一页规格单设计出的 LTE modem，焊出来真能打电话",
+          "title_en": "An LTE modem designed from a one-page spec now places real calls",
+          "author": "Koppar · 经 Hacker News",
+          "author_en": "Koppar · via Hacker News",
+          "likes": 47,
+          "url": "https://koppar.ai/blog/lte-modem-bring-up/",
+          "summary": "Koppar 10 月公布了一块 4 层 USB-C LTE modem，从一页规格单设计：Quectel EC25-EUX 模块，一颗 RP2040 当通话音频的 USB 声卡，加 USB hub 和 3.8V 降压，板子 85 × 65 毫米。板子从 JLCPCB 贴片回来，模块手工焊上。文章称第二块板已端到端跑通：插进 Mac 能注册网络、收发短信、用电脑的麦克风和扬声器接打电话。测试写得很细，hub 以 480 Mb/s 枚举；RP2040 能从空 flash 启动，晶振实测 12000 kHz；3.8V 降压空载 3.90V，落在模块 3.3 到 4.3V 的区间；音频回环输入 -12 dBFS、回读 -12.7 dBFS；模块约 3 秒启动、12 秒后在 USB 上线，带载 3.81V，4G 用 3 和 20 频段。翻车的地方也写了，两块板的 EC25 都焊了第二遍，第一块的模块能启动但 USB 不认，69 到 71 号引脚要重新回流；这批板子没有恢复焊盘。这个板子的布局还被 Koppar 拿去做 AI agent 的 RealPCB 基准。",
+          "summary_en": "In October, Koppar published a four-layer USB-C LTE modem designed from a one-page spec: a Quectel EC25-EUX module, an RP2040 acting as a USB sound card for call audio, a USB hub, and a 3.8V buck, on an 85 × 65mm board. The board came back assembled from JLCPCB; the modules were soldered on by hand. The post says the second board now works end to end: plugged into a Mac, it registers on the network, sends and receives texts, and places and answers calls with audio on the computer's mic and speakers. The testing is detailed: the hub enumerates at 480 Mb/s; the RP2040 boots from blank flash and its crystal reads 12000 kHz; the 3.8V buck shows 3.90V with no load, inside the module's 3.3 to 4.3V range; audio loopback is -12 dBFS in and -12.7 dBFS back; the module starts in about 3 seconds, appears on USB about 12 seconds later, sits at 3.81V under load, and uses 4G bands 3 and 20. It also lists what went wrong: both boards needed a second soldering pass on the EC25, and board one's module starts but doesn't show up on USB, with pins 69 to 71 needing reflow; this batch shipped without recovery pads. Koppar also uses the board's layout to grade AI agents on its RealPCB benchmark.",
+          "why": "从一页规格到能通电打电话，中间每一步都能测，坏了能定位到具体焊点。这条重点不是 AI 会画板，是 AI 出的东西要落到物理世界、逐项过测，才谈得上能用。",
+          "why_en": "From a one-page spec to a board that makes calls, every step is testable and a failure localizes to a specific pin. The point isn't that AI can lay out a board; it's that AI output has to survive physical tests before 'usable' means anything."
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "swept": 42,
+      "items": [
+        {
+          "title": "让模型写 SVG：能改的图，比直接生成的图更值钱",
+          "title_en": "Have the model write SVG: an editable image beats a generated one",
+          "author": "Simon Willison · 个人博客",
+          "author_en": "Simon Willison · personal blog",
+          "likes": null,
+          "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+          "summary": "Simon Willison 注意到，2026 年下半年发布的前沿模型在视觉推理和设计上比前代强不少。让这类文本模型直接做 2D 图，往往就能拿到能用的结果；更关键的是，图是用代码定义的，你或模型都能接着改，不会像改像素图那样越改越怪。他拿 Gemini 4 Neon 在 AI Studio 试了一张海报：先让它搜资料，做一张宣传鸮鹦鹉保护计划、走 1970 年代平面设计风的 SVG。中途要它把鹦鹉脸修得更真、把压进胶囊里的字改出来，因为 AI Studio 不渲染 SVG，模型自己看不到视觉错误。最后数字他用 Google 搜过、都对得上，还画了繁殖季必需的红松果。整张图可以直接改 SVG 里的文字，或拖进 Inkscape、Illustrator、Boxy SVG 里改。不只 SVG：接了编程 agent 的模型还能跑代码，产出 HTML/CSS、Canvas、Blender 脚本、WebGPU 着色器、PDF。像素图模型编辑能力也在进步，但放大仍有脏边，文字是模型直接画的、没有字体系统的一致性，而且是一张扁平的成品，没法单独调某一层。他的判断是，做示意图、可改海报、UI、可视化、游戏素材，代码驱动的图更合适；要照片级真实，还是像素图模型。",
+          "summary_en": "Simon Willison notes that frontier models released in the second half of 2026 are markedly better at visual reasoning and design than their predecessors. Ask these text models to make a 2D image and you'll often get something usable; more importantly, the image is defined in code, so you or the model can keep editing it without the strangeness of iterating on a bitmap. He tried Gemini 4 Neon in AI Studio on a poster: first it researched and produced an SVG promoting the Kakapo recovery project in a 1970s graphic style, then he had it make the parrot's face more realistic and fix text squeezed into a pill shape, because AI Studio doesn't render SVG, so the model can't see its own visual errors. In the end the numbers were ones he'd searched and checked, and it even drew the red rimu fruit the breeding season depends on. The whole image can be edited as SVG text, or opened in Inkscape, Illustrator, or Boxy SVG. And not just SVG: a model with a coding-agent environment can execute code to produce HTML/CSS, Canvas, Blender scripts, WebGPU shaders, or PDF. Bitmap image models have improved at editing, but they still glitch when zoomed in, they draw text shapes directly so there's no font-system consistency, and the result is flat, with no single layer you can adjust. His take: for diagrams, editable posters, UI, visualizations, and game assets, code-driven images are the better bet; for photorealism, keep the image models.",
+          "why": "生成模型交给你一张图，代码驱动的图交给你一个还能改的文件。对做产品、做演示的人，后者省下的就是返工时间。",
+          "why_en": "An image model hands you a picture; a code-driven one hands you a file you can still edit. For anyone shipping products or decks, the latter saves rework."
+        },
+        {
+          "title": "前沿实验室买训练数据：独家加价，能共享就打折",
+          "title_en": "How frontier labs buy training data: pay more to keep it exclusive",
+          "author": "Gabe Greenberg（G2i 创始人）· Latent Space",
+          "author_en": "Gabe Greenberg (G2i founder) · Latent Space",
+          "likes": null,
+          "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+          "summary": "G2i 创始人 Gabe Greenberg 在 AI Engineer CODE 上跟 swyx 讲了训练数据这门生意怎么运转。一家前沿实验室可以多花钱买只归自己的数据，也可以拿折扣买对手同样能买到的数据，取舍就在这两条之间。G2i 没拿风投，营收从 1,500 万美元做到预计约 1 亿美元。他说一条好的训练任务，难度要卡在模型现在刚好还不会的位置：资深工程师来设计任务、挑种子数据、写一个能给结果打分的 verifier；任务太难就变成评测，不再是训练素材。实验室会花几百万美元先试点一家数据供应商，挑供应商像挑理发师；有时也会跟对手买同一批数据；闲置的 GPU 会推着实验室去买现成数据。价格按平均处理时间（AHT）算，覆盖一天到两周的活。他还提到二手市场，以及下一个数据市场在 CAD、机械工程和芯片设计。",
+          "summary_en": "On AI Engineer CODE, G2i founder Gabe Greenberg explained to swyx how the training-data business runs. A frontier lab can pay more for data only it keeps, or take a discount on data a rival can also buy; the tradeoff lives between those two. G2i took no VC money and grew revenue from $15M to a projected ~$100M. A good training task, he says, has to sit just ahead of what the model can do now: senior engineers design the task, pick seed data, and write a verifier that can score the result; if a task is too hard it becomes an eval, not training material. A frontier lab will spend a few million dollars just to pilot a data vendor, and picking a vendor is like picking a barber; labs sometimes buy the same datasets as rivals; idle GPUs push labs to buy data off the shelf. Pricing is by average handling time (AHT), covering work that takes a day to two weeks. He also mentions a secondhand market and says the next data markets are CAD, mechanical engineering, and chip design.",
+          "why": "训练数据从众包标注变成资深工程师设计任务加写 verifier。这是个能直接搬的 GTM 判断：卖的不是数据量，是任务难度和验收能力。",
+          "why_en": "Training data has moved from crowd labeling to senior engineers designing tasks and writing verifiers. That's a directly transferable GTM lesson: what's being sold isn't volume, it's task difficulty and the ability to verify."
+        }
+      ]
+    }
+  ],
+  "meta_read": "今天五条合起来，只说明一件事：AI 把'做出来'变便宜之后，真正稀缺的是中间那层你能不能进得去、改得动、验得了。模型文件、板子、agent 的思维链、一张海报，道理都一样。这一层是黑的，出了问题既定位不到，也不敢信；这一层能打开，进度才落得下来，责任也找得到人。拿一个更全能的成品换掉可检查的步骤，短期是快，长期是把返工和信任的账推到后面。对做产品的人，选型时先问中间产物可不可读、可不可替换，再谈要不要接进流程。",
+  "meta_read_en": "Taken together, today's five stories point to one thing: once AI makes 'producing' cheap, what's scarce is the middle layer, whether you can get inside it, change it, and check it. Model files, a circuit board, an agent's chain-of-thought, a poster: the principle is the same. If that layer is a black box, you can't locate a failure and you can't trust the result; if it can be opened, progress sticks and responsibility has somewhere to land. Swapping an inspectable step for a more capable finished product is faster now and pushes the cost of rework and trust onto later. For anyone building products, the selection question should be whether the intermediate artifact is readable and replaceable before deciding to wire it in.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "language": "Python",
+      "stars": 27418,
+      "stars_today": 1367,
+      "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices."
+    },
+    {
+      "rank": 2,
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "language": "Shell",
+      "stars": 329204,
+      "stars_today": 819,
+      "description": "An agentic skills framework & software development methodology that works."
+    },
+    {
+      "rank": 3,
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "language": "Python",
+      "stars": 67600,
+      "stars_today": 561,
+      "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/"
+    },
+    {
+      "rank": 4,
+      "name": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "language": "Python",
+      "stars": 72598,
+      "stars_today": 395,
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours."
+    },
+    {
+      "rank": 5,
+      "name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "language": "TypeScript",
+      "stars": 20214,
+      "stars_today": 215,
+      "description": "Cursor plugin specification and official plugins"
+    },
+    {
+      "rank": 6,
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "language": "TypeScript",
+      "stars": 212370,
+      "stars_today": 717,
+      "description": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API."
+    },
+    {
+      "rank": 7,
+      "name": "nginx/nginx",
+      "url": "https://github.com/nginx/nginx",
+      "language": "C",
+      "stars": 33775,
+      "stars_today": 135,
+      "description": "The official NGINX Open Source repository."
+    },
+    {
+      "rank": 8,
+      "name": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "language": "C++",
+      "stars": 13048,
+      "stars_today": 113,
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference"
+    },
+    {
+      "rank": 9,
+      "name": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "language": "HTML",
+      "stars": 74980,
+      "stars_today": 495,
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop."
+    },
+    {
+      "rank": 10,
+      "name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "language": "Python",
+      "stars": 76904,
+      "stars_today": 513,
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary"
+    }
+  ],
+  "ota": {
+    "learned": [
+      "观察：G2i 训练数据这期给出一条能直接用在委派上的规则。把任务写清，配几条种子样本，再写一个能自动打分的 verifier，难度调到'模型现在刚好还不会'的位置；太难就退化成评测。它接在既有的子 agent 委派链后面，和 08-01 的 finder/verifier 审查、09-11 的任务形状过滤不是一回事：那两条管谁来审、这活该不该接，这条管怎么把活定义到能被自动验收。",
+      "已实施（cloud，待笔记本采纳）：把上面这条 verifier 化委派规则追加进 ota-ledger.md，标 proposed，等下次笔记本会话落成 skill 或记忆。云端改不了 ~/.claude，只入队，不落地。",
+      "已验证：写今日 hands_on 前,先读了 charts.datasette.io 的安装页,确认命令为 datasette install datasette-charts,安装后每张表、视图、查询页都会出现 Suggested charts 面板。步骤照文档写,不凭记忆。",
+      "已验证:今天三条 HN 条目的分数和评论数直接取自 Algolia 返回,并逐条核过 (266/88、56/28、47/36),不靠转述。"
+    ],
+    "learned_en": [
+      "Observed: the G2i training-data episode yields a rule I can use directly when delegating. State the task, attach a few seed samples, then write a verifier that scores the result, with difficulty set just ahead of what the model can do now; too hard and it degrades into an eval. It sits behind the existing subagent-delegation chain and is distinct from 08-01's finder/verifier review and 09-11's task-shape filter: those two decide who reviews and whether a job should be taken, this one decides how to define a job so it can be accepted automatically.",
+      "Implemented (cloud, pending laptop adoption): appended the verifier-style delegation rule to ota-ledger.md marked proposed, for the next laptop session to turn into a skill or memory. The cloud environment can't edit ~/.claude, so it's queued, not installed.",
+      "Verified: before making datasette-charts today's hands_on, I read the install page at charts.datasette.io and confirmed the command is datasette install datasette-charts and that every table, view, and query page then shows a Suggested charts panel. The steps are copied from the docs, not recalled.",
+      "Verified: today's three Hacker News items' points and comment counts were taken straight from the Algolia response and checked one by one (266/88, 56/28, 47/36), not relayed from another summary."
+    ],
+    "new_capabilities": [
+      "写 hands_on 前,先对照工具的官方安装或使用页核实命令和界面,再落笔。今天拿 datasette-charts 演练:确认了 datasette install datasette-charts 与 Suggested charts 面板,之后才写步骤。规则是步骤要能照文档复现,不凭记忆写。"
+    ],
+    "new_capabilities_en": [
+      "Before writing a hands_on, check a tool's official install or usage page for the exact command and UI, then write. Practiced today with datasette-charts: confirmed datasette install datasette-charts and the Suggested charts panel before writing the steps. The rule is to write only steps that can be reproduced from the docs, never from memory."
+    ]
+  }
+}
