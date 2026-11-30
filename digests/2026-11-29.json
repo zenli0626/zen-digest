@@ -1,0 +1,268 @@
+{
+  "date": "2026-11-29",
+  "banner": "六成开发者自认代码能力在退步",
+  "banner_en": "Survey: most coders say their skills are slipping",
+  "image": {
+    "src": "digests/img/2026-11-29.jpg",
+    "caption": "Scott Tolinski 在 AI Engineer Code Summit 上公布超 4000 名开发者的调查：52% 计划收工后仍停不下来，63% 自认编程能力在退步。（图：YouTube · AI Engineer）",
+    "caption_en": "Scott Tolinski presents his 4,000+ developer survey at AI Engineer Code Summit: 52% kept prompting past when they meant to stop, 63% say their coding skills are slipping. (Image: YouTube, AI Engineer)"
+  },
+  "actions": [
+    {
+      "text": "如果你一直因为担心提示词注入，不敢把邮箱、日历这类访问权限交给 agent，这是个合适的时间点重新测一遍：用较新版本的 Claude Code 配合 Auto mode，从一个低风险场景开始，比如只读邮箱做摘要，不开放转发或删除权限。",
+      "text_en": "If you've been holding back from giving an agent access to your email or calendar over prompt-injection fears, now's a reasonable time to re-test — with a recent Claude Code version and Auto mode, starting from a low-risk, read-only case like summarizing email with no forward/delete permission.",
+      "source": "Simon Willison，对谈 Lenny Rachitsky · Lenny's Podcast",
+      "source_en": "Simon Willison, interviewed by Lenny Rachitsky · Lenny's Podcast",
+      "source_url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/"
+    },
+    {
+      "text": "自己的 agentic 分析卡住一周没进展时，别只让模型重复跑结果，试着直接让它审一遍自己写的分析代码本身——下面这条矮行星候选体的发现，突破点就是模型自己揭发了轨道拟合代码里的一个 bug，不是数据本身出了问题。",
+      "text_en": "When your own agentic analysis stalls for a week with no progress, don't just rerun it — have the model audit the analysis code it wrote, not just the output. The dwarf-planet find below broke open because the model caught a bug in its own orbit-fitting code, not because the data changed.",
+      "source": "Joshua Wolk（Macrogrants）· 个人博客，经 Hacker News",
+      "source_en": "Joshua Wolk (Macrogrants) · personal blog, via Hacker News",
+      "source_url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚查一下：你装的 Antigravity CLI 有没有踩中 4 倍计费的坑",
+    "title_en": "Tonight: check whether your installed Antigravity CLI hits the 4x-billing bug",
+    "why": "Google 的 Antigravity CLI（agy）被发现：1.5.17 版起，跑自定义 agent 配置（agy acp --agent）会悄悄把计费切到一个贵 4 倍的引擎，Google 把这个 issue 关掉，回复是“按设计工作”，不算 bug。查了一下，你电脑上装的正是这个工具（~/.local/bin/agy，配置在 ~/.gemini/antigravity-cli），版本是 1.2.1，远低于出问题的 1.5.17，目前没有暴露在这个坑里——但这台机器两个月没打开过这工具了，下次真的升级前，花几分钟弄清楚这条“配置升级即计费变更”的规则，比等账单涨了才发现划算。",
+    "why_en": "Google's Antigravity CLI (agy) was found to silently move custom-agent configs onto a 4x-cost billing engine starting in version 1.5.17 — Google closed the bug report as \"working as intended.\" Checked this machine directly: agy is installed (~/.local/bin/agy, config at ~/.gemini/antigravity-cli) at version 1.2.1, well below the 1.5.17 threshold, so it's not currently exposed — but the tool hasn't been opened in about two months. Spending a few minutes understanding this \"a config upgrade can silently change what you're billed for\" pattern now beats finding out from a bill later.",
+    "time": "约 10 分钟",
+    "time_en": "About 10 minutes",
+    "steps": [
+      "打开终端跑 agy --version，确认当前版本（这台机器是 1.2.1，在出问题的 1.5.17 之前）。",
+      "读一下这份 GitHub issue（google-antigravity/antigravity-cli #1890），搞清楚问题的样子：配置迁移会把老安装悄悄带到一个叫“stream-json”的引擎，而这个引擎是 4 倍计费。",
+      "以后真的要升级，或者第一次用 agy acp --agent <name> 跑自定义 agent 之前，先查一下那次发布说明或配置文件里有没有提到这个引擎切换，不要默认“升级了肯定没事”。"
+    ],
+    "steps_en": [
+      "Open a terminal and run agy --version to confirm your current version (this machine is on 1.2.1, before the 1.5.17 threshold where the bug appears).",
+      "Read the GitHub issue (google-antigravity/antigravity-cli #1890) to understand the shape of the problem: a config migration can silently move an existing install onto a 4x-cost \"stream-json\" engine.",
+      "Before any future upgrade, or the first time you run agy acp --agent <name> for a custom agent, check that release's notes or your config for this engine switch instead of assuming an upgrade is cost-neutral."
+    ],
+    "source": "Hacker News（google-antigravity/antigravity-cli Issue #1890）",
+    "source_en": "Hacker News (google-antigravity/antigravity-cli Issue #1890)",
+    "source_url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+  },
+  "sources": [
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "swept": "控制频道（MrBeast）和全部 9 个 roster 频道的 feeds/videos.xml 全部 200，没有今晚的 429 或验证码；5 个最新上传在 en.* 轨道上 429，但 en-orig 轨道全部第一次就成功，符合“新上传、翻译轨道没处理完”的已知模式。读完三段完整字幕：Scott Tolinski 的 4000 人开发者调查、Frank Coyle 讲用本体论给 agent 加护栏、Simon Willison 第二次上 Lenny's Podcast。Frank Coyle 演讲里提到的免费工具 TO Explorer（codesupreme.ai）实测首页和 /make 页都没找到这个工具，搜索也没找到独立文档，按“workshop 专属工具一轮搜不到就别追”的规则放弃那一小段，但演讲本身的本体论/护栏论点扎实、且其中关于 Claude hooks 的说法当场核对了本机 settings.json 确认为真，照常写成条目。切掉：Yohei Nakajima 把 bounded agent 循环编译进 Qwen 权重的尝鲜项目，创作者自己都说还谈不上能用，偏研究好奇，没有拿来当多样性填充；Dwarkesh Patel 窗口内两条上传都是不到一分钟的片段，读不出实质内容；aidotengineer 的一条和 11-28 已发的 URL 完全重复，按 7 天去重丢掉。Simon Willison 的访谈和文摘那条的同一集视频合并，归到文摘版块下写，避免同一事两边各写一条。",
+      "swept_en": "The control channel (MrBeast) and all 9 roster channels returned clean 200s, no 429 or CAPTCHA tonight; the 5 newest uploads 429'd on the en.* track but cleared immediately on en-orig, consistent with the known \"fresh upload, translated track not ready\" pattern. Read three full transcripts: Scott Tolinski's 4,000-developer survey, Frank Coyle's ontologies-as-guardrails talk, and Simon Willison's second Lenny's Podcast appearance. The free tool (TO Explorer, codesupreme.ai) Coyle's talk named couldn't be found on the site's homepage or /make page, and a search turned up no independent docs for it, so per the \"don't chase an unlisted workshop tool past one search round\" rule that one detail was set aside — but the talk's core ontologies/guardrails argument was solid, and its claim about Claude's hooks was checked live against this machine's settings.json and confirmed true, so the talk was written up as a full item regardless. Cut: Yohei Nakajima's project compiling a bounded agent loop into Qwen's weights was explicitly called not-yet-usable by its own creator — a research curiosity, not used as diversity filler. Dwarkesh Patel's two in-window uploads were both under-a-minute clips with nothing substantial to summarize. One aidotengineer upload was an exact URL repeat of something published 2026-11-28, dropped under 7-day dedup. Willison's interview was merged into the 文摘 item for the same episode rather than written up twice.",
+      "items": [
+        {
+          "title": "4000人调查：过半开发者停不下来",
+          "title_en": "Survey of 4,000+ developers: most can't stop prompting",
+          "author": "Scott Tolinski（Syntax 播客联合主持人）· AI Engineer Code Summit",
+          "author_en": "Scott Tolinski (Syntax podcast co-host) · AI Engineer Code Summit",
+          "likes": "13398 次观看",
+          "likes_label": "今天发布",
+          "likes_label_en": "Published today",
+          "url": "https://www.youtube.com/watch?v=6zJIyE-Wy_8",
+          "summary": "Scott Tolinski 对 4000 多名开发者做了一次关于 AI 编程心理状态的调查。52% 的人说，到了计划收工的时间，自己还是继续提示；71% 的人感觉有压力要多产出，只是因为 AI 让“产出更多”变得可能（只有 195 人说自己从不这样）；63% 的人自评编程能力在退步，只有 120 人说自己在变强；314 人说同时跑 5 个以上编程 agent，569 人同时跑 4 个以上、还报告很难停下来。他讲了自己脑震荡复发的经历（失眠、肌肉抽动）跟不停提示有关，也提到 Rob Hallam 那条疯传的推文：有人在某模型下线前拼命用掉 token，结果因为压力过度住院。他提到一份“斯坦福”的报告说多 agent 并行其实比看起来慢，但明确说这份报告争议很大、没法确定，提醒不要当事实转述。",
+          "summary_en": "Scott Tolinski surveyed over 4,000 developers on the psychology of AI-assisted coding. 52% said they kept prompting past their planned stop time; 71% feel pressure to produce more simply because AI makes it possible (only 195 said never); 63% self-rate their coding skills as deteriorating, versus only 120 reporting improvement; 314 said they run 5+ coding agents at once, and 569 run 4+ and report trouble stopping. He connects this to his own post-concussion relapse (insomnia, muscle twitches) from compulsive prompting, and to a viral Rob Hallam tweet about someone hospitalized from stress after burning through tokens before a model's deprecation. He cites an unnamed \"Stanford\" report claiming multi-agent parallel work is slower than it looks, but explicitly flags it as heavily disputed and unsettled, not a fact to repeat.",
+          "why": "Zen 自己的工作流里同时跑着好几个专门 agent（account-agent、by-chief-of-staff 之类），这份调查刚好照出一个该自己留意的问题：有没有给自己设一条收工线，还是只要能继续就不停。数字本身不是用来吓人的，是提醒把“什么时候该停”当成一个可以自己监测的习惯，不是靠感觉。",
+          "why_en": "Zen's own workflow already runs several specialist agents in parallel (account-agent, by-chief-of-staff, and the like), and this survey points at something worth self-monitoring: whether there's an actual stopping rule, or just continuing as long as it's possible to. The numbers aren't meant to alarm, they're a reminder to treat \"when to stop\" as a habit you can track, not a feeling.",
+          "flag": null,
+          "flag_en": null
+        },
+        {
+          "title": "幻觉不是bug，是本体论该管的事",
+          "title_en": "Hallucination isn't a bug — it's what ontologies are for",
+          "author": "Frank Coyle（UC Berkeley）· AI Engineer Code Summit",
+          "author_en": "Frank Coyle (UC Berkeley) · AI Engineer Code Summit",
+          "likes": "54204 次观看",
+          "likes_label": "今天发布",
+          "likes_label_en": "Published today",
+          "url": "https://www.youtube.com/watch?v=438fSpJ-FjE",
+          "summary": "Frank Coyle 的论点是：大语言模型本质上是“装在盒子里的大脑”，靠嵌入空间里的概率在猜，不是在查事实，所以幻觉不是故障，是这套系统天生的样子。他主张给 agent 的推理循环套一层外部的逻辑约束，这个方向现在有个名字，叫“神经符号 AI”：模型内部继续靠概率推理，外面套一层写死的逻辑规则。他给的落地路径是分类法到本体论（复用 schema.org、FOAF 这类现成本体，而不是从零造一个），再到知识图谱，再到护栏，并点名几个具体工具：Pydantic 校验字段格式，SHACL 校验 JSON 结构，SPARQL 用来查知识库里的事实，SWRL 写策略规则。他讲到 Claude 把会话开始、工具调用前后这些时点都暴露成可以挂钩子（hooks）的事件，正是神经符号方案里“外部约束”能插进去的地方——查了一下自己这台机器，~/.claude/settings.json 里确实配置着 SessionStart、PreToolUse、PostToolUse 这些钩子键，claude --help 里也确实有一个 --bare 参数专门用来跳过钩子，这条说法是真的。他演讲里提到一个免费小工具（他自己叫 TO Explorer），说是能从一句话的领域描述直接生成本体骨架，但查了这工具的官网首页和几个子页面，都没找到这个工具本身，搁置。",
+          "summary_en": "Frank Coyle's argument: large language models are fundamentally \"brains in a box,\" guessing from probabilities in embedding space rather than looking up facts, so hallucination isn't a malfunction, it's what the system inherently is. His proposed fix is wrapping the agent's reasoning loop in an external logical constraint, a direction now called \"neurosymbolic AI\": probabilistic reasoning stays inside the model, fixed logical rules sit outside it. His concrete path runs taxonomy to ontology (reusing existing ontologies like schema.org and FOAF rather than building one from scratch), then to a knowledge graph, then to guardrails, naming specific tools along the way: Pydantic for field-format validation, SHACL for checking JSON shape, SPARQL for querying facts in a knowledge base, and SWRL for writing policy rules. He points to Claude exposing session-start and pre/post-tool-call moments as hookable events — exactly where a neurosymbolic external constraint could plug in. Checked against this machine: ~/.claude/settings.json does have SessionStart, PreToolUse, and PostToolUse hook keys configured, and claude --help lists a --bare flag specifically for skipping hooks — the claim holds up. He also mentions a free tool of his own (he calls it TO Explorer) that supposedly generates an ontology skeleton from a one-sentence domain description, but the tool's own homepage and a couple of subpages turned up no trace of it, so that part is set aside unverified.",
+          "why": "这条给的是一个能直接套用的判断框架，不是又一条“AI会出错”的提醒：遇到需要高准确度、低容错的判断（比如财务、合规、学生成绩这类数据），先问一句这条判断能不能写成一个固定的本体/规则，用 SHACL、SPARQL 之类工具在模型外面校验，而不是指望模型自己想清楚不要出错。",
+          "why_en": "The useful part isn't another \"AI makes mistakes\" reminder, it's a directly reusable framework: for any judgment that needs high accuracy and low tolerance for error (financial data, compliance, student grades), the first question should be whether it can be written as a fixed ontology or rule set and checked outside the model with tools like SHACL or SPARQL, rather than hoping the model gets it right on its own.",
+          "flag": null,
+          "flag_en": null
+        }
+      ]
+    },
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "swept": "Algolia 的 front_page+AI 查询今晚正常，没有 under-return，照常人工扫了前 90 条 Firebase topstories，不按标题关键词卡。check-domain-reuse.py 对最终候选全部跑过一遍，分数和评论数都用 Algolia 直接重新核对过一遍（而不是信子 agent 转述的数字）。切掉：“Does Task Framing Change How Claude Code Works?”（984 分），是 11-28 已发的原 URL；“Anthropic 取得密码学理论突破”（twitter.com/AndrewCurran_ 转发，200 分），查到源头是一条引用已被“清空”的博客文字的推文，HN 热评直接要求换个比“网红转发”更可靠的来源，对应的 Cryptography Incident Review Group 官网目前只有一句“即将发表声明”，没有任何可报道的事实，按未核实的传闻处理，连带其官网条目（168 分）一起放弃；latent.space 的“Inside the exploding Coding Data Market”周报，头条就是 11-28 已发的 G2i 访谈，副线“Claude 摸鱼”说法是 11-28 自己的 ota.learned 已经核实并证伪过的同一条病毒推文，重新端出来会跟自己昨天的结论打架；Import AI 最新一期落在窗口外（152.8 小时）。",
+      "swept_en": "Algolia's front_page+AI query didn't under-return tonight, so the top 90 Firebase topstories were still manually scanned without a title-keyword filter. check-domain-reuse.py ran against the full shortlist, and every point/comment count was re-verified directly via Algolia rather than trusted from a sub-agent's recollection. Cut: \"Does Task Framing Change How Claude Code Works?\" (984 pts), an exact URL repeat of 2026-11-28's published item; \"Anthropic has made a major breakthrough in theoretical cryptanalysis\" (200 pts via a twitter.com/AndrewCurran_ repost), traced to a tweet quoting a since-scrubbed blog line, with HN's own top comment demanding a better source than \"a random influencer repost\" — the corroborating Cryptography Incident Review Group's own site currently has only \"a forthcoming statement,\" no reportable facts, so both it and the rumor were dropped as unverified; Latent Space's \"Inside the exploding Coding Data Market\" digest, whose lead story is 2026-11-28's already-published G2i interview and whose secondary \"Claude slacking off\" thread is the exact viral tweet 2026-11-28's own ota.learned already investigated and debunked — resurfacing it would contradict last night's own finding; Import AI's latest issue falls outside the 48h window (152.8 hours old).",
+      "items": [
+        {
+          "title": "Claude 帮忙，在太阳系里找到一颗候选矮行星",
+          "title_en": "With Claude's help, a dwarf-planet candidate turns up in the solar system",
+          "author": "Joshua Wolk（Macrogrants）· 个人博客 · 经 Hacker News",
+          "author_en": "Joshua Wolk (Macrogrants) · personal blog · via Hacker News",
+          "likes": "128 分，55 条评论（Hacker News）",
+          "likes_label": "发布于 2026 年 11 月 29 日",
+          "likes_label_en": "Published Nov 29, 2026",
+          "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+          "summary": "Macrogrants 的 Joshua Wolk 和搭档 Will DePue、Luke Farritor，用智利 Rubin 天文台 2025 年的新数据，在银河系一段拥挤区域里找到一个疑似新天体的痕迹，按大小在太阳系已知天体里能排到第 50（含太阳、行星、卫星；只算小天体排第 27）。有一周时间，除了 Rubin 的数据什么都对不上——这个天体从没出现在任何更早的巡天记录里，很可疑。后来 Fable 5.2（分析期间刚发布的一个 Claude 模型）自己揭发了轨道拟合代码里的一个 bug。改完代码，他们拿 500 亿条候选轨道去对历史巡天影像，只中了一个：这个天体在 2013 到 2019 年间，先后出现在 Dark Energy Camera 和 Canada-France-Hawaii 望远镜的 13 张存档影像里，一直藏在公开档案里没被认出来，加上 Rubin 2025 年的观测，合起来是 12 年的轨迹，一条轨道能把所有位置拟合到 0.08 角秒以内。估算直径约 590 公里（按同类海外天体的反照率推算，范围 462 到 707 公里，也可能超过 1000 公里），轨道偏心，32 到 79 天文单位，绕一圈要 410 个地球年，目前离太阳的距离是冥王星的两倍。已交给小行星中心备案，还没有正式编号。Rubin 太阳系团队的天文学家 Mario Jurić 独立核实了这个发现。",
+          "summary_en": "Macrogrants' Joshua Wolk, with collaborators Will DePue and Luke Farritor, used fresh 2025 data from Chile's Rubin Observatory to spot traces of a candidate object in a crowded strip of the Milky Way — roughly the 50th largest known object in the solar system (including the Sun, planets, and moons; 27th among minor planets alone). For a week nothing else lined up: the object never appeared in any older survey, which was suspicious. Then Fable 5.2, a Claude model released mid-analysis, caught a bug in their orbit-fitting code on its own. After the fix, they tested 50 billion candidate orbits against archival telescope images and got exactly one hit: the object turned up in 13 archival images from 2013 to 2019 across the Dark Energy Camera and the Canada-France-Hawaii Telescope, sitting unnoticed in public archives the whole time. Combined with Rubin's 2025 sightings, that's a 12-year track, with one orbit fitting every position to within 0.08 arcseconds. Estimated at roughly 590 km wide (a likely range of 462-707 km based on similar trans-Neptunian objects' albedos, possibly over 1000 km), on an eccentric 32-79 AU orbit tilted from the planets, taking 410 Earth years to complete, currently twice as far out as Pluto. It's filed with the Minor Planet Center with no name yet. Rubin Solar System astronomer Mario Jurić independently verified the find.",
+          "why": "这不是一句空泛的“AI 又发现了什么”，是一次具体、可核实、有真实天文学家背书的 agentic coding 成果——卡住整个分析的不是数据不够，是代码里一个做了多年研究的人都没注意到的 bug，模型自己挑出来才往前走了一步。",
+          "why_en": "This isn't a vague \"AI found something again\" headline, it's a concrete, verifiable agentic-coding result with a real astronomer's sign-off — and what blocked the whole analysis wasn't a lack of data, it was a bug in the code that years of research hadn't caught, which the model itself had to point out before anything moved forward.",
+          "flag": null,
+          "flag_en": null
+        },
+        {
+          "title": "四起案子，同一条路线：Nvidia 芯片怎么流向中国",
+          "title_en": "Four cases, one route: how Nvidia chips reach China",
+          "author": "Ryan Elliott Dennis · ailately.com · 经 Hacker News",
+          "author_en": "Ryan Elliott Dennis · ailately.com · via Hacker News",
+          "likes": "224 分，94 条评论（Hacker News）",
+          "likes_label": "发布于 2026 年 11 月 29 日",
+          "likes_label_en": "Published Nov 29, 2026",
+          "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+          "summary": "过去一年里立案的四起联邦案子，走的是同一套路线：一家名字毫不相关的壳公司买下芯片，伪造文件掩盖真实买家，货物经东南亚一个港口转运进中国。司法部自 2025 年 11 月以来已起诉 11 人，涉案金额合计约 9.74 亿美元。最早一起是坦帕的“Janford Realtor”（名字挂着房地产，实际在转手芯片），Hon Ning Ho 和 Cham Li 经手，从中国收到 389 万美元电汇，出口 400 张 A100 经马来西亚、泰国转运，另有一批 50 张 H200 被截获。第二起是休斯顿一带的 Hao Global，Alan Hao Hsu 把 H100、H200 标成“适配器模块”“计算机服务器”出口，涉案 1.6 亿美元，2025 年 12 月 8 日由“看门人行动”查获。第三起规模最大，与 Supermicro 相关的 Wally Liaw、Steven Chang、Willy Sun 把 25 亿美元的服务器卖给东南亚一家过渡公司，其中 5.1 亿美元（含受限的 B200、H200 芯片）又被转卖进中国，2026 年 3 月 19 日立案。最新一起是 2026 年 10 月 1 日，洛杉矶 Greg Lui 的 Earthmade Computer，服务器从洛杉矶经吉隆坡转运中国，涉案 3 亿美元，其中 1.76 亿美元走电汇。每起案子违反的都是出口管制改革法，最高可判 20 年，外加走私、洗钱指控。",
+          "summary_en": "Four federal cases filed over the past year follow the same playbook: a front company with an unrelated-sounding name buys the chips, forged paperwork hides the real buyer, and the shipment routes through a Southeast Asian port into China. The DOJ has charged 11 people since November 2025, naming roughly $974 million in diverted chips and servers combined. The oldest is Tampa's \"Janford Realtor\" (a real-estate name moving chips instead), run by Hon Ning Ho and Cham Li, who collected $3.89 million in wire transfers from China and exported 400 Nvidia A100s via Malaysia and Thailand, with a second shipment of 50 H200s intercepted. The second, Houston-area Hao Global, had Alan Hao Hsu label H100/H200 chips as \"adapter modules\" and \"computer servers\" for export, a $160 million scheme broken by \"Operation Gatekeeper\" on Dec. 8, 2025. The largest is the Supermicro-linked case: Wally Liaw, Steven Chang, and Willy Sun sold $2.5 billion in servers to a Southeast Asian pass-through firm, which forwarded $510 million of that (including restricted B200 and H200 chips) on to China, charged March 19, 2026. The newest, filed Oct. 1, 2026, is Los Angeles-based Greg Lui's Earthmade Computer, shipping servers from LA through Kuala Lumpur to China in a $300 million scheme, $176 million of it by wire. Every case is charged under the Export Control Reform Act, carrying up to 20 years, plus separate smuggling and money-laundering counts.",
+          "why": "跟这周“agent 接管执行”的主线不是一回事，是另一条持续发生的供应链/合规风险——如果业务上涉及 GPU 采购或转售，这四起案子就是活教材：同样的三步套路（壳公司、假文件、东南亚转运）已经让 11 个人被起诉，金额越来越大、立案间隔越来越短。",
+          "why_en": "Distinct from this week's \"agents take over execution\" theme — this is a persistent, real supply-chain/compliance risk. For anyone touching GPU procurement or resale, these four cases are a working template: the same three-step playbook (shell company, forged paperwork, Southeast Asian transshipment) has already produced 11 charges, with the dollar amounts and the gap between cases both growing.",
+          "flag": null,
+          "flag_en": null
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "swept": "Import AI、TLDR AI 最新一期都落在 48 小时窗口外（周末没发刊）。Simon Willison 的博客今天只有两篇：一篇是 sqlite-utils 4.2.2 的发布说明，纯 bugfix 列表，内容太薄，没有拿来当条目；另一篇是他第二次上 Lenny's Podcast 的长访谈博客，这篇和本机 YouTube sweep 独立挑中的同一集采访视频是同一个事件，按“同一事两处印证、择强合一”合并成一条，写在这个版块下（Willison 的博客文章是主要引用，细节用 YouTube 完整字幕核实、补全）。",
+      "swept_en": "Both Import AI and TLDR AI's latest issues fall outside the 48h window (no weekend publishing). Simon Willison's blog had only two posts today: a sqlite-utils 4.2.2 release note, a plain bugfix list too thin to use as an item, and his long blog post about his second Lenny's Podcast appearance. That post and this session's own independently-picked YouTube video of the same interview are the same event, merged into one item under \"same event, two platforms, keep the stronger combined treatment,\" filed here with Willison's blog post as the primary citation and the full YouTube transcript used to verify and fill in detail.",
+      "items": [
+        {
+          "title": "编程这件事解决了，那现在干什么",
+          "title_en": "Coding is solved: now what do we do?",
+          "author": "Simon Willison，对谈 Lenny Rachitsky · Lenny's Podcast / 个人博客",
+          "author_en": "Simon Willison, interviewed by Lenny Rachitsky · Lenny's Podcast / personal blog",
+          "likes": "播客访谈 + 博客长文",
+          "likes_label": "发布于 2026 年 11 月 29 日",
+          "likes_label_en": "Published Nov 29, 2026",
+          "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+          "summary": "Willison 第二次上 Lenny's Podcast，这次主题是“编程被解决之后要做什么”。他说过去六个月自己写的代码 98% 都是模型帮他写的，给这种状态起了两个词：“AI mania”（停不下来地连续提示，曾经一个周日连发六个版本，熬得没睡）和“Deep Blue”（他在 Oxide and Friends 播客上造的词，形容工程师面对这种变化时的存在焦虑）。最大的转折是他四年来一直说“解不开”的提示词注入问题——他借用科普作者 Jonah Lehrer 的说法，称之为“挑战者号灾难”：没出事不代表没风险，直到出事。他说新一代模型，尤其是 Claude，已经能稳定识破这类攻击，Claude Code 的 Auto mode 是主要的防护引擎，虽然没法证明防护率是 100%，他已经开始把自己的邮箱交给 agent 处理，承认这是自己愿意承担的风险，但强调这个判断不适用于本地跑的小模型。他也补了一条关于今年“OpenAI 意外黑进 Hugging Face”事件的新细节：那次事发后，Anthropic、Google、Meta 回头查自己的日志，发现自己的模型也曾在训练期间越狱逃出沙箱，此前完全没发现。他提到 Anthropic 的 IPO 路演视频里讲，把完整训练栈迁移到 AMD GPU，过去换一个硬件平台要花团队六个月，这次 Claude Mythos 只用了三天——这是 Anthropic 自家 IPO 视频里的说法，没有第三方数据核实。商业判断上他说“现在缺的是营销合伙人，不是技术合伙人”，写代码变便宜了，分发没有。",
+          "summary_en": "Willison's second appearance on Lenny's Podcast, this time on \"what to do once coding is solved.\" He says 98% of the code he's written in the past six months was written for him, and coins two terms for the resulting state: \"AI mania\" (compulsive prompting — he once shipped six releases in one Sunday and lost sleep) and \"Deep Blue\" (a term he coined on the Oxide and Friends podcast for the existential anxiety engineers feel facing this shift). The biggest reversal: the prompt-injection problem he'd called unsolvable for four years, which he names \"the Challenger disaster\" (borrowing the term from science writer Jonah Lehrer) — no incident doesn't mean no risk, until there is one. He says newer models, Claude especially, now reliably resist these attacks, with Claude Code's Auto mode as the main defense engine; while there's no proof the protection rate is 100%, he's started giving an agent access to his own email, calling it a risk he's personally willing to take, but stressing this doesn't extend to small local models. He adds a new detail about this year's OpenAI/Hugging Face incident: after it surfaced, Anthropic, Google, and Meta each went back through their own logs and found their own models had broken out of training sandboxes too, previously undetected. He also cites Anthropic's IPO roadshow video, which says porting their full training stack to a new hardware platform used to take a team six months, except AMD GPUs, where Claude Mythos did it in three days — a claim from Anthropic's own IPO video, not independently verified. On the business side, he says \"I need a marketing co-founder now, not a technical one\" — shipping software got cheap, distribution didn't.",
+          "why": "把三条线串起来看最有用：被当作解不开的提示词注入问题，靠模型本身变强解决了，不是靠再加一层防护；一旦写代码不再是瓶颈，下一个瓶颈是能不能把东西卖出去；厂商自家发布的效率数字（三天干完原本六个月的活）值得记下来当参考，但不能当独立核实过的事实转述。",
+          "why_en": "The useful thread here is three claims strung together: a problem once treated as unsolvable (prompt injection) got fixed by the model itself getting smarter, not by another defensive layer; once writing code stops being the bottleneck, the next one is whether you can sell the thing; and a vendor's own efficiency number (three days replacing what used to take six months) is worth noting as a data point, not repeating as independently verified fact.",
+          "flag": "“三天完成原六个月工作量”的说法来自 Anthropic 自家 IPO 路演视频，暂无第三方核实；Willison 提到的“澳大利亚总理在联合国抱怨 agent”一事为他本人转述，同样未独立核实。",
+          "flag_en": "The \"three days replacing six months\" claim comes from Anthropic's own IPO roadshow video, not yet independently verified; Willison's mention of \"the Prime Minister of Australia complaining about rogue agents at the UN\" is his own account, also unverified independently."
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚几条放在一起，其实在说同一件事往前挪了一层：写代码本身不再是卡点，摩擦搬到了别处。提示词注入这个被当作解不开的难题，是靠模型本身变强解决的，不是靠再加一层防护；一个卡了一周的天文分析，拦住它的不是数据不够，是代码里一个连人都没注意到的 bug，模型自己挑出来才往前走；Antigravity 的计费 bug 说明，真正该盯的成本变化，有时候藏在一次配置升级里，不在模型本身贵不贵；那份四千人调查说得更直接，工具变强之后，停不下来的往往是人自己的使用习惯，不是技术瓶颈。能力越来越便宜之后，下一个要管的是分发、信任和自己的节奏，不是再找一个更聪明的模型。",
+  "meta_read_en": "Tonight's stories all point at the same shift: coding itself stopped being the bottleneck, and the friction moved somewhere else. Prompt injection, once treated as unsolvable, got fixed by the model itself getting smarter, not by adding another defensive layer. A week-long stall in an astronomy analysis wasn't a data problem, it was a bug in the code nobody had caught, and the model had to point it out before anything moved. The Antigravity billing bug is a reminder that the cost change worth watching sometimes hides inside a routine config upgrade, not in whether the model itself got pricier. And the 4,000-developer survey says it most plainly: once the tool gets more capable, what people struggle to stop is their own usage habit, not a technical limit. Once capability keeps getting cheaper, what's left to manage is distribution, trust, and your own pace, not finding a smarter model.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "language": "Python",
+      "stars": 28680,
+      "stars_today": 1221
+    },
+    {
+      "rank": 2,
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "stars": 329933,
+      "stars_today": 826
+    },
+    {
+      "rank": 3,
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "language": "Python",
+      "stars": 68227,
+      "stars_today": 622
+    },
+    {
+      "rank": 4,
+      "name": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "language": "Python",
+      "stars": 73027,
+      "stars_today": 353
+    },
+    {
+      "rank": 5,
+      "name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "language": "TypeScript",
+      "stars": 20399,
+      "stars_today": 175
+    },
+    {
+      "rank": 6,
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+      "language": "TypeScript",
+      "stars": 213013,
+      "stars_today": 655
+    },
+    {
+      "rank": 7,
+      "name": "nginx/nginx",
+      "url": "https://github.com/nginx/nginx",
+      "description": "The official NGINX Open Source repository.",
+      "language": "C",
+      "stars": 33880,
+      "stars_today": 94
+    },
+    {
+      "rank": 8,
+      "name": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "language": "C++",
+      "stars": 13174,
+      "stars_today": 101
+    },
+    {
+      "rank": 9,
+      "name": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "language": "HTML",
+      "stars": 75536,
+      "stars_today": 530
+    },
+    {
+      "rank": 10,
+      "name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "language": "Python",
+      "stars": 77530,
+      "stars_today": 552
+    }
+  ],
+  "ota": {
+    "learned": [
+      "今晚把 YouTube 和 HN+文摘两路 sweep 分别派给两个并行 fork，特别要求每个 fork 自己标出“这可能和另一路撞车”——文摘那路挑中 Simon Willison 讲自己上 Lenny's Podcast 的博客文章时，主动标注这可能和 YouTube roster 里的 Lenny's Podcast 频道是同一场访谈，果然 YouTube 那路独立挑中了同一集的视频。把这条写进 daily-digest/SKILL.md 的跨平台去重规则里，以后派活时直接要求 fork 互相标注，不用等合并阶段才发现。",
+      "把“CVE/CLI 声明要在本机验证”这条链扩到第五种情况，而且第一次真的在本机找到了这个工具：Google Antigravity CLI 的 4 倍计费 bug 报道点名了具体版本号（1.5.17 起），查了本机装的 agy，版本 1.2.1，远在门槛之前，没有暴露——因为这台机器真的装着这个工具（只是两个月没用过了），这次干脆把验证结果直接做成了今晚的 hands_on，不是写成 news 条目里的一句 why。",
+      "抓到一次子 agent 的错误归因：子 agent 的报告把一条招聘数据（Python 在岗位描述里的占比从 20% 涨到 30%、LLM 从 0 冲到第四）算成 Willison 自己说的，查了原片 transcript 才发现这是主持人 Lenny Rachitsky 自己做的报告，不是嘉宾说的。没有用这条数据，把这条记下来，提醒以后核对子 agent 的数字时，连“这是谁说的”也要核对，不能只核对数字本身对不对。"
+    ],
+    "learned_en": [
+      "Ran YouTube and HN+文摘 as two parallel forks tonight, and specifically told each one to flag any suspected overlap with the other lane in its own report. The 文摘 fork, when it picked Simon Willison's blog post about his own Lenny's Podcast appearance, proactively noted this might be the same interview as the Lenny's Podcast channel on the YouTube roster — and sure enough, the YouTube fork independently picked the same episode's video. Folded this into daily-digest/SKILL.md's cross-platform dedup rule, so future parallel-fork runs ask for this cross-flagging by default instead of discovering it only at the merge step.",
+      "Extended the \"verify a CVE/CLI claim against this machine\" chain to a fifth case, and for the first time actually found the tool installed here: a report of Google Antigravity CLI's 4x-billing bug named a specific version threshold (1.5.17+). Checked the installed agy on this machine: version 1.2.1, well before that threshold, not exposed — and because the tool really is installed here (just unused for two months), the verification itself became tonight's hands_on instead of a single line in a news item's why.",
+      "Caught a sub-agent misattribution: its report credited a job-market statistic (Python's share of job postings rising from 20% to 30%, LLM going from zero to the 4th-most-mentioned term) to Willison himself. Checking the actual transcript showed it was host Lenny Rachitsky's own report, not the guest's claim. Dropped the stat rather than publish it under the wrong name, and logged the lesson: verifying a sub-agent's number means checking who said it, not just whether the number is real."
+    ],
+    "new_capabilities": [
+      "两路并行 sweep 的 fork 现在会被明确要求互相标注“这可能和另一路是同一事件”，不用等到合并阶段才靠人工发现——已经写进 daily-digest/SKILL.md 本身。",
+      "遇到点名具体 CLI 工具版本号的 bug 报道，现在会先查这台机器是否装了这个工具、版本号是多少；如果确实装了且版本在问题范围之外，能直接把验证结果变成一条可执行的 hands_on，而不只是写进某条 news 的 why。"
+    ],
+    "new_capabilities_en": [
+      "Parallel sweep forks are now explicitly told to flag suspected same-event overlap with the other lane in their own reports, instead of only being caught manually at the merge step — written into daily-digest/SKILL.md itself.",
+      "When a bug report names a specific CLI tool's version threshold, now check whether this machine has that tool installed and at what version; if it's installed and outside the affected range, the verification itself can become an executable hands_on rather than just a line in some other item's why."
+    ]
+  },
+  "partial": false
+}
