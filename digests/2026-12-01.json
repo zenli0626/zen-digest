@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-01",
+  "banner": "停 8 分钟，缓存重建贵 25 倍",
+  "banner_en": "Pause for 8 minutes, pay 25x to rebuild the cache",
+  "image": {
+    "src": "digests/img/2026-12-01.png",
+    "caption": "Requesty 博客《Claude 5 分钟提示缓存 vs GPT 30 分钟缓存》的题图；该文统计了 30 天编码 agent 流量，测出开发者离开期间重建过期缓存占 Claude 总账单 23.1%。（图：Requesty 博客）",
+    "caption_en": "The share card for Requesty's post 'Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses'; across 30 days of coding-agent traffic it measured 23.1% of the Claude bill going to rebuilding caches that expired while the developer was away. (Image: Requesty blog)"
+  },
+  "actions": [
+    {
+      "text": "先拉最近一周的 agent 账单，量出“重建过期缓存”占了多少，再把长时间暂停挪进 1 小时缓存窗口或改成连续批处理。约 10 到 15 分钟。做完你能指着账单说清哪几笔是空档烧掉的，并决定要不要开 1 小时缓存（写入按 2.0 倍计价，但躲开整段重写）。背景：同价模型只差缓存默认多久过期，一次暂停就能把单轮成本放大几十倍。",
+      "text_en": "Pull the last week of your agent bill, measure how much of it is rebuilding expired caches, then move long pauses into the 1-hour cache window or batch work into continuous blocks. About 10-15 minutes. You'll be able to point at the bill and say which charges came from pauses, and decide whether the 1-hour cache is worth it (writes are billed at 2.0x, but you avoid rewriting the whole prefix). Background: identically priced models differ only in the default cache lifetime, and one pause can multiply a single turn's cost by tens of times.",
+      "source": "Requesty 团队 · Hacker News",
+      "source_en": "Requesty team · Hacker News",
+      "source_url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+    },
+    {
+      "text": "把“许可证的收入门槛”加进你的模型选型表，再对着 Amazon Ergo 的协议读一遍。约 20 分钟。做完选型表多一列，签约前能说出自己的用量会不会触发单独授权。背景：Ergo 官网写免费可商用、可微调再分发；“转售模型 API 且营收超门槛要另签”出自二手整理，读协议时以原文为准。",
+      "text_en": "Add 'revenue threshold in the license' as a column in your model shortlist, then read it against the Amazon Ergo license. About 20 minutes. Your shortlist gains a column and, before signing, you can say whether your usage triggers a separate agreement. Background: Amazon's Ergo page says the weights are free to use commercially, fine-tune and redistribute; the 'reselling the model API above a revenue threshold requires a separate deal' point comes from a secondhand recap, so trust the license text when you actually read it.",
+      "source": "Amazon Frontier Model Research · Hacker News",
+      "source_en": "Amazon Frontier Model Research · Hacker News",
+      "source_url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+      "text": "给你手上的 AI 功能先写一张 5 到 9 条、每条都能打分的评测表，再接下一个模型。约 30 分钟。做完下一版模型进来时，你能用同一张表打分，指出具体哪一条退步了。背景：Canva 把一张九项设计评分表当成造模型的一环，而不是上线前临时补。",
+      "text_en": "Write a 5-to-9-item scorecard for your AI feature first, with a score on every item, and only then plug in the next model. About 30 minutes. When the next model version arrives, you can score it on the same table and name exactly which item regressed. Background: Canva treats a nine-part design rubric as part of building the model, not a last-minute addition before launch.",
+      "source": "Latent Space · Canva",
+      "source_en": "Latent Space · Canva",
+      "source_url": "https://latent.space/p/canva/"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚一刻钟：用 ty 给一个 Python 项目做类型检查",
+    "title_en": "Tonight, 15 minutes: type-check a Python project with ty",
+    "why": "ty 1.0 今天发布，Rust 写，OpenAI 已经把它设为默认类型检查器，内部迁移中位数是 24 倍加速、峰值内存降 73%。值得在自己的 Python 项目上跑一遍，看它多快把类型错误捞出来。它在 16/18 个生态项目上最快，比 Pyrefly 快 1.46 倍，比 Zuban 快 3.56 倍。",
+    "why_en": "ty shipped 1.0 today. It's written in Rust, OpenAI has already made it its default type checker, and the internal migration delivered a median 24x speedup with a 73% cut in peak memory. It's worth running once on your own Python project to see how fast it surfaces type errors. It was fastest on 16 of 18 ecosystem projects, 1.46x faster than Pyrefly and 3.56x faster than Zuban.",
+    "time": "约 15 分钟",
+    "time_en": "About 15 minutes",
+    "steps": [
+      "装：有 uv 的话一条命令 uv tool install ty@latest；没装 uv 就用 pipx install ty，或按 Astral 文档走。",
+      "cd 到一个 Python 项目根目录，跑 ty check。第一次会把整个项目过一遍，看它报的类型问题。",
+      "挑第一条报错，判断是真 bug 还是类型标注不全；只想看某个文件就 ty check path/to/file.py。",
+      "想进编辑器就装它的 VS Code 扩展，保存即报。",
+      "验收：记下 ty 跑完的耗时和报错数，跟你现在用的 mypy 或 pyright 比一下。"
+    ],
+    "steps_en": [
+      "Install: with uv, one command — uv tool install ty@latest ; without uv, use pipx install ty or follow Astral's docs.",
+      "cd into a Python project root and run ty check. The first pass goes over the whole project; look at the type issues it reports.",
+      "Take the first error and decide whether it's a real bug or missing type annotations; to check one file, run ty check path/to/file.py.",
+      "For the editor, install its VS Code extension and errors appear on save.",
+      "Verify: note ty's runtime and error count and compare against whatever mypy or pyright you use now."
+    ],
+    "source": "Astral · ty 1.0 发布说明",
+    "source_en": "Astral · ty 1.0 release notes",
+    "source_url": "https://astral.sh/blog/ty-1.0"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "从业者一手讨论和发布首现地；今天从首页 AI 相关高分帖里挑了应用/成本/开源权重三条，点进原文核对数字。",
+      "why_en": "Where practitioners talk first-hand and launches show up; today picked three high-scoring AI front-page posts on applied cost, open weights and security, and checked each against the source.",
+      "items": [
+        {
+          "title": "5 分钟对 30 分钟：编码 agent 的钱花在空档里",
+          "title_en": "Five minutes vs thirty: the coding-agent bill is spent during the pauses",
+          "author": "Requesty 团队 · 经 Hacker News",
+          "author_en": "Requesty team · via Hacker News",
+          "summary": "Requesty 统计了 2026-10-24 到 11-22 三十天里 Claude Code、OpenCode、Codex、Pi、Kilo 的编码 agent 流量：Claude 总账单里 23.1% 花在重建开发者离开期间过期的提示缓存上，GPT 是 9.3%。两家按 token 的缓存倍率一样，差别在默认 TTL：Claude 5 分钟，GPT-6.1 Sol 30 分钟。一次 8 分钟暂停，在 21 万 token 的 Opus 5.5 会话里，把 $0.04 的缓存读变成 $1.05 的缓存写；这种暂停占该窗口内 Opus 5.5 停顿的 81%。5 到 30 分钟的停顿里，Claude 丢掉 15.2% 的账单，GPT 只丢 0.8%。",
+          "summary_en": "Requesty analyzed thirty days (October 24 to November 22, 2026) of coding-agent traffic across Claude Code, OpenCode, Codex, Pi and Kilo: 23.1% of the total Claude bill went to rebuilding prompt caches that expired while the developer was away, versus 9.3% on GPT. Both providers charge the same per-token cache multipliers; the split comes from the default TTL, 5 minutes on Claude against 30 minutes on GPT-6.1 Sol. One 8-minute break on a 210,000-token Opus 5.5 session turns a $0.04 cache read into a $1.05 cache write, and that happens on 81% of Opus 5.5 pauses in that window. On breaks of 5 to 30 minutes, Claude loses 15.2% of the bill and GPT only 0.8%.",
+          "why": "团队比模型通常只看跑分和每 token 单价，漏掉 TTL 这一行。可 agent 的账单更多由“人离开多久”决定：连续跑时缓存一直热，停一下就整段重写。要省钱，先把长暂停挪进 1 小时缓存窗口（写价 2.0 倍），或把任务攒成连续块，而不是换个更便宜的模型。",
+          "why_en": "Teams usually compare models on benchmarks and per-token price and miss the TTL line. But an agent's bill is driven more by how long the human stays away: while it loops, the cache stays warm, and one pause rewrites the whole prefix. To save money, move long pauses into the 1-hour cache window (writes are billed at 2.0x) or batch tasks into continuous blocks, rather than switching to a cheaper model.",
+          "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+        },
+        {
+          "title": "亚马逊开源权重 Ergo：性能进第一梯队，授权留了一条营收线",
+          "title_en": "Amazon's open-weights Ergo lands in the top tier, with a revenue line in the license",
+          "author": "Amazon Frontier Model Research · 经 Hacker News",
+          "author_en": "Amazon Frontier Model Research · via Hacker News",
+          "summary": "Amazon Frontier Model Research 发布 Ergo，1.1 万亿参数、每 token 激活 55B、上下文 100 万，主打软件工程和 agent 工作流。DeepSWE 74.2，在美国开源权重模型里排第一，总榜仅次于 Kimi K3.1 Pro 的 77.9，高于 Opus 5.5 的 71.3。Bedrock 上 $1/$3 每百万输入/输出 token，Trainium3 上标称 400+ token/秒，Turbo 预览到 2,200 token/秒。官网说权重免费（Amazon Ergo Open-Weights License），可运行、微调、修改、再分发、做进商用产品，只受可接受使用政策约束。另据 Latent Space 的 AINews 整理，把它当模型 API 转售、且运营方 12 个月合计营收超 $20M，需要单独签协议。",
+          "summary_en": "Amazon Frontier Model Research released Ergo: 1.1 trillion parameters, 55B active per token, a 1M-token context, aimed at software engineering and agent workflows. It scores 74.2 on DeepSWE, first among U.S. open-weights models and second overall only to Kimi K3.1 Pro's 77.9, ahead of Opus 5.5's 71.3. On Bedrock it costs $1/$3 per million input/output tokens, with a claimed 400+ tokens/sec on Trainium3 and 2,200 tokens/sec in a Turbo preview. Amazon's page says the weights are free under the Amazon Ergo Open-Weights License: run, fine-tune, modify, redistribute and build into commercial products, bound only by an acceptable-use policy. Separately, Latent Space's AINews recap says reselling it as a model-API business whose operator exceeds $20M in aggregate revenue over 12 months requires a separate agreement.",
+          "why": "开源权重带来可控和可定制，但“免费”不等于没有商业条款。许可证里的营收门槛决定了你能拿它做什么生意：小团队自用和微调几乎不受影响，做到要转售模型 API、且规模上来时，条款才生效。选开源模型时，把这条和单价一起看，才不会在增长后才发现要重新谈授权。",
+          "why_en": "Open weights bring control and customization, but free does not mean free of commercial terms. A revenue threshold in the license decides what business you can build on it: small teams using and fine-tuning it are barely affected, and the clause only bites once you resell the model API and scale up. When choosing an open-weights model, read this line alongside the price, so you don't discover after you grow that the license has to be renegotiated.",
+          "url": "https://www.aboutamazon.com/amazon-ergo"
+        },
+        {
+          "title": "所谓「AI 破解加密」：传闻跑了一周，论文其实很窄",
+          "title_en": "The 'AI cracked encryption' story: a week of rumor, a very narrow paper",
+          "author": "Ben Recht · arg min · 经 Hacker News",
+          "author_en": "Ben Recht · arg min · via Hacker News",
+          "summary": "Ben Recht 在评论中复盘了一周的传闻链：11 月 26 日 Scott Aaronson 发文称 AI 实验室「手里有加密领域的大新闻」；随后有人传某公司破解了 2048 位 RSA，Guardian 跟进，马斯克周末转发；到周一，Anthropic 放出的实际结果，是对某个特定后量子方案的「银河级」拟多项式时间量子算法，它要在比宇宙原子数还多的量子比特上运行。Anthropic 自己也说，对已部署方案没有实际威胁，实用参数上的攻击比现有方法慢得多。Recht 的判断是：结果本身很窄，真正的伤害是让传闻跑在论文前面。",
+          "summary_en": "In this essay Ben Recht reconstructs a week of rumor: on November 26 Scott Aaronson posted that AI labs were 'sitting on a bombshell' in cryptography; a tweet then claimed a company had cracked 2048-bit RSA, the Guardian followed, and Musk endorsed it over the weekend; by Monday, Anthropic's actual result was a 'galactic' quasipolynomial-time quantum algorithm against one particular post-quantum scheme, one that would need more qubits than there are atoms in the universe. Anthropic itself said there is no practical threat to deployed schemes, and at practical parameters the attack runs far slower than existing ones. Recht's judgment: the result is narrow, and the real damage was letting the rumor run ahead of the paper.",
+          "why": "这条值得读的不是又一次「AI 威胁论」，而是一个流程问题：一个窄结果如何在 embargo 和转述里被放大成「加密被破解」。对做技术传播和判断的人来说，教训是先把「已发表的结果」和「发布前的传闻」分开，再看它到底能不能落到真实参数上。",
+          "why_en": "What's worth reading here isn't another round of 'AI threat' talk but a process problem: how a narrow result gets amplified into 'encryption is broken' through an embargo and secondhand retelling. For anyone doing technical communication or judgment, the lesson is to separate 'the published result' from 'the pre-publication rumor' first, then ask whether it actually reaches real parameters.",
+          "flag": "这是一篇署名评论，作者措辞激烈；事实部分以 Anthropic 论文与多方转述为准，观点归作者本人。",
+          "flag_en": "This is a signed opinion piece in an aggressive register; the factual parts rest on Anthropic's paper and multiple accounts, while the views are the author's own.",
+          "url": "https://www.argmin.net/p/cryptopocalypse"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "深度长文与 newsletter 带：今天从 Latent Space、Import AI 取了产品/评测与能力边界两条，都有原文可读。",
+      "why_en": "The long-form and newsletter lane: today drew two pieces from Latent Space and Import AI, on product/evals and on capability limits, both readable at the source.",
+      "items": [
+        {
+          "title": "Canva 自己做图像模型：评测是造模型的一部分，不是上线前补",
+          "title_en": "Canva builds its own image model: evals are part of making the model, not a pre-launch patch",
+          "author": "Latent Space（采访 Canva AI 研究负责人 Stef Corazza）",
+          "author_en": "Latent Space (interview with Stef Corazza, Canva's Head of AI Research)",
+          "summary": "Canva 估值约 330 亿美元、2025 年底月活 2.6 亿，面对前沿实验室的压力，自己做起了模型。图像生成/编辑模型 Craft 上月发布时在 DesignArena 排第四，现已落到第 12，每张 3 美分，低于 OpenAI 的 $0.053。Canva AI 研究负责人 Stef Corazza 说，前五到前十模型的差异已经小于人类审美的差异，Canva 的独特数据是在编辑器里拿到的细粒度用户偏好。Craft 先规划布局（scene graph）再扩散出图，用一张九项设计评分表评分并回灌训练。Corazza 强调评测不是模型建完再补，是造模型的一环；AI 只能覆盖用户意图的 70% 到 80%，所以可编辑性才是重点。Canva 还用 MCP 把 AI 产品接到外部助手。",
+          "summary_en": "Canva is worth roughly $33 billion with 260 million monthly users at the end of 2025, and under pressure from the frontier labs it started building its own models. Its image generation/editing model Craft ranked fourth on DesignArena at launch last month and has since fallen to 12th, at 3 cents per image versus OpenAI's $0.053. Canva's Head of AI Research, Stef Corazza, says the spread across the top five to ten models is now smaller than the spread in human taste, and that Canva's distinctive data is the fine-grained user preference captured inside its editor. Craft plans the layout as a scene graph, then diffuses it into pixels, scoring output against a nine-part design rubric that feeds back into training. Corazza stresses that evals aren't bolted on after the model is built but are part of building it; AI covers only 70-80% of user intent, so editability is the point. Canva also uses MCP to connect its AI products to external assistants.",
+          "why": "对在位产品来说，自研模型的护城河不在模型本身，而在「评测循环 + 工作流里的偏好数据」：榜单会变，能不能用一张自己的评分表持续把质量卡住，才是团队能控制的部分。把评测前置，换模型时才不会被 PR 文案牵着走。",
+          "why_en": "For an incumbent, the moat in building its own model isn't the model but the eval loop plus the preference data inside the workflow: rankings move, and what a team can actually control is whether its own scorecard keeps quality in check. Put evals first, and you won't be led by the PR copy when you swap models.",
+          "url": "https://latent.space/p/canva/"
+        },
+        {
+          "title": "强模型会做题，但还不会自己做实验",
+          "title_en": "Strong models can answer questions, but they can't yet run the experiment",
+          "author": "Jack Clark · Import AI",
+          "author_en": "Jack Clark · Import AI",
+          "summary": "Import AI 第 483 期整理了两项测试。WorldLeague 用 60 个模拟机器人任务考模型的具身能力，最高分 Claude Fable 5.2 只有 21.67%，其后 GPT-6.1-Sol 15%、GPT-6-Astra 13.33%、DeepSeek-44.1-Flash 8.33%。上海交大和南洋理工的 MatScope 考材料科学：单项任务 M1 成功率 13.5% 到 19%；给 agent 工具去检索文献后，Astra 从 17.82% 升到 19.42%、Fable 从 15.19% 到 19.41%，提升有限；到了要沿依赖链预测、并随新证据改判断的 MatEvoBench-20，Astra 从 32% 升到 37.5%，Fable 从 21.42% 升到 37.67%。结论是：强模型在单点计算和物理解释上不错，但要连招、纠错、用新数据改预测就掉链子。",
+          "summary_en": "Import AI issue 483 covers two tests. WorldLeague uses 60 simulated robot tasks to probe embodied skill, and the top score, Claude Fable 5.2, is only 21.67%, followed by GPT-6.1-Sol at 15%, GPT-6-Astra at 13.33% and DeepSeek-44.1-Flash at 8.33%. MatScope, from Shanghai Jiao Tong University and Nanyang Technological University, tests materials science: success on the single-task M1 ranged from 13.5% to 19%, and once agents were given tools to search the held-out literature, Astra rose from 17.82% to 19.42% and Fable from 15.19% to 19.41%, limited gains; on MatEvoBench-20, which requires predicting along dependency chains and revising as new evidence arrives, Astra rose from 32% to 37.5% and Fable from 21.42% to 37.67%. The takeaway: strong models do fine on isolated calculation and physical explanation but fall down when they must chain steps, recover from failure, and update predictions on new data.",
+          "why": "「能力强」和「能独立做研究」是两件事。评测 agent 时，别只看单题准确率，要看它失败后能不能自己恢复、能不能把上一步的结论带进下一步。要押注自主科研，先把这两项测出来。",
+          "why_en": "Being capable and being able to do research on your own are two different things. When evaluating an agent, don't just look at per-question accuracy; look at whether it can recover after failure and carry the previous step's conclusion into the next. If you're going to bet on autonomous science, measure those two things first.",
+          "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今天这几条材料落到同一个点：真正决定结果的，多是榜单之外那些没人愿意细读的条款和设置。模型单价可以一样，缓存多久过期却让单轮成本差出数十倍；权重可以免费下载，能不能转售、营收到了多少要另谈，写在协议里而不是发布会上；模型排在什么位置会变，能不能在上线前用一张自己的评分表把它卡住，才是团队能控制的。另一面也清楚：标题里的「突破」常跑在论文前面，落到真实参数上往往比传闻窄得多。所以比「哪个模型更强」更该问的是：哪些设置、条款、评测是我能改、又真在决定账单和成品率的。这几样都不进跑分，却都进账单。",
+  "meta_read_en": "Today's material lands on one point: what decides the outcome is mostly the settings and terms outside the leaderboard, the ones nobody wants to read closely. Two models can cost the same per token, yet how long the cache lives makes a single turn cost tens of times more; weights can be free to download, while whether you can resell them, and at what revenue, gets settled in a license rather than a launch post; a model's ranking moves, and whether you can gate it with your own scorecard before it ships is the part a team actually controls. The other side is just as clear: the 'breakthrough' in a headline usually runs ahead of the paper, and on real parameters it ends up far narrower than the rumor. So the better question than 'which model is stronger' is 'which settings, terms and evals can I change, and which of them actually move the bill and the yield.' None of these show up in a benchmark. All of them show up in the invoice.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "language": "Python",
+      "stars": 31877,
+      "stars_today": 1587
+    },
+    {
+      "rank": 2,
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "stars": 330663,
+      "stars_today": 1022
+    },
+    {
+      "rank": 3,
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "language": "Python",
+      "stars": 69484,
+      "stars_today": 618
+    },
+    {
+      "rank": 4,
+      "name": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "language": "Python",
+      "stars": 74346,
+      "stars_today": 699
+    },
+    {
+      "rank": 5,
+      "name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "language": "TypeScript",
+      "stars": 20875,
+      "stars_today": 228
+    },
+    {
+      "rank": 6,
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "language": "TypeScript",
+      "stars": 214614,
+      "stars_today": 814
+    },
+    {
+      "rank": 7,
+      "name": "nginx/nginx",
+      "url": "https://github.com/nginx/nginx",
+      "description": "The official NGINX Open Source repository.",
+      "language": "C",
+      "stars": 34158,
+      "stars_today": 145
+    },
+    {
+      "rank": 8,
+      "name": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "language": "C++",
+      "stars": 13484,
+      "stars_today": 164
+    },
+    {
+      "rank": 9,
+      "name": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "language": "HTML",
+      "stars": 77227,
+      "stars_today": 897
+    },
+    {
+      "rank": 10,
+      "name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "language": "Python",
+      "stars": 79002,
+      "stars_today": 757
+    }
+  ],
+  "ota": {
+    "learned": [
+      "观察：模型报价单少了「缓存 TTL」这一行。同价的两个 $2/M 模型，暂停 8 分钟后 Claude 的 5 分钟缓存已过期、下一轮按 1.25 倍重写整个 21 万 token 前缀（$0.04 的读变成 $1.05 的写），GPT 的 30 分钟缓存还在。选模型、排任务时，暂停的分布和 TTL 比单价更能决定账单。",
+      "观察：Canva 的 AI 研究负责人 Stef Corazza 说，评测不是模型建好再补，而是造模型的一部分，他们用一张九项设计评分表给每张图打分，再回灌训练；产品侧每次换模型都该先有这张表，而不是换完再找退步。",
+      "已实施（cloud，待笔记本采纳）：把「比较模型要比缓存 TTL 和暂停成本，不只比单价」追加进 ota-ledger，作为成本/GTM 链的新一条，待下次笔记本会话落地成记忆或技能。",
+      "已验证：二手整理给出的硬条款，原文若没有，就不能写成厂商自己的话。今天查 Amazon Ergo 官网，只写了免费、可商用/微调/再分发；「当模型 API 转售且 12 个月营收超 $20M 需另签」这条只在 Latent Space 的 AINews 整理里。条目里已分开署名。"
+    ],
+    "learned_en": [
+      "Observation: the model price sheet is missing a 'cache TTL' line. Two models at the same $2/M price, after an 8-minute pause: Claude's 5-minute cache has expired and the next turn rewrites the whole 210,000-token prefix at 1.25x (a $0.04 read becomes a $1.05 write), while GPT's 30-minute cache is still warm. When choosing a model or scheduling tasks, the pause distribution and the TTL shape the bill more than the token price.",
+      "Observation: Canva's Head of AI Research, Stef Corazza, says evals aren't bolted on after the model is built but are part of building it — they score every image against a nine-part design rubric and feed that back into training; a product team should have that table before it swaps models, not after it's hunting for regressions.",
+      "Implemented (cloud, queued for the laptop): appended 'compare models on cache TTL and the cost of pauses, not token price alone' to the OTA ledger as a new entry in the cost/GTM chain, to land as a memory or skill on the next laptop session.",
+      "Verified: a hard term that appears only in a secondhand recap must not be written as the vendor's own wording. Checking Amazon's Ergo page today, it says only free, commercial-use, fine-tune, redistribute; the clause 'reselling the model API above $20M in 12-month revenue requires a separate agreement' appears only in Latent Space's AINews recap. The item now credits each to its own source."
+    ],
+    "new_capabilities": [
+      "遇到二手整理里的一条硬条款（营收门槛、授权限制、具体阈值），先回原文核一遍；原文没有，就只挂在整理方名下，不写成厂商自己的条款。今天在 Amazon Ergo 的 $20M 门槛上就是这么处理的。"
+    ],
+    "new_capabilities_en": [
+      "When a secondhand recap contains a hard term (a revenue threshold, a licensing restriction, a specific cutoff), check it against the primary source first; if the primary doesn't contain it, attribute it to the summarizer, not the vendor. That is how the $20M clause on Amazon Ergo was handled today."
+    ]
+  },
+  "partial": false
+}
