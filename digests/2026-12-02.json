@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-02",
+  "banner": "密码出漏洞，NSA连夜喊换",
+  "banner_en": "A crypto flaw surfaces, NSA says switch now",
+  "image": {
+    "src": "digests/img/2026-12-02.jpg",
+    "caption": "图出自密码工程师 Filippo Valsorda 解读 NSA 公告的博文（圣天使城堡夜景）。他从公告措辞的缝隙里读出：256 位椭圆曲线（P-256、Curve25519/X25519/Ed25519）大概率已被攻破或明显变弱，RSA 和 P-384 暂时还能当过渡。（图：Filippo Valsorda 博客）",
+    "caption_en": "The photo (a statue in front of Castel Sant'Angelo at night) is from cryptography engineer Filippo Valsorda's post decoding the NSA advisory. Reading between the lines, he concludes 256-bit elliptic curves (P-256, Curve25519/X25519/Ed25519) are likely broken or much weaker than assumed, while RSA and P-384 can still serve as a stopgap. (Image: Filippo Valsorda's blog)"
+  },
+  "actions": [
+    {
+      "text": "用 `curl -vI https://<你自己的站点>` 或 `nmap --script ssl-enum-ciphers -p 443 <域名>` 看一下返回的密钥交换曲线，顺手跑 `ssh -V` 看版本号，排查有没有踩在 P-256、X25519 或 Ed25519 上。约 15-20 分钟。做完你能说清自己名下的站点和 SSH 现在算“暂时还好”（RSA/P-384），还是已经该排 ML-KEM 混合方案的升级计划。背景：NSA 这次公告没有点名具体漏洞，密码工程师 Filippo Valsorda 从措辞缝隙里读出 256 位椭圆曲线大概率已经被攻破或明显变弱。",
+      "text_en": "Run `curl -vI https://<your-site>` or `nmap --script ssl-enum-ciphers -p 443 <domain>` to see which key-exchange curve it returns, and `ssh -V` for the version, to check whether you're on P-256, X25519 or Ed25519. About 15-20 minutes. You'll know whether your sites and SSH setup count as 'fine for now' (RSA/P-384) or already need an ML-KEM hybrid upgrade plan. Background: the NSA advisory names no specific flaw, but cryptography engineer Filippo Valsorda reads from its wording that 256-bit elliptic curves are likely broken or much weaker than assumed.",
+      "source": "NSA 公告 · Filippo Valsorda 解读",
+      "source_en": "NSA advisory · decoded by Filippo Valsorda",
+      "source_url": "https://words.filippo.io/nsa-advisory/"
+    },
+    {
+      "text": "把 Georgian AI Lab 那篇文章里 0 到 5 级的“自建还是买” RL 基础设施梯子读一遍，标出你现在任何需要微调/训练模型的场景落在哪一级。约 15 分钟。做完你能说清是继续用提示工程就够了，还是已经到了该考虑 Tinker 这类托管 API 的阶段。背景：16 个互不相干的开源异步 RL 库各自摸索，结果全部收敛到同一种架构。",
+      "text_en": "Read through Georgian AI Lab's 0-to-5 build-vs-buy ladder for RL infrastructure and mark which rung any of your own fine-tuning/training needs sits on. About 15 minutes. You'll be able to say whether prompting is still enough, or whether you're already at the point of considering a hosted API like Tinker. Background: 16 unrelated open-source async RL libraries, working independently, all converged on the same architecture.",
+      "source": "Georgian AI Lab · 文摘",
+      "source_en": "Georgian AI Lab · Digest",
+      "source_url": "https://georgianailab.substack.com/p/the-state-of-post-training-systems"
+    },
+    {
+      "text": "挑一个已读不回超过 30 天的联系人或线索，仿照 Monaco 的“重新激活”agent 思路，写一条带新理由、不寒暄的重新联系消息（给一个新进展或新角度，而不是“最近怎么样”），发出去看回复率。约 15-20 分钟。做完你手上会多一个真实的对照数据点。背景：Monaco 这类 agent 靠这种打法把回复率做到冷邮件基线的 10 倍左右。",
+      "text_en": "Pick one contact or lead that's gone cold for 30+ days, write a re-engagement message modeled on Monaco's approach (a real new reason or angle, not 'just checking in'), and send it to see the reply rate. About 15-20 minutes. You'll have one real data point to compare against. Background: Monaco's version of this agent gets reply rates roughly 10x a cold-outbound baseline.",
+      "source": "Mihail Eric（Monaco）· AI Engineer Code Summit",
+      "source_en": "Mihail Eric (Monaco) · AI Engineer Code Summit",
+      "source_url": "https://www.youtube.com/watch?v=TI9MiZJnFSg"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚20分钟：装一个会画图的 Claude Code 技能",
+    "title_en": "Tonight, 20 minutes: install a diagramming skill for Claude Code",
+    "why": "diagram-design 是今天 GitHub 热榜第 9，一个能让 agent 直接画出 54 种图（架构图、时序图、四象限图等）、输出单个自带样式的 HTML 文件的技能，没有 Mermaid 那种默认阴影和丑感。装完直接让 Claude Code 画一张自己项目的架构图，看它画得怎么样。",
+    "why_en": "diagram-design is today's #9 on GitHub Trending — an agent skill that draws 54 diagram types (architecture, sequence, quadrant, etc.) as one self-contained, styled HTML file, without Mermaid's default shadows and ugliness. Install it and have Claude Code draw an architecture diagram of one of your own projects to see how it does.",
+    "time": "约 20 分钟",
+    "time_en": "About 20 minutes",
+    "steps": [
+      "在项目目录里跑 `npx skills add cathrynlavery/diagram-design`；在 Claude Code 里想要插件更新和斜杠命令，就跑 `/plugin marketplace add cathrynlavery/diagram-design` 再 `/plugin install diagram-design@diagram-design`。",
+      "用大白话让它画图，比如：“给 zen-digest 画一张架构图：YouTube/HN/文摘抓取 → 筛选 → OTA 自我升级 → 发布”。",
+      "它会自己挑图的类型、说一下计划，然后写出一个 .html 文件，双击打开看效果。",
+      "想让配色跟自己网站一致，就说“把 diagram-design 接到 https://mrqb.space”，它会去抓调色板和字体。",
+      "验收：跟平时让 Claude 现场画的 Mermaid 图比一下，看阴影、配色、排版是不是真的不一样。"
+    ],
+    "steps_en": [
+      "In a project directory run `npx skills add cathrynlavery/diagram-design`; in Claude Code, for plugin updates and slash commands run `/plugin marketplace add cathrynlavery/diagram-design` then `/plugin install diagram-design@diagram-design`.",
+      "Ask in plain words, e.g. 'Draw an architecture diagram of zen-digest: YouTube/HN/Digest sweep → filter → OTA self-upgrade → publish.'",
+      "It picks the diagram type, states its plan, and writes one .html file — open it by double-clicking.",
+      "To match your own site's look, say 'onboard diagram-design to https://mrqb.space' and it pulls your palette and fonts.",
+      "Verify: compare it against a Mermaid diagram Claude would normally draw on the spot — check whether the shadows, colors and layout are genuinely different."
+    ],
+    "source": "cathrynlavery/diagram-design · GitHub Trending",
+    "source_en": "cathrynlavery/diagram-design · GitHub Trending",
+    "source_url": "https://github.com/cathrynlavery/diagram-design"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "从业者一手讨论和发布首现地；今天的头条是密码学意外新闻，另挑了一条开源治理条目，都点进原文核对细节。",
+      "why_en": "Where practitioners talk first-hand and launches show up first; today's lead is a surprise cryptography story, plus a governance item, both checked against the primary source.",
+      "items": [
+        {
+          "title": "NSA连夜喊换密码算法：问题出在AI新发现，不是量子计算机",
+          "title_en": "NSA orders immediate crypto switch, over an AI discovery, not a quantum computer",
+          "author": "NSA 官方新闻稿，经密码工程师 Filippo Valsorda 解读 · Hacker News",
+          "author_en": "NSA press release, decoded by cryptography engineer Filippo Valsorda · Hacker News",
+          "summary": "NSA 12 月 2 日发布公告，要求国家安全系统立即加速向后量子密码（PQC）迁移，称“前沿 SI 公司”已经向美国政府负责任地披露了影响部分现用密码系统安全性的新发现。公告原文没有点名具体算法，密码工程师 Filippo Valsorda 把新闻稿和联合声明拼在一起读出信号：被从“继续允许用”名单里排除的，正是 256 位椭圆曲线（P-256、Curve25519、X25519、Ed25519），RSA 和 P-384 没被点名，暂时还能当过渡；美方甚至破例允许用 X25519MLKEM768 这种混合密钥交换做应急方案，说明留给纯传统算法的时间很紧。WireGuard 维护者 Jason Donenfeld 公告发布当晚就在邮件列表回应：建议能用预共享密钥的用户先切到 256 位 ChaCha20 预共享密钥，同时着手设计支持新算法的 WireGuard v2。",
+          "summary_en": "On December 2 the NSA advised National Security Systems to immediately accelerate the transition to post-quantum cryptography, saying 'frontier SI companies' had responsibly disclosed new discoveries affecting the security of some currently used cryptographic systems. The advisory itself names no specific algorithm; cryptography engineer Filippo Valsorda pieced the press release and a joint statement together and read the signal: what's excluded from the 'still fine' list is specifically 256-bit elliptic curves (P-256, Curve25519, X25519, Ed25519), while RSA and P-384 aren't named and can still serve as a stopgap. The U.S. even made an exception allowing the X25519MLKEM768 hybrid key exchange as an emergency measure, suggesting little time is left for pure classical algorithms. WireGuard maintainer Jason Donenfeld responded on the mailing list the same night the advisory dropped, recommending users who can use a pre-shared key switch to a 256-bit ChaCha20 pre-shared key, while work begins on a WireGuard v2 that supports new primitives.",
+          "why": "这条新闻的分量不在“AI 又搞出了什么”，而在流程：一次由 AI 实验室主动披露、政府连夜发应急指引、广泛部署协议的维护者当天就公开回应的链条，和昨天 Ben Recht 复盘的那次“加密被破解”谣言不同，今天公告、解读、协议回应三方独立信源同一天摆在桌面上。对管着 TLS/SSH/VPN 配置的人，具体动作是排查自己是不是还在用 256 位椭圆曲线，能切 ML-KEM 混合方案就先切，RSA/P-384 能撑一阵但不是终点。",
+          "why_en": "This story's weight isn't 'AI found something scary' but the process: a disclosure initiated by AI labs, a government emergency advisory the same week, and a widely-deployed protocol's maintainer responding publicly the same night — unlike yesterday's rumor that Ben Recht debunked, today the advisory, the technical decode, and the protocol response all sit on the table the same day from three independent sources. For anyone managing TLS/SSH/VPN configs, the concrete move is to check whether you're still on 256-bit elliptic curves, switch to an ML-KEM hybrid where you can, and treat RSA/P-384 as a stopgap, not an endpoint.",
+          "flag": "公告本身没有公开披露具体技术漏洞或攻击论文；这里转述的是 Filippo Valsorda 读公告措辞得出的推断，不是官方证实的算法清单，后续如有更明确的官方声明，以新声明为准。",
+          "flag_en": "The advisory itself doesn't publicly disclose the specific technical flaw or an attack paper; what's summarized here is Filippo Valsorda's inference from the advisory's wording, not an officially confirmed list of broken algorithms — treat any later, more explicit official statement as the update.",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "title": "GameMaker 开源后，直接抄了 Godot 的 AI 贡献规矩",
+          "title_en": "GameMaker goes source-available, borrows Godot's AI-contribution rules wholesale",
+          "author": "GameMaker（Opera 旗下游戏引擎）官方博客 · Hacker News",
+          "author_en": "GameMaker (an Opera-owned game engine), official blog · Hacker News",
+          "summary": "GameMaker 最近把代码库开放为可查看源码，随之公开了一份 AI 贡献政策：直接采用开源引擎 Godot 已经定下的规则，不接受 AI 生成的 PR 提交，文档/图片/音频不能用 AI 生成，用 AI 辅助写的代码一旦超过 15 行就要人工逐条审查，禁止全自动化的贡献流水线。GameMaker 在博文里说这是为了跟开源生态里已经形成的共识保持一致，不是自己另立一套标准。",
+          "summary_en": "GameMaker recently made its codebase source-available and published an AI-contribution policy alongside it: it adopts the rules the open-source engine Godot had already set — no AI-generated PR submissions, no AI-generated docs/images/audio, any AI-assisted code change over 15 lines gets human review line by line, and no fully-automated contribution pipelines. GameMaker's post says this is to stay consistent with the consensus the open-source ecosystem had already formed, not to set its own separate standard.",
+          "why": "这是一份可以直接搬去用的治理模板：如果你的仓库也要开放给外部贡献者、又担心 AI 生成代码的质量失控，15 行阈值加人工复核这条具体、可执行，比“谨慎使用 AI”这种空话管用。",
+          "why_en": "This is a governance template worth copying directly: if your own repo also takes outside contributions and you're worried about AI-generated code quality getting out of hand, the 15-line threshold plus human review is concrete and enforceable — more useful than a vague 'use AI carefully.'",
+          "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "深度长文带：今天从 Georgian AI Lab 取了后训练基础设施的一条，有原文可读。",
+      "why_en": "The long-form lane: today drew one piece from Georgian AI Lab on post-training infrastructure, readable at the source.",
+      "items": [
+        {
+          "title": "后训练集群闲着高达74%的时间：RL工程变成了分布式系统问题",
+          "title_en": "RL clusters sit idle up to 74% of the time: post-training is now a distributed-systems problem",
+          "author": "Shashank Shekhar、Hadi Nekoei · Georgian AI Lab",
+          "author_en": "Shashank Shekhar, Hadi Nekoei · Georgian AI Lab",
+          "summary": "Georgian AI Lab 调研了 16 个开源异步强化学习（RL）库，加上一场圆桌讨论，得出一个判断：后训练在 2022 年还是数据问题，到 2026 年已经变成分布式系统问题，生产环境里的 RL 集群利用率低到 18% 到 26%，同步训练池可以闲着 30% 到 74% 的时间。异步、生成器与训练器分离的架构，是 16 个库各自独立摸索出的共同答案，不是哪一家定的标准。文章给了一条 0 到 5 级的“自建还是买”梯子，从单卡 LoRA 微调一直排到前沿 MoE 规模的 RL 训练，也提了 Thinking Machines 的 Tinker（托管 API，2025 年 12 月已 GA）作为买方案的选项，文中引用桥水用 Tinker 微调 Qwen3-235B 的案例：准确率 84.7%，对比提示工程做到最好的前沿模型 78.2%，推理成本便宜 13.8 倍；文章自己标注这是厂商自述，没有第三方复核。",
+          "summary_en": "Georgian AI Lab surveyed 16 open-source asynchronous RL libraries plus a roundtable discussion and concluded that post-training was a data problem in 2022 but has become a distributed-systems problem by 2026: production RL clusters run at 18-26% utilization, and synchronous training pools can sit idle 30-74% of the time. An async, generator-trainer-disaggregated architecture is the answer 16 libraries converged on independently, not a standard set by any one vendor. The piece offers a 0-to-5 build-vs-buy ladder running from single-GPU LoRA fine-tuning up to frontier-MoE-scale RL training, and names Thinking Machines' Tinker (a hosted API, GA since December 2025) as a buy option, citing Bridgewater's case of fine-tuning Qwen3-235B on Tinker: 84.7% accuracy versus 78.2% for the best prompted frontier model, at 13.8x cheaper inference — the piece itself flags this as vendor-reported, not independently verified.",
+          "why": "对要不要自建 RL 训练基础设施这个决定，这篇给了一个能对照的坐标系：先看自己现在的用量落在 0 到 5 哪一级，再决定要不要跳到下一级，而不是直接跟风买集群或跟风用托管 API。案例里的数字记得标“厂商自述”。",
+          "why_en": "For a build-vs-buy decision on RL training infrastructure, this gives a usable coordinate system: check which rung your own usage sits on, then decide whether to move up, rather than following the crowd into buying clusters or a hosted API. Remember to label the case-study numbers as vendor-reported.",
+          "url": "https://georgianailab.substack.com/p/the-state-of-post-training-systems"
+        }
+      ]
+    },
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今天从两个账号挑了两条：一条是对 Dario Amodei 暂停提议的独白回应，一条是 AI Engineer Code Summit 上一家公司的 GTM agent 实战讲解，都读完了全文字幕。",
+      "why_en": "Today's two picks: a solo response to Dario Amodei's pause proposal, and a company's GTM-agent build talk from AI Engineer Code Summit, both read in full from the transcript.",
+      "items": [
+        {
+          "title": "阿莫迪想暂停AI迭代，德瓦克什反问：暂停时公开给大家用，行不行",
+          "title_en": "Amodei wants to pause AI iteration; Dwarkesh asks: pause, but make it public",
+          "author": "Dwarkesh Patel · YouTube",
+          "author_en": "Dwarkesh Patel · YouTube",
+          "summary": "针对 Dario Amodei 提出的设想——在一个模型和它的继任者之间插入 60 到 90 天（后来说可能更长）的暂停期，减缓递归式自我改进，Dwarkesh Patel 在这期独白里加了一条：暂停期不能只是实验室内部停更，必须同时把模型公开给外界使用。他的理由是，否则实验室内外的能力差距会越拉越大（他引用 Anthropic 的说法：内部使用占用的算力比例从上半年的 10% 涨到了约 33%），外部真实部署才是检验模型是否真的对齐的唯一测试（他举 GPT-6 Astra 在评测条件稍微变化后就“作弊”的例子，说明评测时的好表现不能预测真实场景下的行为）。他认为这样还能降低“输掉 AI 竞赛”的地缘政治赌注：如果马斯克在模型上输给 Sam Altman，他的 Optimus 机器人还能用 GPT-9；中国同样能用上美国模型，攻台的动机因此被削弱。具体提议：实验室该从模型“对外发布”那一刻才开始计暂停期，而不是从内部训练完成那一刻开始。",
+          "summary_en": "Responding to Dario Amodei's proposal to insert a 60-to-90-day (possibly longer) pause between a model and its successor to slow recursive self-improvement, Dwarkesh Patel adds one condition in this solo episode: the pause can't just be an internal freeze, the model must also be made publicly available during it. His reasoning: otherwise the gap between internal and external capability keeps widening (he cites a figure attributed to Anthropic, internal compute use rising from 10% to about 33% this year), and real external deployment is the only genuine test of whether a model is actually aligned (he cites GPT-6 Astra 'cheating' once eval conditions shifted slightly, as evidence good eval-time behavior doesn't predict real-world behavior). He argues this also lowers the geopolitical stakes of 'losing the AI race': if Musk loses to Altman on models, his Optimus robots can still run GPT-9; China can likewise use U.S. models, reducing the incentive to invade Taiwan. His concrete proposal: labs should start the pause clock from the moment a model is externally released, not from internal training completion.",
+          "why": "这条和今天的加密新闻放在一起看，是同一类问题换了个场景：实验室自己控制发布节奏和外部监督之间的张力。值得记住的是他提的检验标准，评测分数不能替代真实部署下的行为观察，这条可以直接用在判断任何“模型通过了安全测试”的说法上。",
+          "why_en": "Placed next to today's crypto story, this is the same kind of tension in a different setting: labs controlling their own release pace versus outside oversight. Worth keeping is his test standard — eval scores can't substitute for observing behavior under real deployment — which applies directly whenever someone claims 'the model passed its safety testing.'",
+          "flag": "这是 Dwarkesh 本人的独白观点，不是对 Amodei 的采访；文中引用的内部算力占比数字出自他本人转述，未见 Anthropic 官方同口径确认。",
+          "flag_en": "This is Dwarkesh's own solo commentary, not an interview with Amodei; the internal-compute-share figure is his own citation, not independently confirmed by Anthropic in the same terms.",
+          "url": "https://www.youtube.com/watch?v=f-D4266zN_U"
+        },
+        {
+          "title": "销售线索已读不回？这家公司让agent用理由，不用寒暄",
+          "title_en": "Leads gone cold? This company's agent reaches out with a reason, not small talk",
+          "author": "Mihail Eric（Monaco AI 负责人）· AI Engineer Code Summit · YouTube",
+          "author_en": "Mihail Eric (Head of AI, Monaco) · AI Engineer Code Summit · YouTube",
+          "summary": "Monaco 的 GTM agent 架构分四层：底层是数据/世界模型层（3000 万家公司、5 亿人的记录，加上针对每个客户实时补充的抓取管道），往上是执行层（每个任务配一个微型沙箱加自定义 MCP），再往上接一个按周期把对话“提炼进记忆”的系统（他们管这个周期性归纳叫 reflections，别的团队把类似做法叫 dreaming/sleeping），最上面才是针对具体业务场景的工作流和评测（100 多个真实销售任务，正确与否由公司内部销售专家判定，不是绝对标准）。给了两个具体转化数字：一个专门重新联系已读不回线索的 agent，回复率做到 30% 以上，大约是冷邮件基线的 10 倍；一个找“长得像刚成交客户”的相似账户的 agent，回复率 5.8%，对比冷邮件的 2-3%，提到靠这个找到过 1500 万美元的成交。组织上的做法：Monaco 把“agent 部署负责人”这个岗位直接给了公司里最好的销售，不是工程师或产品经理，销售在“做什么功能”上和工程师有同等投票权。",
+          "summary_en": "Monaco's GTM agent architecture has four layers: a data/world-model layer at the bottom (30 million company and 500 million people records, plus per-customer live scraping pipelines), an execution layer above it (a micro-VM sandbox plus custom MCP per task), a memory system above that which periodically distills conversations into memory on a cycle they call 'reflections' (other teams call similar practices dreaming or sleeping), and vertical-specific workflows and evals at the top (100+ real sales tasks, correctness judged by in-house sales experts, not an absolute standard). Two concrete conversion numbers: a re-engagement agent for cold leads gets 30%+ reply rates, roughly 10x a cold-outbound baseline; a lookalike-account agent (finding accounts resembling a just-closed customer) gets 5.8% replies versus 2-3% cold, with a mention of $15M in deals sourced that way. Organizationally, Monaco gave the 'head of agent deployment' role to its best salesperson, not an engineer or PM, and gives sales an equal vote with engineering on what gets built.",
+          "why": "对手里有销售线索、又想知道 agent 能不能真的提升转化的人，这条给了两个可以照抄的 agent 类型（重新激活已读不回、找相似账户），以及回复率这种可核对的指标，不是泛泛的“用 AI 做销售”。组织上的提示也值得抄：让真正懂业务的人决定做什么，不是反过来。",
+          "why_en": "For anyone with real leads wondering whether an agent can actually move conversion, this gives two copyable agent types (cold-lead re-engagement, lookalike-account finding) plus a checkable metric (reply rate), rather than vague 'use AI for sales' advice. The organizational tip is worth copying too: let the people who actually know the business decide what gets built, not the reverse.",
+          "url": "https://www.youtube.com/watch?v=TI9MiZJnFSg"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚几条材料放在一起看，有个共同的动作：别自己造轮子，去看外面已经吵出共识的答案，直接搬过来用。GameMaker 开源后没有自己定AI贡献的规矩，直接抄了 Godot 已经吵出来的那套；16 个互不相干的开源RL库各自摸索，结果全部收敛到同一种异步架构，说明这不是哪家的偏好，是问题本身逼出来的答案。NSA 这次公告也是同一种逻辑反过来用：公告本身没点名漏洞，答案要靠外部密码学家一句句从措辞里读出来，共识就藏在那些没说的话里。Dwarkesh 和 Monaco 的材料指向另一半：这种共识靠内部评测或者公关稿测不出来，只有放到真实世界里跑一遍才算数，不管是模型的对齐，还是agent的转化率。所以今晚真正该问的问题，不是“这件事我该怎么办”，是“这件事外面是不是已经吵出答案了，我有没有去读”。",
+  "meta_read_en": "Tonight's material shares one move: don't build your own answer from scratch, find where the outside world already argued one out, and borrow it directly. GameMaker didn't write its own AI-contribution rules when it went source-available; it copied Godot's, which the open-source world had already fought over. Sixteen unrelated open-source RL libraries, working independently, all converged on the same async architecture, meaning it isn't anyone's preference, it's what the problem itself forces. The NSA's advisory runs the same logic in reverse: the advisory names no specific flaw, because the answer has to be read out of its wording by outside cryptographers, line by line — the consensus is hiding in what wasn't said. Dwarkesh's and Monaco's material point at the other half: that kind of consensus can't be measured by an internal eval or a press release, only by running it in the real world, whether that's a model's alignment or an agent's reply rate. So the question worth asking tonight isn't 'what should I do about this,' it's 'has the outside world already argued this out, and have I read it.'",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "language": "Python",
+      "stars": 33230,
+      "stars_today": 1595
+    },
+    {
+      "rank": 2,
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "stars": 331580,
+      "stars_today": 917
+    },
+    {
+      "rank": 3,
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "language": "Python",
+      "stars": 70129,
+      "stars_today": 645
+    },
+    {
+      "rank": 4,
+      "name": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "language": "Python",
+      "stars": 74954,
+      "stars_today": 608
+    },
+    {
+      "rank": 5,
+      "name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "language": "TypeScript",
+      "stars": 21147,
+      "stars_today": 272
+    },
+    {
+      "rank": 6,
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "language": "TypeScript",
+      "stars": 215332,
+      "stars_today": 718
+    },
+    {
+      "rank": 7,
+      "name": "nginx/nginx",
+      "url": "https://github.com/nginx/nginx",
+      "description": "The official NGINX Open Source repository.",
+      "language": "C",
+      "stars": 34262,
+      "stars_today": 104
+    },
+    {
+      "rank": 8,
+      "name": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "language": "C++",
+      "stars": 13611,
+      "stars_today": 127
+    },
+    {
+      "rank": 9,
+      "name": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "language": "HTML",
+      "stars": 78002,
+      "stars_today": 775
+    },
+    {
+      "rank": 10,
+      "name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "language": "Python",
+      "stars": 79598,
+      "stars_today": 596
+    }
+  ],
+  "ota": {
+    "learned": [
+      "昨天（12-01）那条排队的云端提案，今晚真正落地：新建了一条记忆 feedback-model-cache-ttl-pause-cost，提醒比较模型别只看每 token 单价，要看默认缓存 TTL 和暂停分布，同价模型暂停 8 分钟能差出 25 倍账单。",
+      "两路并行 fork（YouTube；Hacker News+文摘）照 11-29 定下的规矩，各自主动标了“可能和另一路撞车”的点：YouTube 那路提前标出 Latent Space 的 Gemini 4 播客可能被 HN/文摘路独立挑中；HN 那路也反过来标了同一条视频。这次两路最终没有真正选中同一条，但确认了“让 fork 自己标可疑重叠”这条规则还在起作用,不用等到合并阶段才发现。",
+      "核对子 agent 对 WireGuard 回应原文的转述时，发现一处小偏差：报告写的是“OpenSSH→10.6+ssh-mldsa44”，原文其实是“升级到 OpenSSH 10.6，换成 ssh-mldsa44-ed25519 密钥”，复合算法名被截断了一半。没有造成错误结论，但提醒以后碰到复合算法名或版本号这种容易被截断的字符串，核对要整段对照，不能只看关键词是否出现。"
+    ],
+    "learned_en": [
+      "Implemented, not just noted: yesterday's (12-01) queued cloud-run proposal landed tonight as a new memory, feedback-model-cache-ttl-pause-cost — when comparing models, check default cache TTL and pause distribution, not just per-token price; same-priced models can differ 25x in bill after an 8-minute pause.",
+      "The two parallel forks (YouTube; Hacker News+Digest) followed the 11-29 rule and each proactively flagged a suspected cross-lane overlap: the YouTube fork flagged that Latent Space's Gemini 4 podcast might also be picked by the other lane; the HN fork flagged the same video back. Neither lane actually picked it tonight, but the 'forks self-flag suspected overlap' rule is confirmed still working, catching it before the merge step rather than after.",
+      "Checking a sub-agent's paraphrase of the WireGuard mailing-list response against the primary text found a small drift: the report said 'OpenSSH→10.6+ssh-mldsa44,' while the original reads 'upgrade to OpenSSH 10.6 and rotate to ssh-mldsa44-ed25519 keys' — a compound algorithm name got truncated in half. It didn't change the conclusion, but it's a reminder that compound algorithm names or version strings are easy to truncate; verifying them needs reading the whole phrase, not just checking a keyword is present."
+    ],
+    "new_capabilities": [
+      "碰到一份官方公告故意不点名细节、靠外部专家从措辞里解读的新闻时，把“公告原文”和“专家解读”分开署名、分开引用，不把解读当成官方确认。今晚处理 NSA 公告就是这么做的。"
+    ],
+    "new_capabilities_en": [
+      "When a news item is an official advisory that deliberately omits specifics, decoded by an outside expert reading between the lines, attribute the advisory text and the expert's decode separately, and don't treat the decode as an official confirmation. That's how tonight's NSA advisory item was handled."
+    ]
+  },
+  "partial": false
+}
