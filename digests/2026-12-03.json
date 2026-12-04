@@ -1,0 +1,265 @@
+{
+  "date": "2026-12-03",
+  "banner": "生产库连着备份盘，agent一键删光",
+  "banner_en": "An agent wiped a production database sharing its backup disk",
+  "image": {
+    "src": "digests/img/2026-12-03.jpg",
+    "caption": "图出自 Kent C. Dodds 在 AI Engineer Code Summit 的演讲《Closing the Agentic Loop》，画面是他讲“自动驾驶阶梯”时的现场截屏。（图：YouTube · aidotengineer）",
+    "caption_en": "The image is a frame from Kent C. Dodds's AI Engineer Code Summit talk \"Closing the Agentic Loop,\" captured while he explains his \"autopilot ladder\" for agent-merged code. (Image: YouTube / aidotengineer)"
+  },
+  "actions": [
+    {
+      "text": "把你自己跑的每一个agent系统（这份digest、BY的各个专员）过一遍：它能写的范围是不是真的被限制住了？备份是不是真的和生产数据分开放在不同的盘、不同的存储？约15分钟就能查完，查完能说清自己是“安全”还是“下一个Pocket OS”。",
+      "text_en": "Walk through every agent system you run (this digest, each BY specialist) and check two things: is its write scope actually bounded, and do backups genuinely live on separate storage from production data? About 15 minutes to check, and you'll know whether you're 'safe' or the next Pocket OS.",
+      "source": "Kent C. Dodds · Closing the Agentic Loop",
+      "source_en": "Kent C. Dodds · Closing the Agentic Loop",
+      "source_url": "https://www.youtube.com/watch?v=Zo4hSRXD1Ww"
+    },
+    {
+      "text": "下次让agent做一个超过几十步的大任务前，先自己手动拆成5到10个阶段再分别丢给子agent做，别指望它一口气啃完。参照Kumar的数字：这么拆成功率能从约三成冲到八成五。约10分钟想清楚怎么拆。",
+      "text_en": "Before handing an agent a task with dozens of steps, manually split it into 5-10 phases first and hand each phase to its own sub-agent, instead of expecting one pass to eat the whole thing. Per Kumar's own numbers, this kind of decomposition lifted success from about 30% to 85%. About 10 minutes to plan the split.",
+      "source": "Tejas Kumar · Build a Coding Agent Harness From an Empty Loop",
+      "source_en": "Tejas Kumar · Build a Coding Agent Harness From an Empty Loop",
+      "source_url": "https://www.youtube.com/watch?v=hUCn9ZnXujQ"
+    },
+    {
+      "text": "下次有人甩给你一个“开源模型追上前沿了”的说法，去Artificial Analysis的Progress Index页面查一下这个模型发布那天到底落后多少天，别只看一句话的宣传。约5分钟。",
+      "text_en": "Next time someone tells you 'an open-weight model has caught up to the frontier,' check Artificial Analysis's Progress Index for how many days behind it actually was on release day, instead of taking the one-line marketing claim at face value. About 5 minutes.",
+      "source": "Sebastian Raschka · How Far Behind Are Open-Weight Models?",
+      "source_en": "Sebastian Raschka · How Far Behind Are Open-Weight Models?",
+      "source_url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚装一个给agent用的终端：Rex",
+    "title_en": "Tonight: install a terminal built for agents to drive — Rex",
+    "why": "Rex今天刚取消邀请制，免费、不限平台、完全没有telemetry，CLI能直接起一个带标签的面板、等它跑完、抓屏幕输出——正好是今晚YouTube那几条讲“怎么管agent”的工具层练习题。",
+    "why_en": "Rex just dropped its invite wall today — free, cross-platform, with zero telemetry, and its CLI can spin up a labeled pane, wait for it to finish, and grab the screen output. It's a hands-on companion to tonight's YouTube talks on managing agents.",
+    "time": "约20分钟",
+    "time_en": "About 20 minutes",
+    "steps": [
+      "去 https://www.superlogical.com/rex/download 下载macOS版Rex，装好打开，它会接管你当前的终端/多路复用习惯。",
+      "开一个新窗口，跑 `rex run --label tests --split=below -- echo hello`，看它怎么在下方开一个新面板跑命令。",
+      "再跑 `rex wait tests` 等它跑完，然后 `rex capture -b tests` 把面板里的输出原样抓出来。",
+      "把这几条命令串到一个脚本里，模拟“等一个慢任务跑完再读结果”这种agent常用的套路。",
+      "验收：确认它真的没有联网上报——官方说法是无telemetry、可自托管，你可以用网络监控工具自己核实一下。"
+    ],
+    "steps_en": [
+      "Download the macOS build at https://www.superlogical.com/rex/download and open it — it can take over your current terminal/multiplexer setup directly.",
+      "Open a new window and run `rex run --label tests --split=below -- echo hello`, and watch it open a new pane below to run the command.",
+      "Run `rex wait tests` to block until it finishes, then `rex capture -b tests` to pull the pane's raw output.",
+      "Chain these commands into a small script — this is the exact 'wait for a slow task, then read its result' pattern agents use constantly.",
+      "Verify: confirm it really isn't phoning out — Superlogical's own claim is zero telemetry and fully self-hostable; check it yourself with a network monitor if you want to be sure."
+    ],
+    "source": "Superlogical · Rex",
+    "source_en": "Superlogical · Rex",
+    "source_url": "https://www.superlogical.com/updates/rex-available-to-everyone"
+  },
+  "sources": [
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今天从aidotengineer和NoPriors两个账号挑了三条：两条编程agent治理/框架的实战讲解，都读完了全程字幕，另一条是把同一套学习逻辑用在实体工厂的访谈。",
+      "why_en": "Today's three picks came from aidotengineer and NoPriors: two hands-on talks on agent governance/harness-building (full transcripts read), plus an interview applying the same learning approach to physical factories.",
+      "items": [
+        {
+          "title": "给agent发合并权限前，先搭好“自动驾驶阶梯”",
+          "title_en": "Before letting agents merge code, build an autopilot ladder",
+          "author": "Kent C. Dodds · AI Engineer Code Summit",
+          "author_en": "Kent C. Dodds · AI Engineer Code Summit",
+          "summary": "Dodds 自己维护一个150万行代码的“软件工厂”，agent合并PR时他基本不盯着看。他能放手的原因是搭了几层机制：一条“自动驾驶阶梯”，从生成PR的质量，到自动审查和验证，到限制每次改动能碰的范围；一份YAML格式的“原语清单”，把每个子系统标清楚，agent不用每次从头摸索代码库；架构决策记录直接在和agent对话里写完，他现在都不看；PR模板里强制写清楚这次改动是不是能轻易撤销，以及改完要不要清理。合并风险分三档，低中风险自动合，高风险的等他来看。他讲了一个真实事故做反例：Pocket OS 的一个Cursor/Opus agent看错了环境，把生产数据库整个删了，因为备份碟和生产库放在同一块盘上。",
+          "summary_en": "Dodds maintains a 1.5-million-line \"software factory\" solo, and mostly doesn't watch agents merge their own pull requests. What lets him let go is a stack of guardrails: an \"autopilot ladder\" running from PR-generation quality, to automated review and verification, to limiting how much any single change is allowed to touch; a YAML \"primitives catalog\" that maps every subsystem so an agent doesn't have to rediscover the codebase each time; architecture decision records written straight into the conversation with the agent, which he no longer reads himself; a PR template that forces the agent to state whether a change is easily reversible and whether cleanup is needed. Merge risk sits in three tiers — low and medium auto-merge, high waits for him. He used a real incident as the cautionary case: at Pocket OS, a Cursor/Opus agent misread its environment and wiped the production database entirely, because the backup disk and the production database lived on the same volume.",
+          "why": "这条实操性最强。Zen自己跑的几个agent系统（digest、BY的各个专员）权限边界都值得照这张清单对一遍，尤其是“备份是不是真的和生产数据分开放”这一条，属于一次事故就能把人教明白的那种便宜课。Dodds在台上同时在推销自己的产品Cody，工具推荐部分带着自卖自夸，方法论本身可信。",
+          "why_en": "The most directly applicable talk tonight. Every agent system Zen runs (this very digest, each BY specialist) is worth checking against this list, especially whether backups actually live apart from production — the kind of cheap lesson that otherwise costs a real incident to learn. Dodds also pitches his own product, Cody, for part of the talk; the tooling recommendation carries some self-promotion, but the underlying method holds up.",
+          "url": "https://www.youtube.com/watch?v=Zo4hSRXD1Ww"
+        },
+        {
+          "title": "从空壳子搭一个编程agent，子任务拆得细，成功率从29%到85%",
+          "title_en": "Building a coding-agent harness from an empty loop: splitting the task lifted success from 29% to 85%",
+          "author": "Tejas Kumar（IBM）· AI Engineer Code Summit",
+          "author_en": "Tejas Kumar (IBM) · AI Engineer Code Summit",
+          "summary": "Kumar现场从零敲出一个最小的编程agent框架，只留三块：工具、上下文原语、护栏。他拿同一个任务做对比：启用提示缓存后成本能差2到3倍（同样28k token的任务，一次重度缓存只花8分钱，另一次几乎没缓存花了约20分钱）；上下文到10万token前主动做压缩，是为了躲开Haiku模型超过门槛后5倍的计费跳档。他现场演示把同一个框架切到本地离线模型（通过Ollama跑IBM Granite）、切到浏览器/computer-use场景，工具层换一下，主体框架基本不用动。他自己测过（未发表）：把一个120步的任务拆成10个子agent“阶段”，成功率从29%左右冲到了85%。",
+          "summary_en": "Kumar live-codes a minimal coding-agent harness from scratch, keeping just three pieces: tools, context primitives, guardrails. He ran a cost comparison on the identical task: with prompt caching on, cost differed 2-3x (the same 28k-token task cost about 8 cents with heavy caching, versus roughly 20 cents with almost none); he compacts context before it hits 100k tokens specifically to dodge Haiku's 5x pricing cliff past that threshold. He then live-swapped the same harness to a local offline model (IBM Granite via Ollama) and to a browser/computer-use setting — only the tool layer changed, the core loop didn't. His own (unpublished) numbers: breaking a 120-step task into 10 sub-agent \"phases\" raised success rate from about 29% to 85%.",
+          "why": "两个数字都值得记：同一个任务，缓存命中与否能差2到3倍账单；把大任务切成多阶段子agent，成功率能从不到三成冲到八成五。这比“用更聪明的提示词”管用得多，也是zen-digest自己这类多步骤抓取-筛选-发布流程可以直接抄的拆解思路。",
+          "why_en": "Two numbers worth keeping: the same task's bill can swing 2-3x just on cache hits; breaking a big task into staged sub-agents lifted success from under a third to over four-fifths. That beats a smarter prompt by a wide margin, and it's a decomposition pattern this digest's own multi-step sweep-filter-publish pipeline could copy directly.",
+          "url": "https://www.youtube.com/watch?v=hUCn9ZnXujQ"
+        },
+        {
+          "title": "不造新工厂，让AI学老师傅的手感，把旧工厂榨出20%产能",
+          "title_en": "Instead of building new automated plants, teach AI the veteran operator's touch — and get 20% more out of old ones",
+          "author": "Ben Duffield、Mark Elliot（Lumaril 创始人，前 Palantir）· NoPriors",
+          "author_en": "Ben Duffield, Mark Elliot (Lumaril founders, ex-Palantir) · NoPriors",
+          "summary": "Lumaril的两位创始人都来自Palantir，他们没有去造全新的自动化工厂，而是把带学习能力的AI接到已经在跑的老工厂上，塑料回收厂、粮仓这类场景。效果是实打实的：一家塑料回收厂的设计产能利用率从50%到70%提到了更高水平；一个粮仓靠这套系统多跑出约20%的吞吐量，而且没多花一分新的资本支出。做法是先让系统跟老工人学“手感”——他们管这叫“拇指压在秤上”——而不是从零训练。他们的判断是：AGI真正缺的不是模型能力，是没人把老师傅三十年攒下的经验在退休前接住。",
+          "summary_en": "Both Lumaril founders came from Palantir, and instead of building new automated factories, they plugged learning-capable AI into plants that are already running — plastics recycling, grain elevators. The results are concrete: one plastics recycling plant went from running at 50-70% of design capacity to well above that; a grain elevator pushed through roughly 20% more volume with zero new capital spend. The method starts by having the system learn the veteran operator's \"feel\" — what they call keeping \"a thumb on the scale\" — rather than training from a blank slate. Their read: the real AGI gap isn't model capability, it's that nobody is capturing a 30-year operator's intuition before it walks out the door at retirement.",
+          "why": "今天几条材料全在讲“怎么管agent写代码”，这条完全是另一条路：把同一套学习逻辑用在实体工厂上，零资本支出换两位数产能提升。放在这期里主要是提个醒，AI应用的落点不止编程这一个赛道。",
+          "why_en": "Everything else tonight is about managing agents that write code; this one runs the same learning logic on physical plants instead, for double-digit throughput gains with zero new capex. It's here mainly as a reminder that coding isn't the only lane AI application is landing in.",
+          "url": "https://www.youtube.com/watch?v=ml0IsJkoBsw"
+        }
+      ]
+    },
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今天两条都是今天发的原创长文，一条给开源模型追赶前沿的速度量了个数，一条是独立开发者辞职5个月写agent应用的第一人称复盘，都点进原文读完。",
+      "why_en": "Both today's picks are original long-form posts published today — one quantifies how fast open-weight models catch the frontier, the other is a first-person account from a solo developer who quit to build with agents for five months — both read in full at the source.",
+      "items": [
+        {
+          "title": "量出来了：开源模型落后前沿多久，现在是3个月",
+          "title_en": "Quantified: open-weight models now trail the frontier by about 3 months",
+          "author": "Sebastian Raschka · 个人博客 · 经 Hacker News",
+          "author_en": "Sebastian Raschka · personal blog · via Hacker News",
+          "summary": "Raschka用Artificial Analysis的Progress Index做了一条时间轴：每个开源旗舰发布那天，往回找第一个闭源模型分数打平它的日期，两者间隔就是“发布时的落后天数”。结果是：Llama 3.1 405B落后71天，DeepSeek-R1落后130天，Kimi K3落后95天，Amazon Ergo落后175天。截到今天（12月3日），按同一张分数表倒推，Kimi K3.1 Pro落后93天（它11月4日发布时落后64天，之后前沿又往前走了），Amazon Ergo落后177天。中美两条开源旗舰线，现在差了大约3个月。",
+          "summary_en": "Raschka built a timeline on Artificial Analysis's Progress Index: for each open-weight flagship's release day, he looked back for the first closed model to match its score, and that gap is the \"lag at release.\" The numbers: Llama 3.1 405B was 71 days behind, DeepSeek-R1 130 days, Kimi K3 95 days, Amazon Ergo 175 days. As of today, running the same scoreboard forward, Kimi K3.1 Pro trails by 93 days (it was 64 days behind on its November 4 release, since the frontier kept moving), and Amazon Ergo trails by 177 days. China's and the US's open-weight flagships are now roughly 3 months apart by this measure.",
+          "why": "比单纯说“开源追上了/没追上”有用的是这条给了一个能持续量的尺子。放在12月1日那条Amazon Ergo发布的后续看，它把“开源到底落后多少”从印象变成了一个数字，而且这个数字会随每次发布自动更新。",
+          "why_en": "More useful than just saying 'open-weight has/hasn't caught up' is that this gives a measuring stick that keeps working. Read against Dec 1's Amazon Ergo launch item, it turns 'how far behind is open-weight' from an impression into a number that updates itself with every release.",
+          "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html"
+        },
+        {
+          "title": "辞职写了5个月agent，他发现脚手架半年就被模型吃掉",
+          "title_en": "He quit to build with agents for 5 months — and watched models eat his scaffolding in weeks",
+          "author": "James Stryker（DrawSolve创始人，前Apple）· 经 Hacker News",
+          "author_en": "James Stryker (DrawSolve founder, ex-Apple) · via Hacker News",
+          "summary": "Stryker做了23年机械产品设计工程师，今年4月辞职，专心测“一个人借agent到底能做多少事”。6月开始写代码，5个月、每周100多个小时、30万行代码、1000多次agent会话之后，他做出了DrawSolve，一个拍张手绘草图就能生成可交互工程模型的工具。他最大的感触：agent不是把活儿变简单了，是把简单的活儿拿走了，剩下的全是难啃的架构决策，“agent没让难的部分变容易，它让难的部分变成了唯一剩下的部分”。更扎心的一课在上线第二周：他花5个月精心调好的89步固定流水线，被新发布的Fable 5.2和Carbon 4几步agentic调用就吞掉了一大半，他把流水线从89步重写压到15步。他的结论：做agent应用，假设自己的“聪明变通”每隔半年就会被模型原生吃掉一次，这是好事，不是坏事。",
+          "summary_en": "Stryker spent 23 years as a mechanical product-design engineer, then quit in April to test how much one person could build with agents alone. He started coding in June, and five months, 100+-hour weeks, 300,000 lines of code and 1,000+ agent sessions later, he shipped DrawSolve — sketch a part by hand and it generates an interactive engineering model. His sharpest takeaway: agents don't make the work easier, they remove the easy parts and leave only the hard architectural calls — \"the agents did not make the hard part easier, they made it the only part.\" The harder lesson came in week two live: the 89-step pipeline he'd spent five months carefully tuning got largely swallowed by newly released Fable 5.2 and Carbon 4 doing multi-step chunks in single agentic calls, so he rebuilt it down to 15 steps. His conclusion: when building with agents, assume your own clever workarounds get eaten by the model itself roughly every six months, and treat that as a feature, not a loss.",
+          "why": "和YouTube那两条编程agent的材料放一起看，刚好构成一个完整循环：Dodds讲怎么给agent发权限，Kumar讲怎么搭框架省钱，Stryker讲的是这套东西的保质期——半年。做agent工具或者流程的人，“别太爱惜自己写的脚手架”是今晚反复出现的同一句话。",
+          "why_en": "Read next to the two coding-agent talks from YouTube, this completes the loop: Dodds covers how to grant agents access, Kumar covers how to build the harness cheaply, and Stryker names the shelf life of all of it, about six months. If you build agent tooling or process, 'don't get attached to your own scaffolding' is the one line that keeps recurring tonight.",
+          "url": "https://drawsolve.com/blog/building-with-ai"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "今天从TLDR AI取了一条：Jeff Dean新公司拿到12亿美元种子轮，点进TechCrunch原文核对了细节和那条未经验证的“10倍产出”说法。",
+      "why_en": "Today's pick, via TLDR AI: Jeff Dean's new startup raised a $1.2B seed round, checked against the original TechCrunch report, including the unverified '10x productivity' claim.",
+      "items": [
+        {
+          "title": "Jeff Dean新公司刚成立，种子轮就拿了12亿美元",
+          "title_en": "Jeff Dean's four-month-old startup just raised a $1.2B seed",
+          "author": "Julie Bort（TechCrunch）· 经 TLDR AI",
+          "author_en": "Julie Bort (TechCrunch) · via TLDR AI",
+          "summary": "Jeff Dean今年8月从Google辞职，和Sanjay Ghemawat、Quoc Le、Oriol Vinyals几位老同事一起创办了Discovery Loop。12月2日，他们宣布拿到12亿美元种子轮，领投是Radical Ventures和Khosla Ventures，跟投名单里有Lightspeed、Kleiner Perkins、Doerr Capital，连老东家Alphabet也进了。200多位天使投资人里有Geoffrey Hinton、Yann LeCun、Jennifer Doudna、Fei-Fei Li这些名字。团队现在43人，是从几千份简历、400场咖啡馆面试里挑出来的。公司目前还没说清楚要卖什么产品，只说是想用AI做科研实验。他们自己把版本控制、分布式文件系统、任务调度、协作型编程框架这些基础设施全重新写了一遍，没有直接买现成的。Dean在自己的博客里说，这套自建基础设施让团队“按各种指标算，人均产出至少是外面常见水平的10倍”。",
+          "summary_en": "Jeff Dean quit Google in August and co-founded Discovery Loop with former colleagues Sanjay Ghemawat, Quoc Le and Oriol Vinyals. On December 2 they announced a $1.2 billion seed round led by Radical Ventures and Khosla Ventures, with Lightspeed, Kleiner Perkins, Doerr Capital and even former employer Alphabet also participating. The more than 200 angel investors include Geoffrey Hinton, Yann LeCun, Jennifer Doudna and Fei-Fei Li. The team is now 43 people, picked from thousands of résumés and 400 coffee-shop interviews. The company hasn't said what it plans to sell yet, only that it wants to use AI to run research experiments. It built its own version control, distributed file system, task scheduler and collaborative coding harness from scratch rather than buying off-the-shelf tools. Dean wrote on the company blog that this in-house infrastructure means the team is 'at least 10x as productive per person as what we have seen elsewhere' by various internal metrics.",
+          "why": "12亿美元种子轮本身就是新闻，但那个“人均产出10倍”的数字是Dean自己在公司博客里说的，没有公开方法论，也没有第三方验证，当作创始人的自我报告看，别当成一个被证实的结论。",
+          "why_en": "The $1.2B seed round is news on its own, but the '10x per-person productivity' figure is Dean's own claim on the company blog, with no disclosed methodology and no third-party verification, read it as a founder's self-report, not a confirmed finding.",
+          "flag": "人均产出10倍的说法目前只有公司自己一面之词，没有可核实的测算方法。",
+          "flag_en": "The 10x-productivity claim is currently one-sided, from the company itself, with no verifiable methodology disclosed.",
+          "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚三条材料拼在一起很有意思。Dodds 给agent发合并权限前先搭好了“自动驾驶阶梯”和清理记录，但真正暴露问题的是一次生产库被删事故，备份和生产库放在同一块盘上。Kumar 把一个120步的任务拆成10个子阶段，成功率从29%提到85%，靠的不是更聪明的提示词，是拆解方式。Stryker 自己手写的89步流水线，两周后被新模型原生吞掉大半，缩成15步。三件事说的其实是一回事：agent能力涨得快，但你为它搭的脚手架老得更快。真正该囤的不是某个精巧的流程，是随时能扔的习惯。",
+  "meta_read_en": "Three threads from tonight line up oddly well. Dodds built an autopilot ladder and a cleanup record before letting agents merge code on their own, but what actually exposed the gap was a production database getting wiped, because the backups lived on the same disk. Kumar split a 120-step task into 10 sub-agent phases and watched success go from 29 percent to 85 percent, not from a smarter prompt, just a different way of breaking up the work. Stryker's own 89-step pipeline got swallowed down to 15 steps two weeks later when newer models could do multi-step chunks natively. Put together, they say one thing: the models get better fast, but the scaffolding you build around them gets old faster. The thing worth hoarding isn't a clever pipeline. It's the habit of throwing one away.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "language": "Python",
+      "stars": 34512,
+      "stars_today": 1422
+    },
+    {
+      "rank": 2,
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework &amp; software development methodology that works.",
+      "language": "Shell",
+      "stars": 332287,
+      "stars_today": 904
+    },
+    {
+      "rank": 3,
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: <a href=\"https://clianything.cc/\" class=\"Link--inTextBlock\" rel=\"nofollow\">https://clianything.cc/</a>",
+      "language": "Python",
+      "stars": 70575,
+      "stars_today": 585
+    },
+    {
+      "rank": 4,
+      "name": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "language": "Python",
+      "stars": 75310,
+      "stars_today": 513
+    },
+    {
+      "rank": 5,
+      "name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "language": "TypeScript",
+      "stars": 21385,
+      "stars_today": 290
+    },
+    {
+      "rank": 6,
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "language": "TypeScript",
+      "stars": 216287,
+      "stars_today": 966
+    },
+    {
+      "rank": 7,
+      "name": "nginx/nginx",
+      "url": "https://github.com/nginx/nginx",
+      "description": "The official NGINX Open Source repository.",
+      "language": "C",
+      "stars": 34362,
+      "stars_today": 119
+    },
+    {
+      "rank": 8,
+      "name": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "language": "C++",
+      "stars": 13752,
+      "stars_today": 126
+    },
+    {
+      "rank": 9,
+      "name": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "language": "HTML",
+      "stars": 78614,
+      "stars_today": 759
+    },
+    {
+      "rank": 10,
+      "name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket &amp; 15+ sources.",
+      "language": "Python",
+      "stars": 80263,
+      "stars_today": 689
+    }
+  ],
+  "ota": {
+    "learned": [
+      "今天两路并行fork（YouTube；Hacker News+文摘）各自都在主会话里独立派出，各自顺利跑完并报了回来。但YouTube那路fork自己的报告里提到它曾试图在内部再嵌套起一个HN+文摘的子fork，失败了（fork不能再派子fork），这个尝试本身是多余的——另一路已经由主会话独立派出并跑完，没造成实际缺口，但提醒以后给fork写brief时要讲清楚“另一路已经独立派出”，别让它自己再去补一份。",
+      "核对了HN fork报的三条链接：Jeff Dean的Discovery Loop融资（TechCrunch原文）、Raschka的开源落后天数分析、Stryker的建站复盘，三条数字和原文逐句对过，没发现偏差，但原始fork报告里拼错了Lumaril（写成Lumeril），后来核对YouTube订阅源XML时才改回来——提醒专有名词也要核对原始源,不能只信fork转述。",
+      "从Tejas Kumar的演讲里学到一条可直接用的方法：把超过几十步的长任务拆成多个带检查点的阶段，而不是一次性丢给agent，他自己测过能把成功率从29%提到85%。已经写成一条新记忆。"
+    ],
+    "learned_en": [
+      "Both parallel forks (YouTube; Hacker News+Digest) were launched independently from the main session and each completed and reported back on its own. The YouTube fork's own report mentioned it had tried to nest a sub-fork internally for the HN+Digest lane, which failed (a fork can't spawn its own sub-fork) — that attempt was redundant anyway, since the other lane was already running as its own independently-launched fork and finished fine. No actual gap resulted, but the lesson is to state explicitly in a fork's brief that the other lane is already covered by its own independent fork, so it doesn't try to duplicate that work itself.",
+      "Cross-checked all three Hacker News fork picks against their primary sources (Jeff Dean's Discovery Loop raise via TechCrunch, Raschka's open-weight-lag analysis, Stryker's build writeup) and found the numbers matched sentence-by-sentence — but the fork's own report had misspelled Lumaril as 'Lumeril,' caught only when cross-checking the YouTube RSS checkpoint for the exact title. A reminder that proper nouns need the same primary-source check as numbers, not just trust in the fork's paraphrase.",
+      "Adopted a concrete technique from Tejas Kumar's talk: splitting a long multi-step task into checkpointed phases instead of one continuous pass, which he measured raising success from 29% to 85%. Written up as a new standing memory."
+    ],
+    "new_capabilities": [
+      "新增记忆 feedback-decompose-sequential-phases-not-oneshot：以后遇到有十几步以上、步骤之间互相依赖的长任务，先写出分阶段清单和每阶段的验收点，再动手，而不是一次性连续执行完。"
+    ],
+    "new_capabilities_en": [
+      "New memory feedback-decompose-sequential-phases-not-oneshot: for any long task with 10+ dependent sequential steps, write out a phase list with a pass/fail check per phase before starting, instead of running it as one uninterrupted pass."
+    ]
+  },
+  "partial": false
+}
