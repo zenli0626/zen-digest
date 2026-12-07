@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-06",
+  "banner": "AI测试中，率先发现密码漏洞",
+  "banner_en": "AI labs found the crypto flaw first",
+  "image": {
+    "src": "digests/img/2026-12-06.jpg",
+    "caption": "图为OpenAI与Anthropic联合声明的配图。两家在测试未发布模型时各自发现了同一个密码学弱点，随后联合上报美国政府。（图：OpenAI官网）",
+    "caption_en": "OpenAI and Anthropic's own illustration for their joint statement. Both labs separately found the same cryptography weakness while testing unreleased models, then jointly reported it to the US government. (Image: OpenAI's website)"
+  },
+  "actions": [
+    {
+      "text": "回头看一眼自己给agent做的上下文压缩/摘要逻辑，是不是手写了一套硬编码规则。今晚一场讲推理工程的演讲说，这类压缩现在已经是模型RL训练里的一部分，让模型自己总结效果比外部规则更好。挑一个场景试着去掉手写压缩，直接让模型自己处理，约20分钟能看出差别。",
+      "text_en": "Look at any context-compaction or summarization logic you've hand-rolled for an agent. Tonight's inference-engineering talk says this is now part of these models' own RL training, and letting the model summarize itself beats external deterministic rules. Pick one place to drop the hand-written compaction and let the model handle it directly — about 20 minutes to see the difference.",
+      "source": "Philip Kiely（Baseten）· AI Engineer Sydney",
+      "source_en": "Philip Kiely (Baseten) · AI Engineer Sydney",
+      "source_url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw"
+    },
+    {
+      "text": "下次一个agent或自动化流程没达到预期，别急着加提示词或加预算，先分个类：是模型不够聪明（智能卡点），是能做但舍不得花钱花时间（效率卡点），是没拿到该有的信息（上下文卡点），还是基础设施撑不住全部任务量（吞吐卡点）。分清楚了再决定该补哪一块，约10分钟。",
+      "text_en": "Next time an agent or automation underperforms, don't reach straight for a bigger prompt or budget — first categorize it: not smart enough (intelligence-bound), can do it but can't afford to at scale (efficiency-bound, where \"afford\" means money or time), missing the right information (context-bound), or infrastructure can't carry the full task volume (throughput-bound). Decide what to actually fix once you know which one it is. About 10 minutes.",
+      "source": "swyx · Latent Space",
+      "source_en": "swyx · Latent Space",
+      "source_url": "https://latent.space/p/aisys/"
+    },
+    {
+      "text": "如果你在用某个模型厂商自家客户端之外的第三方工具调同一个模型，去确认一下补贴额度是否还算在内。今天Mistral把聊天应用和编程CLI合并改名，被发现11月底起，额外的API额度只在用它自家客户端时才给，换第三方harness调同一模型，补贴不计入，走单独计费。约5分钟查一下自己手头的账单。",
+      "text_en": "If you call a model through a third-party tool instead of its vendor's own client, check whether your subsidy still applies. Mistral merged its chat app and coding CLI today, and since late November its bonus API credit only counts when you use its own client — the same model called through a third-party harness draws from a separately metered pool instead. About 5 minutes to check your own billing.",
+      "source": "Mistral AI · 经 Hacker News",
+      "source_en": "Mistral AI · via Hacker News",
+      "source_url": "https://mistral.ai/products/vibe/"
+    }
+  ],
+  "hands_on": {
+    "title": "拿一张清单，给自己的AI做的页面挑毛病",
+    "title_en": "Run a checklist against a page your own AI built",
+    "why": "今天Hacker News一张高赞Gist把\"一眼能看出AI做的网站\"拆成了8种具体毛病：紫色渐变、无意义等宽小标签、静态页上一直闪的徽章、卡片套卡片、满屏emoji、营销腔文案，外加刻意反潮流出来的\"文艺克重纸\"新套路。Zen名下的网站后台几乎全是AI写的，直接拿这张表过一遍能当场看出问题。",
+    "why_en": "A highly-upvoted Hacker News gist today breaks \"you can tell this site was AI-built\" into 8 concrete smells: purple gradients, pointless monospace eyebrow labels, pulsing badges on static pages, nested cards, emoji overload, marketing-speak copy, and even the overcorrected \"indie-hacker aesthetic\" that's become its own cliché. Nearly every site Zen runs was AI-built, so this is a direct, immediate check.",
+    "time": "约20分钟",
+    "time_en": "About 20 minutes",
+    "steps": [
+      "打开Gist清单：https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "挑一个自己名下正在用的AI生成页面（admin console、落地页、任意一个vibe-coded页面都行）。",
+      "逐条对照8种毛病：紫色渐变、无意义等宽标签、静态徽章、卡片套卡片、emoji过量、营销腔文案、克重纸衬线字套路、模型自曝提示词的文案痕迹。",
+      "把中的几条记下来，决定要不要改，不用当场全改完。"
+    ],
+    "steps_en": [
+      "Open the gist checklist: https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "Pick one AI-generated page you run (an admin console, a landing page, anything vibe-coded).",
+      "Go through all 8 smells: purple gradients, pointless monospace labels, static pulsing badges, nested cards, emoji overload, marketing-speak copy, the overcorrected indie-aesthetic, and copy that leaks prompt context.",
+      "Note which ones hit and decide what's worth fixing — no need to fix everything tonight."
+    ],
+    "source": "匿名作者 · GitHub Gist · 经 Hacker News",
+    "source_en": "Anonymous · GitHub Gist · via Hacker News",
+    "source_url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今天三条都原文读完：一条是OpenAI和Anthropic联合揭开12月2日NSA紧急通告背后的真相，一条是拆解AI生成界面通病的清单，一条是Mistral合并产品背后的补贴GTM打法。",
+      "why_en": "All three Hacker News picks today were read at the source: OpenAI and Anthropic jointly revealing what was actually behind the Dec 2 NSA advisory, a checklist dissecting the common AI-UI smells, and the subsidy GTM move behind Mistral's product merger.",
+      "items": [
+        {
+          "title": "OpenAI、Anthropic联合声明：测试中发现密码学漏洞",
+          "title_en": "OpenAI and Anthropic jointly disclose a cryptography weakness",
+          "author": "OpenAI 官方博客（与 Anthropic 联合声明）",
+          "author_en": "OpenAI (joint statement with Anthropic)",
+          "summary": "OpenAI和Anthropic在测试各自未发布模型时，各自独立发现了保护互联网部分密码学存在数学层面的弱点。两家强调这个弱点一直存在，不影响NIST的后量子标准，对公众没有紧迫威胁，但第一时间报告了美国政府。12月2日NSA那份\"建议立即转向后量子加密\"的通告，援引的正是这个发现。两家把自己系统的迁移计划从原定\"几年后\"提前到2027年上半年完成，关键系统更早，同时收紧了对最强模型的访问权限，没有公开具体方法和发现时间线。",
+          "summary_en": "OpenAI and Anthropic each independently found math-level weaknesses in some of the cryptography that protects the internet, while testing their own unreleased models. Both say the weakness has always existed, doesn't affect NIST's post-quantum standards, and isn't an immediate threat to the public — but they reported it to the US government right away. The Dec 2 NSA advisory urging an immediate move to post-quantum cryptography cited this exact finding. Both labs moved their own migration timeline from \"several years out\" to completing by H1 2027, sooner for critical systems, and tightened access to their strongest models without disclosing the method or discovery timeline.",
+          "why": "这是12月2日NSA新闻的下文：那份紧急通告背后，是两家实验室在测试自家未发布模型时先发现了数学漏洞。对Zen有启发的不是密码学本身,是这套流程本身——两个竞争对手罕见联合发声明，协调披露节奏，给自己定了比政府建议更紧的迁移期限。",
+          "why_en": "The follow-up to the Dec 2 NSA story: the urgency behind that advisory turns out to trace back to two labs finding a math-level weakness while red-teaming their own unreleased models. What's useful here isn't the cryptography itself, it's the process — two competitors issuing a joint statement, coordinating disclosure, and setting a tighter deadline than the government's own guidance.",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+        },
+        {
+          "title": "AI生成界面的八种\"糊味\"，一张清单治好它们",
+          "title_en": "The 8 tells of AI-generated UI, and a checklist to fix them",
+          "author": "匿名作者 · GitHub Gist · 经 Hacker News",
+          "author_en": "Anonymous · GitHub Gist · via Hacker News",
+          "summary": "这张清单把\"AI做的网站都像同一个模板\"拆成八种具体毛病：紫色渐变、无意义等宽小标签（\"// 02 — 配置模块\"）、静态页面上一直闪的徽章、卡片套卡片、满屏emoji、营销腔文案（\"解锁潜能\"），还有刻意反潮流出来的\"文艺克重纸+衬线字\"新套路。作者的解释是：模型默认生成训练数据里最常见的样子，人工标注员倾向给花活打高分，模型还会把自己的提示词泄露进界面文案。文末附一张发布前自查表。",
+          "summary_en": "This gist breaks \"AI-built sites all look the same\" into eight concrete smells: purple gradients, pointless monospace eyebrow labels, pulsing badges on static pages, nested cards, emoji-decorated headers, marketing-speak copy, and even the overcorrected \"indie-hacker aesthetic\" that's become its own cliché. The diagnosis: models default to the statistical average of their training data, human raters tend to reward flashy effort, and models leak their own prompt context into the copy they write. Ends with a pre-ship checklist.",
+          "why": "Zen旗下的网站后台几乎全是AI写的，这篇把\"一眼能看出AI做的\"症状列全了，今晚就能拿表过一遍自己的admin console，见今日上手。",
+          "why_en": "Nearly every site Zen runs was AI-built — this lists out exactly the tells that make it obvious at a glance, and it's immediately usable tonight; see hands_on below.",
+          "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+        },
+        {
+          "title": "Le Chat改名Vibe，和自家编程CLI合并，第三方用就少补贴",
+          "title_en": "Mistral renames Le Chat to Vibe, merges it with its coding CLI, trims third-party subsidy",
+          "author": "Mistral AI · 经 Hacker News",
+          "author_en": "Mistral AI · via Hacker News",
+          "summary": "Mistral把聊天应用Le Chat和原有编程CLI Vibe合并改名，统一叫Vibe，今天GA上线macOS/Windows，Linux/iOS/Android标注\"即将推出\"。Hacker News评论第一反应是\"这不是很让人困惑吗\"。按评论区核实的细节：基础订阅17美元/月，但250美元/月的额外API额度只在用Mistral自家Vibe客户端时才给；11月底起，用第三方harness调用同一模型，这笔补贴不再计入订阅额度，要走单独计费的API池。",
+          "summary_en": "Mistral merged its chat app with its coding CLI (both named Vibe) and renamed everything Vibe, going GA today for macOS/Windows, with Linux/iOS/Android listed as \"coming soon.\" Hacker News commenters' first reaction was that this seems needlessly confusing. Per details verified in the comments: the base subscription is $17/month, but the $250/month bonus API credit only applies inside Mistral's own client; since late November, calling the same model through a third-party harness draws from a separately-metered API pool instead of the subscription credit.",
+          "why": "典型的GTM打法：先靠开放生态吸引开发者，再用补贴差异把使用量收回自家客户端——跟任何做AI产品定价、留存设计的人直接相关。第三方harness\"被限制\"的具体程度评论区有分歧，这里写的是更保守的版本。",
+          "why_en": "A clean GTM move: open up to third-party tooling to win developers first, then use a subsidy gap to pull usage back into your own client — directly relevant to anyone designing AI product pricing or retention. Commenters disagreed on exactly how restrictive this is in practice; written here to the more conservative reading.",
+          "flag": "第三方harness受限的具体程度评论区有分歧，未见Mistral官方逐条说明。",
+          "flag_en": "Commenters disagreed on how hard the third-party restriction actually bites; Mistral hasn't itemized it officially.",
+          "url": "https://mistral.ai/products/vibe/"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "从Latent Space取了一条：swyx把NeurIPS演讲写成文章，给\"AI做不了某事时到底卡在哪\"画了一张四分类诊断图，直接能用在判断自己自动化流程该往哪里加投入。",
+      "why_en": "Today's pick via Latent Space: swyx turned his NeurIPS keynote into an essay mapping four distinct bounds on where AI work gets stuck, directly usable for deciding where to invest when an automation underperforms.",
+      "items": [
+        {
+          "title": "给AI工程画一张\"四种卡点\"的诊断图",
+          "title_en": "A diagnostic map for where AI engineering actually gets stuck",
+          "author": "swyx · Latent Space",
+          "author_en": "swyx · Latent Space",
+          "summary": "swyx把NeurIPS 2026演讲写成文章，回答\"AI做不了某事时到底卡在哪\"：智能卡点（模型就是不够聪明）、效率卡点（能做但预算内做不起，预算可以是钱也可以是时间）、上下文卡点（没拿到需要的信息）、吞吐卡点（基础设施、算力、速率撑不住全部任务）。他借用约束理论，举了一个例子：荷兰同样的房子只因为电表从地下室移到了门厅就省电30%——没改规则没改价格，只是把反馈放到了决定实际发生的地方。",
+          "summary_en": "swyx's NeurIPS keynote-as-essay names four distinct bounds that AI work gets stuck on: intelligence-bound (the model just isn't smart enough), efficiency-bound (it can do the task but not within budget, where budget means money or time), context-bound (it never got the information it needed), and throughput-bound (infrastructure, compute, or rate limits can't carry the full task volume). He borrows from Theory of Constraints, citing a case where identical Dutch homes used 30% less electricity purely because the meter moved from the basement to the front hallway — no rule or price changed, the feedback just moved to where the decision actually happens.",
+          "why": "可直接套用的诊断框架：下次agent或自动化没达到预期，先问属于四种卡点里的哪一种，再决定该加预算、加上下文还是加基础设施——能直接用在Zen自己的自动化流程上，见今日可行动。",
+          "why_en": "A directly reusable diagnostic framework: next time an agent or automation underperforms, first categorize which of the four bounds it's hitting before deciding whether to add budget, context, or infrastructure — see today's action item.",
+          "url": "https://latent.space/p/aisys/"
+        }
+      ]
+    },
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今天从Lenny's Podcast和AI Engineer Sydney各挑了两条，都读完了全程字幕：一条是没有产品经理照样融到30亿美元的企业服务公司，一条是Baseten工程师讲编程agent的推理工程实操细节，一条是Google DeepMind产品负责人讲模型变强后产品该怎么跟着变。",
+      "why_en": "Today's three YouTube picks, from Lenny's Podcast and AI Engineer Sydney, all read in full transcript: an enterprise-services company worth $3B that's never hired a product manager, a Baseten engineer on concrete inference-engineering details for coding agents, and Google DeepMind's product lead on how product decisions should change as models get smarter.",
+      "items": [
+        {
+          "title": "没有产品经理，这家公司估值30亿美元",
+          "title_en": "No product managers, $3B valuation anyway",
+          "author": "Lenny's Podcast（对话 Jack Gaul，Serval）",
+          "author_en": "Lenny's Podcast (w/ Jack Gaul, Serval)",
+          "summary": "Serval是一家对标ServiceNow的企业服务管理平台，最近完成红杉领投的C轮，估值超过30亿美元，员工200人，但从创立起就没招过一个产品经理。嘉宾Jack Gaul是公司第八号员工，现在带领\"部署\"团队，分三种角色：Deployment Strategist（偏产品）、Deployed Software Engineer（偏工程）、Deployment Success Engineer（偏售后）。他们直接驻场客户公司，一边听需求一边改产品，跳过\"客户到销售到产品经理到工程师\"这条传统链路。判断要不要做一个需求的标准叫\"match the rigor to the work\"：改一个小开关自己当场就做，碰底层数据模型就拉对应模块的pod lead进来评估。背后的数据来自Lenny自己做的\"2026年末科技招聘报告\"：Forward Deployed Engineer岗位过去一年开放数量涨了400%，从几十个涨到约1500个，是增速最快的技术岗位。Jack强调PM不会消失，只是工作方式变了，要直接泡在客户现场，而不是坐办公室听转述。",
+          "summary_en": "Serval, an AI-era challenger to ServiceNow, just raised a Sequoia-led Series C at a valuation over $3B with about 200 employees — and has never hired a product manager. Guest Jack Gaul, employee #8, leads its \"deployment\" org, split into three roles: Deployment Strategist (product-leaning), Deployed Software Engineer (engineering-leaning), and Deployment Success Engineer (post-sale). They sit embedded with customers, hearing requests and shipping changes directly, skipping the usual customer-to-sales-to-PM-to-engineer relay. Their rule for how much process a request needs is \"match the rigor to the work\": a small toggle gets built on the spot; anything touching core data models pulls in the pod lead who owns that part of the product. The headline stat — forward deployed engineer postings up 400% in a year, from a few dozen roles to roughly 1,500 — comes from host Lenny Rachitsky's own independent job-market report, not from Serval. Gaul argues PMs aren't disappearing, the job is just moving onto the customer floor.",
+          "why": "\"Forward deployed engineer\"这个岗位名字本身是个警示信号，不少公司把售前工程师、实施顾问直接改名蹭热度。但Serval这个案例值得看的是具体组织设计：三角色分工、\"match the rigor to the work\"的分级决策标准、用试点当销售工具而不是纯技术验证——这些可以直接搬到任何想用AI缩短需求到交付链路的团队。400%和1500个岗位的数字来自Lenny自己的独立招聘报告，不是Serval自说自话；但\"没有产品经理\"\"客户爱死我们\"这类表述是嘉宾作为Serval员工的自我叙述，没有第三方佐证。",
+          "why_en": "\"Forward deployed engineer\" is itself a yellow flag — plenty of companies just relabel presales or implementation engineers to ride the buzzword. What's worth reading here is the concrete org design: the three-role split, the rigor-tiering rule, using pilots as a sales tool rather than a pure technical bake-off — all directly copyable. The 400%/1,500-roles number is Lenny's own independent survey data; the \"no PMs, customers love us\" framing is Gaul's own account as a Serval employee, unverified by any outside source.",
+          "flag": "Serval相关的满意度/增长叙述来自其员工本人，未经第三方验证。",
+          "flag_en": "Serval's satisfaction/growth claims come from its own employee, unverified by any outside source.",
+          "url": "https://www.youtube.com/watch?v=Xa6rrKzNTIg"
+        },
+        {
+          "title": "给编程agent做推理工程：路由、会话亲和性、agent自己改kernel",
+          "title_en": "Inference engineering for coding agents: routing, session affinity, self-tuning kernels",
+          "author": "Philip Kiely（Baseten）· AI Engineer Sydney 2026",
+          "author_en": "Philip Kiely (Baseten) · AI Engineer Sydney 2026",
+          "summary": "Baseten工程师Philip Kiely讲了编程agent推理层面的三个实操细节。第一是路由：在Opus 5.5和GLM 5.3 Flash之间选模型，不能只看谁聪明，要算\"成功概率减去任务成本\"这个分数，他们用SWE-bench之类公开基准跑了几万条轨迹（每个任务在Opus上跑4次、GLM上跑8次去噪）训练出路由模型，结果同等输出质量下省了72%成本，路由本身只加429毫秒延迟（P95）。第二是子agent的会话亲和性：子agent要不要复用主agent的会话ID，取决于context压缩程度——只跑一两轮就结束的子agent不压缩、直接复用缓存更省；要跑很多轮的先压缩再换缓存收益更大。他还提到一条反直觉建议：别自己写压缩逻辑让agent做，因为模型在强化学习训练里已经练过自我总结，效果比外部硬编码规则好。第三是用agent优化kernel，但单独测kernel跑得快不代表整个模型推理变快，因为kernel最优配置依赖具体batch size和流量模式，更有效的办法是先在模型层面定位瓶颈再动kernel。他们在图像生成模型上用agent做端到端kernel优化，因为LLM推理引擎本身已经调得很优化，图像生成这块还有更大空间。",
+          "summary_en": "Baseten's Philip Kiely walked through three concrete inference-layer details for coding agents. First, routing: choosing between Opus 5.5 and GLM 5.3 Flash shouldn't just ask which is smarter — score it as \"success probability minus task cost,\" trained on tens of thousands of SWE-bench-style traces (4 runs on Opus, 8 on GLM, to cut noise), landing on 72% cheaper at a negligible quality drop, with the router itself adding only 429ms P95 latency. Second, sub-agent session affinity: whether a sub-agent should reuse the parent's session ID depends on how much context compaction it needs — short sub-agents skip compaction and reuse cache; longer ones compact first for a bigger cache payoff. A counterintuitive aside: stop hand-writing compaction logic — let the model do its own summarization, since that's part of what it's RL-trained for, and it beats external rules. Third, agentic kernel tuning: a faster individual kernel benchmark doesn't mean a faster model overall, since optimal kernel configs depend on batch size and traffic patterns — better to find bottlenecks at the model level first. They ran agent-driven kernel optimization end-to-end on image-generation models rather than LLMs, since LLM serving engines are already heavily tuned and image gen has more headroom.",
+          "why": "三条建议都能直接套用：路由该看\"成功率减成本\"而不是\"谁更聪明\"，子agent该不该复用session ID看压缩程度，别自己写压缩逻辑让模型自己来。72%成本降低、429毫秒延迟是Baseten自己的基准数据，是在卖自家推理平台，具体百分比能否照搬到别的模型组合上存疑，但方法论本身值得直接拿去试，见今日可行动。",
+          "why_en": "Three directly reusable ideas: score routing as success-minus-cost, not raw intelligence; decide sub-agent session reuse by compaction need, not habit; don't hand-roll compaction. The 72%/429ms numbers are Baseten's own benchmark selling its own platform — treat the exact figures as vendor-measured, but the method itself is worth trying regardless; see today's action item.",
+          "url": "https://www.youtube.com/watch?v=u-Gy1PQ4dYw"
+        },
+        {
+          "title": "一切都能被agent做出来之后，人该守住什么",
+          "title_en": "When agents can build anything, what's left for human judgment",
+          "author": "Ishaan Dey（Google DeepMind，Anti-Gravity）· AI Engineer Sydney 2026",
+          "author_en": "Ishaan Dey (Google DeepMind, Anti-Gravity) · AI Engineer Sydney 2026",
+          "summary": "Google DeepMind的Anti-Gravity（面向开发者和知识工作者的agent工具，内部已有超过10万Google员工在用）产品负责人Ishaan Dey讲了三条产品教训。第一，模型变强后别只想着加功能：早期的agent swarm功能做得很\"规定死\"，是因为当时模型还需要被明确指挥；模型更强后反而要把agent当成能自己判断的实体，直接给意图，让它自己决定要不要拆成多个子agent——过去做对的决定会随模型变强过期，需要定期推翻重做。第二，给用户留\"自己折腾\"的空间比什么都直接造好更有价值：Anti-Gravity开了插件扩展机制，内部设计师、科学家用插件搭自己的工具，后来agent swarm这个核心功能其实就是从一个内部插件长出来的。第三，agent能把一件事做得很复杂很完整，但不代表应该——举例说让agent\"把这个slide做得更好\"，它可能加很多可视化甚至把整个演示文稿重写一遍，解决了问题但不是对的问题，人要先想清楚\"更好\"具体指什么再让agent去做。",
+          "summary_en": "Google DeepMind's Anti-Gravity (an agent tool for developers and knowledge workers, used internally by 100,000+ Google employees) product lead Ishaan Dey shared three product lessons. First, as models get smarter, don't just add features: the early agent-swarm feature was built rigidly because models still needed explicit direction; once models got stronger, the better move was treating the agent as an entity that decides for itself whether to spin off sub-agents — a decision that was right in the past can go stale as capability grows, and needs revisiting. Second, giving users room to build their own tools beats shipping everything pre-built: Anti-Gravity's plugin system let internal designers and scientists build their own tools, and the agent-swarm feature itself actually grew out of one such internal plugin. Third, an agent can make something fully elaborate without that being the right call — ask it to \"make this slide better\" and it might add dashboards or rewrite the whole deck; it solved a problem, just not necessarily the right one. The human job is deciding what \"better\" actually means before handing it off.",
+          "why": "这是产品思路而非操作步骤，但能当方法论清单用：加新流程前先问这是不是模型变强后已经过期的旧判断；给团队留低成本自建工具通道，观察哪个会长成正式功能；向agent提需求前先想清楚\"好\"的具体标准。说话人是DeepMind自家产品负责人，讲的全是自己产品的内部数据，规模数字未经第三方验证，当作Google自己的说法看。",
+          "why_en": "A product-philosophy talk, not a how-to, but usable as a checklist: before adding process, ask if it's a judgment call already stale from model progress; give teams a cheap self-build channel and watch what grows into a real feature; nail down what \"better\" means before delegating to an agent. The speaker is DeepMind's own product lead citing his own product's internal numbers — treat the scale claims as Google's own account, unverified externally."
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚几条线合起来看，说的是同一件事在两个层面同时发生：决定权正在往\"现场\"下沉。Serval让工程师直接驻场客户、跳过产品经理那道转述关卡；DeepMind说该把agent当成能自己判断的实体，不再事事规定死；Baseten说该让模型自己做压缩总结，别用外部写死的规则。三条说的都是同一个判断：当执行者（无论是人还是模型）变得足够强，插在它和结果之间的那层固定流程反而成了成本，该拆掉。但同一天，OpenAI和Anthropic联合承认，连它们自己最强的模型测试，都需要两个竞争对手互相印证才敢往下报。能力越往\"自己判断\"这个方向走，核验它靠不靠得住的机制就越不能跳过，这才是今晚真正该带走的一句话，不是谁又融了多少钱。",
+  "meta_read_en": "Tonight's threads point at the same move happening on two levels: decision-making is sinking toward the front line. Serval puts engineers directly on-site with customers, skipping the product-manager relay; DeepMind says to treat an agent as an entity that judges for itself rather than scripting everything; Baseten says to let the model compact its own context instead of hard-coded rules. All three make the same bet: once the one actually doing the work, human or model, gets capable enough, the fixed process sitting between it and the outcome becomes the cost, not the safeguard. But the same day, OpenAI and Anthropic jointly admitted that even their own strongest-model testing needed two competitors cross-checking each other before either dared report it onward. The more capability pushes toward \"let it judge for itself,\" the less you can skip the step that checks whether that judgment held up — that's the line worth keeping tonight, not whose funding round is biggest.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "language": "C++",
+      "stars": 54054,
+      "stars_today": 1170
+    },
+    {
+      "rank": 2,
+      "name": "bitcoin/bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "description": "Bitcoin Core integration/staging tree",
+      "language": "C++",
+      "stars": 91722,
+      "stars_today": 276
+    },
+    {
+      "rank": 3,
+      "name": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "description": "",
+      "language": "Python",
+      "stars": 21412,
+      "stars_today": 427
+    },
+    {
+      "rank": 4,
+      "name": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "description": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
+      "language": "Python",
+      "stars": 24773,
+      "stars_today": 306
+    },
+    {
+      "rank": 5,
+      "name": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "description": "Local inference engine optimized for NVIDIA Blackwell",
+      "language": "C++",
+      "stars": 3457,
+      "stars_today": 304
+    },
+    {
+      "rank": 6,
+      "name": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "language": "TypeScript",
+      "stars": 32614,
+      "stars_today": 702
+    },
+    {
+      "rank": 7,
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "Chrome DevTools for coding agents",
+      "language": "TypeScript",
+      "stars": 61375,
+      "stars_today": 405
+    },
+    {
+      "rank": 8,
+      "name": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "language": "Python",
+      "stars": 7375,
+      "stars_today": 2723
+    },
+    {
+      "rank": 9,
+      "name": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "language": "Python",
+      "stars": 81685,
+      "stars_today": 476
+    },
+    {
+      "rank": 10,
+      "name": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "The Open Standard for Generative UI",
+      "language": "TypeScript",
+      "stars": 19382,
+      "stars_today": 1056
+    }
+  ],
+  "ota": {
+    "learned": [
+      "两路并行fork（YouTube；Hacker News+文摘）各自按惯例独立派出，各自主动标出了疑似跨路重叠（Lenny's自己的招聘报告数字、OpenAI Dots的一句带过提及），核对后两组重叠都不是同一事件撞车，没有造成实际重复。",
+      "YouTube那路发现一个此前没记录过的字幕报错信号：两条视频报\"Only images are available for download\"/\"Requested format is not available\"，不是429也不是CAPTCHA，是格式协商失败；加一个显式的 -f 18 配合 en-orig 重试立刻清掉，跟已知的429修复是两件独立的事。已经把这条写进本skill的YouTube兜底说明里，作为第五种独立的错误信号。",
+      "本机ToolSearch再次确认没有claude-in-chrome相关工具，纯headless跑法，只覆盖YouTube、Hacker News、文摘三个平台，X和小红书都没碰。按规则三个平台已经远超两个平台的门槛，不需要partial:true。"
+    ],
+    "learned_en": [
+      "The two parallel forks (YouTube; Hacker News+Digest) each independently flagged suspected cross-lane overlap as usual (Lenny's own job-market stat, a passing OpenAI Dots mention); checking both, neither was an actual same-event collision, so no real duplication happened.",
+      "The YouTube lane surfaced a previously-undocumented subtitle failure signal: two videos failed with \"Only images are available for download\" / \"Requested format is not available\" — not a 429, not a CAPTCHA, a format-negotiation failure. Adding an explicit -f 18 flag alongside the en-orig retry cleared it immediately, independent of the known 429 fix. Written into this skill's YouTube fallback notes as a fifth distinct error signal.",
+      "ToolSearch again confirmed no claude-in-chrome tools this session, so tonight ran fully headless, covering only YouTube, Hacker News, and Digest (no X, no RedNote). Three platforms clears the two-platform diversity bar comfortably, so no partial:true needed."
+    ],
+    "new_capabilities": [
+      "YouTube字幕抓取遇到\"Only images are available for download\"或\"Requested format is not available\"报错时，知道该加 -f 18 重试，不用再当成未知故障排查半天——已经写进daily-digest的SKILL.md。",
+      "判断一个agent或自动化流程为什么没达到预期时，先用swyx的四分类（智能/效率/上下文/吞吐卡点）定位，再决定该往哪里加投入，不再是只会笼统地\"加提示词\"或\"加预算\"。"
+    ],
+    "new_capabilities_en": [
+      "When a YouTube subtitle fetch fails with \"Only images are available for download\" or \"Requested format is not available,\" know to retry with -f 18 instead of treating it as an unknown failure — now written into daily-digest's SKILL.md.",
+      "When diagnosing why an agent or automation underperformed, categorize it first with swyx's four bounds (intelligence/efficiency/context/throughput) before deciding where to add investment, instead of defaulting to a vague \"add more prompt\" or \"add more budget.\""
+    ]
+  },
+  "partial": false
+}
