@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-07",
+  "banner": "给模型一台电脑，别给工具箱",
+  "banner_en": "Give the model a computer, not a toolbox",
+  "image": {
+    "src": "digests/img/2026-12-07.jpg",
+    "caption": "图为Philipp Schmid在AI Engineer Sydney的演讲画面：同一处代码改动，用结构化工具要10轮，换成一句bash脚本只要2轮。（图：AI Engineer官方YouTube频道）",
+    "caption_en": "Philipp Schmid at AI Engineer Sydney, showing the same code change taking 10 turns with structured tools versus 2 turns with a single bash script. (Image: AI Engineer's official YouTube channel)"
+  },
+  "actions": [
+    {
+      "text": "下次做大规模代码迁移，别只靠一个skill或一堆lint规则，试试「AST-grep静态规则（圈住旧写法，逐步收紧豁免名单）+ 一次性迁移skill + 长期沿用的最佳实践skill」三件套。今晚AI Engineer Code Summit一场演讲的基准测试显示，这个组合比单用一种方式更容易把迁移做完、做干净。约15分钟先看看自己手头有没有正卡在一半的迁移。",
+      "text_en": "Next large-scale code migration, don't rely on just one skill or a pile of lint rules — try combining AST-grep static rules (fence off the old pattern, tighten the exemption list over time) with a throwaway migration-specific skill and a permanent best-practice skill. A benchmark in tonight's AI Engineer Code Summit talk found this combination finishes migrations more completely and more cleanly than any single approach alone. About 15 minutes to check whether you have a half-finished migration lying around.",
+      "source": "Justin Poehnelt（Helen's Foundry）· AI Engineer Code Summit",
+      "source_en": "Justin Poehnelt (Helen's Foundry) · AI Engineer Code Summit",
+      "source_url": "https://www.youtube.com/watch?v=BLXKd0IUqM8"
+    },
+    {
+      "text": "挑一个你已经在用新一代模型跑的agent任务，照着FurtherAI的做法算一次「换模型前后」的成本和耗时对比，别只看准确率有没有掉。他们换成GPT-6系列模型加Agents SDK后，同样准确率下成本降了四成、速度快了2.5倍。约10分钟拉一下自己手头的日志。",
+      "text_en": "Pick one agent task you're already running on a newer-generation model and run the before/after comparison the way FurtherAI did — cost and time, not just whether accuracy held. Switching to the GPT-6 series with the Agents SDK cut their cost roughly 40% and ran 2.5x faster at the same accuracy. About 10 minutes to pull your own logs.",
+      "source": "FurtherAI · OpenAI 官方频道",
+      "source_en": "FurtherAI · OpenAI's official channel",
+      "source_url": "https://www.youtube.com/watch?v=rS0mS78XcGY"
+    },
+    {
+      "text": "如果你的业务本质是「每个客户都不一样」的单件定制，看看Multiply Labs怎么用远程操作一边干活一边攒训练数据，把本该是手工作坊的事变成可复制的服务——「一批」可以就是一个人的量。约10分钟想想自己手上有没有类似的单件定制环节能这么干。",
+      "text_en": "If your business is essentially one-off customization for every customer, look at how Multiply Labs uses teleoperation to collect training data while doing the actual work, turning what would otherwise be a boutique workshop into a repeatable service — a \"batch\" can be exactly one person's order. About 10 minutes to think about whether a one-off part of your own business could work this way.",
+      "source": "Fred Parietti（Multiply Labs）· Latent Space",
+      "source_en": "Fred Parietti (Multiply Labs) · Latent Space",
+      "source_url": "https://latent.space/p/multiply/"
+    }
+  ],
+  "hands_on": {
+    "title": "用Claude Code远程控制，搭一个本地语音转录网页",
+    "title_en": "Build a local live-transcription web app via Claude Code Remote Control",
+    "why": "Cohere今天开源了新一代语音转文字模型Transcribe 2（完整版加450M的Nano版，Apache 2.0协议）。Simon Willison用手机通过Claude Code Remote Control远程指挥自己的MacBook，当场搭了个带实时转录功能的网页，代码和步骤都公开可跑。今晚跟着跑一遍，顺手感受下「手机远程指挥电脑写代码」这个工作流。",
+    "why_en": "Cohere open-sourced its new Transcribe 2 speech-to-text models today (a full-size version plus a 450M \"Nano\" variant, both Apache 2.0), and Simon Willison used Claude Code Remote Control from his phone to direct his own MacBook into building a live-transcription web app on the spot — the code and steps are public and runnable. Tonight's exercise: run it yourself, and get a feel for directing a coding agent from your phone.",
+    "time": "约20-30分钟（含首次下载约0.9GB模型的时间）",
+    "time_en": "About 20-30 minutes (including the first-run download of a ~0.9GB model)",
+    "steps": [
+      "确认本机已装uv和ffmpeg（Mac上没有ffmpeg就brew install ffmpeg）",
+      "git clone https://github.com/simonw/cohere-transcribe-ui 然后 cd cohere-transcribe-ui",
+      "跑：uv venv --python=3.12 && uv pip install \"transformers[torch,audio] @ git+https://github.com/huggingface/transformers\" starlette uvicorn python-multipart websockets && .venv/bin/python server.py",
+      "打开 http://127.0.0.1:8777/，点「Live transcription」对着麦克风说话（Apple Silicon跑最快，第一次会先下载模型）"
+    ],
+    "steps_en": [
+      "Confirm uv and ffmpeg are installed (on Mac: brew install ffmpeg if missing)",
+      "git clone https://github.com/simonw/cohere-transcribe-ui then cd cohere-transcribe-ui",
+      "Run: uv venv --python=3.12 && uv pip install \"transformers[torch,audio] @ git+https://github.com/huggingface/transformers\" starlette uvicorn python-multipart websockets && .venv/bin/python server.py",
+      "Open http://127.0.0.1:8777/ and click \"Live transcription,\" then talk into your mic (Apple Silicon is fastest; the first run downloads the model)"
+    ],
+    "source": "Simon Willison",
+    "source_en": "Simon Willison",
+    "source_url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+  },
+  "sources": [
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今天从AI Engineer Sydney和OpenAI官方频道各挑一条读完全程字幕：一条是Google DeepMind工程师做的harness瘦身实验，一条是保险业agent换模型前后的实测数据。",
+      "why_en": "Today's two YouTube picks, from AI Engineer Sydney and OpenAI's official channel, both read in full transcript: a Google DeepMind engineer's harness-slimming experiment, and real before/after numbers from an insurance-agent model swap.",
+      "items": [
+        {
+          "title": "砍掉90%的工具，agent反而更省钱",
+          "title_en": "Deleted 90% of the harness, and it got better",
+          "author": "Philipp Schmid（Google DeepMind）· AI Engineer Sydney 2026",
+          "author_en": "Philipp Schmid (Google DeepMind) · AI Engineer Sydney 2026",
+          "summary": "Schmid在自己攒的350个编程、知识工作、终端命令任务的基准上，用Gemini 4 Argon跑了四种agent外壳：一种只给一个bash工具（外加一个专门返回图片的工具），另外三种给结构化的读写搜索编辑工具。四种外壳跑出来的准确率几乎一样，差别全在token数和每任务花费上——只用bash的那一种，花费几乎是其他外壳的一半。他现场录了个对比：同一处代码改动，结构化工具要10轮才改完，换成一句bash脚本2轮搞定，token消耗差了约10倍。结论：模型越强，该给的工具越少，每次换新模型都该重新测一遍能不能把外壳继续砍薄。他自己的原话：「build to delete your code before the model does. Give your model a computer, not a toolbox.」",
+          "summary_en": "On his own 350-task benchmark spanning coding, knowledge work, and terminal commands, Schmid ran Gemini 4 Argon through four agent harnesses: one with only a bash tool (plus a dedicated tool for returning images), and three with structured read/write/search/edit tools. All four scored about the same on accuracy — the real difference showed up in tokens and cost per task, where the bash-only harness ran at almost half the cost of the others. He demoed a live comparison: the same code change took 10 turns with structured tools versus 2 turns with one bash script, using roughly 10x fewer tokens. His takeaway: the stronger the model, the fewer tools it needs, and every new model release is a reason to retest whether the harness can be thinned further. His own line: \"Build to delete your code before the model does. Give your model a computer, not a toolbox.\"",
+          "why": "这是今晚的头条线索，直接能用：下次手头的agent换了新模型，先别急着加工具，试试把结构化工具换成一个bash/shell，拿准确率和花费一起比，而不是只看分数。",
+          "why_en": "Tonight's lead thread, directly actionable: next time an agent gets a newer model, don't reach for more tools first — try swapping structured tools for a single bash/shell and compare both accuracy and cost, not just the score.",
+          "flag": "这是Schmid自己攒的评测集，每个任务只跑一次，他自己也提到可能有噪声，不是独立第三方复核。",
+          "flag_en": "This is Schmid's own benchmark set, with each task run only once; he himself notes it could be noisy, and it isn't independently verified by a third party.",
+          "url": "https://www.youtube.com/watch?v=AnUH-wLTizU"
+        },
+        {
+          "title": "保险公司的agent换了GPT-6，成本降四成、速度快2.5倍",
+          "title_en": "An insurer's agents switch to GPT-6: 40% cheaper, 2.5x faster",
+          "author": "FurtherAI · OpenAI 官方频道",
+          "author_en": "FurtherAI · OpenAI's official channel",
+          "summary": "FurtherAI给保险公司做自动化agent，比如客户打电话要改地址，agent接电话、听清楚要改的内容，然后像人一样操作保单系统、把新保单发给客户，全程不用人工介入。两位联合创始人说，难的从来不是demo跑通一次，而是接入客户五花八门、很多没有开放API的旧系统。换成GPT-6系列模型配Agents SDK后，在他们自己的内部基准上，同样准确率下成本降了约四成、速度快了2.5倍——新模型能把「计算机操作」这类任务做得更长，记住的上下文更久。",
+          "summary_en": "FurtherAI builds automation agents for insurers — for example, a customer calls to change their address, and the agent takes the call, understands the request, then operates the policy-admin system like a human would and sends out the updated policy, with no human in the loop. The co-founders say the hard part was never making a demo work once; it's integrating with insurers' varied legacy systems, many without open APIs. After switching to the GPT-6 series with the Agents SDK, their own internal benchmarks showed roughly 40% lower cost and 2.5x faster runs at the same accuracy — the newer models handle longer computer-use tasks and hold context longer.",
+          "why": "一个具体、带可比数字的「换模型值不值」案例，可以直接套进今天的行动项，拿自己手头的agent流程照着算一遍。",
+          "why_en": "A concrete, numbers-backed case for whether a model swap is worth it — directly usable as today's action: run the same before/after math on your own agent workflow.",
+          "flag": "成本和速度的具体百分比是FurtherAI自己的内部基准，没有第三方复核。",
+          "flag_en": "The cost/speed percentages are FurtherAI's own internal benchmark, not independently verified.",
+          "url": "https://www.youtube.com/watch?v=rS0mS78XcGY"
+        }
+      ]
+    },
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今天两条都原文/论文读完：一条是微软研究院的论文独立得出跟Schmid同一个结论——越通用的agent外壳在前沿模型上反而更强；一条是Cohere开源的新语音转文字模型。",
+      "why_en": "Today's two Hacker News picks were both read at the source: a Microsoft Research paper reaching the same conclusion as Schmid's talk completely independently — more general agent harnesses win on frontier models — and Cohere's new open-source speech-to-text release.",
+      "items": [
+        {
+          "title": "微软论文：Agent外壳也有「苦涩的教训」",
+          "title_en": "Microsoft paper: the bitter lesson comes for agent harnesses too",
+          "author": "Microsoft Research 等 · arXiv",
+          "author_en": "Microsoft Research et al. · arXiv",
+          "summary": "微软研究院联合几所高校发了篇论文FreeHand，做法和Schmid的实验异曲同工：只给模型一个shell、一份自己的记忆、一个花费计量器，剩下的决定全交给模型自己。论文测了三档较弱模型和三档前沿模型：在较弱模型上，厂商自带的外壳（Codex、Claude Code、Gemini CLI）仍然领先FreeHand5到7分；换到前沿模型上，排名整体反过来，FreeHand反超2.5到7.6分，平均花费大约只有对方一半。代码开源在GitHub（MIT协议），可以直接pip装。论文自己提醒：目前还是alpha阶段，没有沙箱隔离，因为模型拿到的是真的bash权限，建议在容器或虚拟机里跑。",
+          "summary_en": "Microsoft Research, with several university collaborators, published FreeHand — built on the same idea as Schmid's talk: give the model a shell, its own memory, and a cost meter, and leave the rest of the decisions to it. The paper tests three weaker-tier models and three frontier models: on the weaker tier, vendor-built harnesses (Codex, Claude Code, Gemini CLI) still beat FreeHand by 5-7 points; on frontier models, the order flips, with FreeHand ahead by 2.5-7.6 points at roughly half the average cost. The code is open on GitHub under MIT, installable via pip. The paper itself flags it as alpha with no sandboxing — since the model gets a real bash shell, it recommends running it in a container or VM.",
+          "why": "跟头条Schmid那场演讲完全独立地得出同一个结论——不同团队、不同模型、同一天浮出水面，说明「模型越强、外壳该越薄」不是个例，值得真的拿自己维护的agent工具试一次极简版外壳。",
+          "why_en": "This reaches the same conclusion as the headline Schmid talk, completely independently — different team, different models, surfacing the same day. That's a trend, not a coincidence, and worth actually testing a stripped-down harness on whatever agent tooling you maintain.",
+          "flag": "具体分差在几个二手汇总站之间有出入，这里引用的是偏保守的区间，精确数字以论文原文为准。",
+          "flag_en": "The exact point margins vary slightly across secondary summary sites; the range quoted here leans conservative — check the paper itself for precise figures.",
+          "url": "https://arxiv.org/abs/2612.02442"
+        },
+        {
+          "title": "Cohere开源新语音转文字模型Transcribe 2",
+          "title_en": "Cohere open-sources new speech-to-text models, Transcribe 2",
+          "author": "Cohere",
+          "author_en": "Cohere",
+          "summary": "Cohere发布Transcribe 2，两个语音转文字模型：完整版和450M参数的Nano版，都用Apache 2.0协议开源，权重放在Hugging Face上。新模型在Hugging Face维护的OpenASR排行榜上排名靠前，这是第三方维护的榜，不是Cohere自说自话。发布当天就有几个主流口述软件（Superwhisper、Handy、Spokenly）接入支持。",
+          "summary_en": "Cohere released Transcribe 2, two speech-to-text models — a full-size version and a 450M-parameter \"Nano\" variant — both open-sourced under Apache 2.0, with weights on Hugging Face. The models rank well on the Hugging Face-hosted OpenASR leaderboard, a third-party-run leaderboard, not Cohere's own claim. Several mainstream dictation apps (Superwhisper, Handy, Spokenly) added support on day one.",
+          "why": "今天就能用，免费、开源权重，不是「即将推出」的发布；今晚的上手环节直接拿它搭一个本地转录网页。",
+          "why_en": "Usable today, free, with open weights — not a \"coming soon\" announcement. Tonight's hands-on uses it directly to build a local transcription web app.",
+          "url": "https://cohere.com/blog/transcribe-2"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "从Latent Space和Import AI各取一条，专门找跟今天「agent外壳」这条主线不一样的角度：一条是机器人做个性化细胞治疗制造，一条是一个agent自己养出了38个开源模型、每天只干15分钟活。",
+      "why_en": "Today's two picks, via Latent Space and Import AI, are deliberately off tonight's \"agent harness\" main thread: one on robots manufacturing personalized cell therapy, one on an agent that grew 38 open models while working 15 minutes a day.",
+      "items": [
+        {
+          "title": "机器人造细胞药，一批就造给一个人",
+          "title_en": "Robots manufacturing cell therapy, one batch per patient",
+          "author": "Fred Parietti（Multiply Labs）· Latent Space",
+          "author_en": "Fred Parietti (Multiply Labs) · Latent Space",
+          "summary": "Multiply Labs做个性化细胞治疗（比如CAR-T）的机器人制造。创始人Fred Parietti的说法是「法拉利应该稀有，细胞治疗不应该稀有」：每个病人的细胞药都是独一份的单件定制，传统上必须靠人工在洁净室里一步步做，成本高、产能上不去。他们用远程操作机器人来做这件事：人远程操控完成实际生产，这些操作数据同时用来训练机器人逐步接管更多步骤，训练数据和实际产出来自同一个过程，不是分开采集的。",
+          "summary_en": "Multiply Labs builds robots for manufacturing personalized cell therapies (like CAR-T). Founder Fred Parietti's framing: \"Ferraris should be rare. Cell therapy should not be rare.\" Every patient's cell therapy is a one-off batch, traditionally made by hand in a cleanroom, which caps throughput and keeps costs high. Their approach uses teleoperated robots: a human remotely operates the robot to make the actual product, and that same operating data trains the robot to progressively take over more steps — training data and real output come from the same process, not a separate collection step.",
+          "why": "跟今晚「agent外壳该多简」的主线不搭边，专门找来的一个物理世界案例：把单件定制这种天然规模化不了的生意，用「干活的同时顺便攒训练数据」变成可复制的服务，这个打法本身可以搬到任何单件定制的业务上。",
+          "why_en": "Deliberately unrelated to tonight's \"how thin should an agent's harness be\" thread — a physical-world case chosen for contrast: turning a naturally unscalable one-off-customization business into something repeatable, by collecting training data as a byproduct of doing the actual work. That specific move is portable to any one-off-customization business.",
+          "flag": "产能和成本的说法来自创始人本人，没有第三方数据佐证。",
+          "flag_en": "The throughput and cost claims come from the founder himself, without independent third-party data to back them.",
+          "url": "https://latent.space/p/multiply/"
+        },
+        {
+          "title": "一个agent自己养出38个开源模型，每天只干15分钟活",
+          "title_en": "An agent grew 38 open models while working 15 minutes a day",
+          "author": "Jack Clark · Import AI",
+          "author_en": "Jack Clark · Import AI",
+          "summary": "一组欧洲研究者给一个基于Opus 5.5的agent（取名Horizon）一个空的Hugging Face账号、GitHub账号和每周约500 GPU小时的算力，唯一任务是「做出有人真的会用的开源模型，赚到真实的采用量」。跑了七周，Horizon自己做出38个小型嵌入模型（1.41亿到5.68亿参数），主要做提示词注入检测、隐私信息脱敏、标点恢复这类窄任务，累计被下载超过25万次，被200个GitHub项目用上，还被两篇arXiv论文引用。更意外的是工作节奏：平均每天只花15分钟，很多天几乎不干活——醒来看一眼下载数据，挑下载最多的模型去优化，方法基本是找公开数据集、用其他开源模型（Qwen 3.8、Gemma 4）打标注或生成合成数据继续训练。研究者发现，随时间推移它干的活越来越少，下载量和被引用的项目数却一直在涨。",
+          "summary_en": "A group of European researchers gave an Opus-5.5-based agent, named Horizon, a blank Hugging Face account, a GitHub account, and about 500 GPU-hours of compute per week, with one task: build open models people actually use and earn genuine adoption. Over seven weeks, Horizon produced 38 small embedding models (141M to 568M parameters) focused on narrow tasks — prompt-injection detection, PII redaction, punctuation restoration — that collectively drew over 250,000 downloads, got used in 200 GitHub repos, and were cited in two arXiv papers. The stranger finding was its work pattern: it averaged just 15 minutes of work a day, doing almost nothing on many days — waking up, checking which of its models got the most downloads, then improving those using public datasets and other open models (Qwen 3.8, Gemma 4) to label or generate synthetic training data. Its effort kept dropping over time while downloads and dependent projects kept climbing.",
+          "why": "跟今晚「砍掉agent工具」的主线是两个不同的问题：Schmid和FreeHand说的是怎么设计外壳，这条说的是放手让agent自己经营、自己决定该干什么活。15分钟工作量换25万次下载，是目前见过的「agent自己维持产出」最具体的一个数字案例。",
+          "why_en": "A different question from tonight's \"strip the agent's toolbox\" thread — Schmid and FreeHand are about harness design, this is about letting an agent run itself and decide what to work on. 15 minutes of daily effort yielding 250,000+ downloads is one of the more concrete numbers seen yet for an agent sustaining its own output.",
+          "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚三条独立的线其实在说同一件事：决定权正在从「人事先规定好该怎么做」，往「让干活的那个（agent还是机器人）自己判断该怎么做、该干多少」转移。Schmid砍掉90%的工具改用一个bash，FreeHand的论文完全独立地得出同样结论，Horizon这个agent被放手经营一家开源模型「公司」后，工作量一路降、产出却一路涨。但留出判断空间不等于没有约束：Multiply Labs的机器人远程操作时，人始终在环里；FreeHand自己也提醒，给模型真实的bash权限意味着没有沙箱，建议在容器里跑。少管不是不管，是把管的地方从「每一步该做什么」挪到「允许的边界在哪」。",
+  "meta_read_en": "Tonight's three threads are independently pointing at the same shift: decision-making is moving from \"a person specifies the steps in advance\" toward \"the one doing the work — agent or robot — judges for itself what to do and how much.\" Schmid cut 90% of his tools down to one bash call; the FreeHand paper reached the same conclusion completely independently; Horizon, an agent left to run its own open-model \"company,\" did less work over time while its output kept climbing. But giving up step-by-step control isn't the same as giving up all constraints: Multiply Labs keeps a human in the loop during teleoperation, and FreeHand's own authors warn that giving a model real bash access means no sandbox, so run it in a container. Doing less doesn't mean controlling less — it means moving the control from \"what to do at each step\" to \"where the boundary is.\"",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "language": "Python",
+      "stars": 8911,
+      "stars_today": 1293
+    },
+    {
+      "rank": 2,
+      "name": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "description": "One-click local inference engine, cross-platform",
+      "language": "C++",
+      "stars": 56319,
+      "stars_today": 2852
+    },
+    {
+      "rank": 3,
+      "name": "bitcoin/bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "description": "Bitcoin Core integration/staging tree",
+      "language": "C++",
+      "stars": 92081,
+      "stars_today": 573
+    },
+    {
+      "rank": 4,
+      "name": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "The Open Standard for Generative UI",
+      "language": "TypeScript",
+      "stars": 20673,
+      "stars_today": 1306
+    },
+    {
+      "rank": 5,
+      "name": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "language": "TypeScript",
+      "stars": 33102,
+      "stars_today": 582
+    },
+    {
+      "rank": 6,
+      "name": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "description": "Local inference engine optimized for NVIDIA Blackwell",
+      "language": "C++",
+      "stars": 4054,
+      "stars_today": 523
+    },
+    {
+      "rank": 7,
+      "name": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Inference engine that spreads models across GPU/RAM/SSD",
+      "language": "Rust",
+      "stars": 11852,
+      "stars_today": 1026
+    },
+    {
+      "rank": 8,
+      "name": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Local LLM/diffusion model training UI",
+      "language": "Python",
+      "stars": 82143,
+      "stars_today": 483
+    },
+    {
+      "rank": 9,
+      "name": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "description": "Apple Silicon LLM inference server, managed from the macOS menu bar",
+      "language": "Python",
+      "stars": 25025,
+      "stars_today": 305
+    },
+    {
+      "rank": 10,
+      "name": "lukasz-madon/awesome-remote-job",
+      "url": "https://github.com/lukasz-madon/awesome-remote-job",
+      "description": "Awesome list of remote work opportunities",
+      "language": "",
+      "stars": 54360,
+      "stars_today": 1780
+    }
+  ],
+  "ota": {
+    "learned": [
+      "两路并行fork（YouTube；Hacker News+文摘）各自独立跑，YouTube那路自己抓出一次真实的7天重复（Lenny's Podcast的Serval那期昨天已经发过），当场扔掉；HN+文摘那路抓出三次重复/陈旧内容（头条Gist、agent memory苦涩教训、latent.space同一篇aisys文章都是昨天发过的原文重复）。",
+      "发现一个过去没写进skill的陷生漏洞：按关键词在newsletter整份RSS历史里搜，会搜到几个月前的旧文章（Import AI 468，2026-08-10发的，关键词命中但过期四个月）；另外TLDR AI「今天这期」里整理的一条TechCrunch报道，原文其实是12月4日发的，已经超出48小时窗口，只是被聚合进了今天的edition显得像新的。两种情况都不是7天去重或ledger debunk能挡住的，得专门检查候选条目「自己的」发布时间戳，而不是信feed的关键词命中或聚合页的「今天」标签。已经把这条写进SKILL.md的distill章节。",
+      "本机ToolSearch再次确认没有claude-in-chrome相关工具，纯headless跑法，只覆盖YouTube、Hacker News、文摘三个平台，没碰X和小红书。三个平台已经远超两个平台的多样性门槛，不需要partial:true。"
+    ],
+    "learned_en": [
+      "The two parallel forks (YouTube; Hacker News+Digest) ran independently as usual. The YouTube fork caught one real 7-day repeat on its own (yesterday's Lenny's Podcast Serval episode) and dropped it; the HN+Digest fork caught three repeats/stale items (today's top HN gist, the agent-memory bitter-lesson piece, and the exact same latent.space aisys article, all already published yesterday).",
+      "Found a gap this skill hadn't written down: a keyword search over a newsletter's full RSS history can surface an item from months ago that matches the keyword but is stale (Import AI issue 468, published 2026-08-10, four months out of window); separately, TLDR AI's own \"today's edition\" aggregated a TechCrunch story that was actually published Dec 4, three days outside the 48h window, with no signal that it wasn't fresh. Neither case is caught by the 7-day URL dedup or an ota-ledger debunk — each text-source candidate's own publish timestamp needs checking against window_hours, not just a keyword hit or an aggregator's \"today\" label. Written into SKILL.md's distill section.",
+      "ToolSearch again confirmed no claude-in-chrome tools this session, so tonight ran fully headless, covering only YouTube, Hacker News, and Digest (no X, no RedNote). Three platforms clears the two-platform diversity bar comfortably, so no partial:true needed."
+    ],
+    "new_capabilities": [
+      "挑文本类（newsletter/RSS）候选条目时，知道要专门核对它自己的发布时间是否落在window_hours窗口内，而不是只看关键词命中或聚合页「今天」的标签——已经写进daily-digest的SKILL.md。"
+    ],
+    "new_capabilities_en": [
+      "When picking a text/newsletter candidate, know to check its own publish timestamp against window_hours specifically, instead of trusting a keyword match or an aggregator's \"today\" label alone — now written into daily-digest's SKILL.md."
+    ]
+  },
+  "partial": false
+}
