@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-08",
+  "banner": "智能体占八成流量，单价砍84%",
+  "banner_en": "Agents now 79% of tokens, price down 84%",
+  "image": {
+    "src": "digests/img/2026-12-08.jpg",
+    "caption": "图为OpenRouter《2026年AI状态报告》封面：过去一年，agent类API key的token占比从19%涨到79%，单价跌了84%。（图：OpenRouter）",
+    "caption_en": "Cover of OpenRouter's \"State of AI 2026\" report: over the past year, agentic API keys' share of tokens rose from 19% to 79%, while per-token price fell 84%. (Image: OpenRouter)"
+  },
+  "actions": [
+    {
+      "text": "如果你在维护多步骤的agent，学GitHub Copilot Fusion踩过的坑：让一个「根模型」管住整个对话，其他模型只打分、给意见，不接管对话——他们发现同模型连续对话的缓存命中率接近九成，一旦中途换模型就打回一成。约15分钟：查一下自己agent流程里有没有哪一步「不必要地换了个模型」，拉一下自己的prompt cache命中率。",
+      "text_en": "If you maintain a multi-step agent, borrow GitHub Copilot Fusion's fix: let one \"root\" model own the whole conversation, and have other models only judge or critique, never take over — they found same-model turns hit cache nearly 90% of the time, versus about 10% the moment a mid-conversation model switch happens. About 15 minutes: check whether any step in your own agent swaps models without needing to, and look at your actual prompt-cache hit rate.",
+      "source": "GitHub Blog",
+      "source_en": "GitHub Blog",
+      "source_url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+    },
+    {
+      "text": "花10分钟检查自己做的东西有没有一个干净、agent能直接调的API或MCP接口。fig.blue这篇讲的是：珊瑚保育的科学家们现在直接用Claude搭自己的软件，原因很简单——谁的工具好调用、好拿数据，agent就把用户导去谁那里，界面做得多好看已经不是重点。",
+      "text_en": "10 minutes: check whether what you've built has a clean API or MCP endpoint an agent can call directly. The fig.blue post is about coral-reef scientists now building their own tools with Claude — the reason is simple: whoever's data and tools are easiest for an agent to reach is who users get routed to, regardless of how good the UI looks.",
+      "source": "fig.blue",
+      "source_en": "fig.blue",
+      "source_url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/"
+    },
+    {
+      "text": "如果你对客户承诺过「零数据保留」（ZDR）之类的隐私条款，花10分钟分清哪些是合同条款、哪些有真正的技术验证。Daniel Kang统计到11月至少5家推理服务商被曝ZDR请求其实被留存了，OpenRouter事后直接取消了125个端点的ZDR资格。合同里写了，不代表系统真的照做。",
+      "text_en": "If you've promised customers zero-data-retention (ZDR) or similar privacy terms, spend 10 minutes separating what's a contractual promise from what's technically verified. Daniel Kang counted at least 5 inference providers caught in November actually retaining data on requests marked ZDR; OpenRouter responded by pulling ZDR eligibility from 125 endpoints. A contract clause isn't proof the system behaves that way.",
+      "source": "Daniel Kang",
+      "source_en": "Daniel Kang",
+      "source_url": "https://ddkang.substack.com/p/formally-verified-zdr-ai-inference"
+    }
+  ],
+  "hands_on": {
+    "title": "装一个Vercel Eve，看agent外壳长什么样",
+    "title_en": "Spin up Vercel's Eve agent framework",
+    "why": "今晚YouTube一场AI Engineer workshop讲了Vercel怎么把agent外壳拆成文件：agent定义、工具、技能都是文件，核心就是一个while循环。Eve现在是公开beta，讲者说1.0正式版本周五（12-12）就发。今晚花几分钟装一个空的，比听我转述更直观。",
+    "why_en": "Tonight's AI Engineer workshop on YouTube walked through how Vercel breaks an agent's harness into plain files — the agent definition, tools and skills are each files, and the core loop is just a while loop. Eve is in public beta, with 1.0 due this Friday (12-12) per the speaker. Spinning up an empty one tonight will make more sense than reading my summary of it.",
+    "time": "约15分钟（含首次npm安装）",
+    "time_en": "About 15 minutes (including first-time npm install)",
+    "steps": [
+      "确认本机有Node.js 24及以上版本（node -v检查；没有就用nvm/fnm装一个）",
+      "准备好一个模型API key（OpenAI、Anthropic或Vercel AI Gateway的key都行）",
+      "新开一个目录跑：npx eve@latest init my-agent，它会自动建目录、装依赖、起本地终端UI",
+      "装好后跑 cd my-agent && npx eve dev，在本地REPL里跟它随便聊几句，看它怎么调用工具、读自己的agent文件"
+    ],
+    "steps_en": [
+      "Confirm Node.js 24+ (node -v; install via nvm/fnm if you don't have it)",
+      "Have a model API key ready (OpenAI, Anthropic, or a Vercel AI Gateway key all work)",
+      "In a fresh directory, run: npx eve@latest init my-agent — it scaffolds the folder, installs deps, and opens a local terminal UI",
+      "Then run cd my-agent && npx eve dev and chat with it in the local REPL, watching how it calls tools and reads its own agent file"
+    ],
+    "source": "Owen Kephart（Vercel）· AI Engineer workshop + Vercel官方文档",
+    "source_en": "Owen Kephart (Vercel) · AI Engineer workshop + Vercel's own docs",
+    "source_url": "https://vercel.com/docs/eve/getting-started"
+  },
+  "sources": [
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今晚YouTube三条全部读完整字幕，凑巧都是「agent经济」从不同切面展开：卖工具给agent的人怎么收钱（Apify），搭agent框架的人怎么设计权限和缓存（Vercel Eve），让agent自己试错的人怎么管风险（Databricks）。",
+      "why_en": "Tonight's three YouTube picks, all read via full transcript, happen to hit the \"agent economy\" from three different angles: how sellers get paid by agents (Apify), how framework builders design permissions and caching (Vercel Eve), and how to manage risk when letting agents try things themselves (Databricks).",
+      "items": [
+        {
+          "title": "Apify CEO：agent买工具的方式，还是人订阅、复制API key",
+          "title_en": "Apify's CEO: agents still buy tools via human subscriptions",
+          "author": "Jan Čurn（Apify创始人兼CEO）· Latent Space（swyx采访，AI Engineer CODE现场）",
+          "author_en": "Jan Čurn (Apify founder & CEO) · Latent Space (interviewed by swyx at AI Engineer CODE)",
+          "summary": "Apify做的是一个工具市场：大约10万个「actor」（主要是网页抓取/数据工具），由约5000名外部开发者维护，服务约10万客户。Čurn说ARR接近1亿美元（原话是「我觉得我们在8000万」），同比涨了约3倍；付给开发者的分成已经涨到每月约200万美元，是去年的4倍，对不少开发者来说这是主要收入来源。他认为现在卡脖子的不是供给（AI让写软件变便宜了），是需求，因为这类市场的护城河是网络效应，AI造不出网络效应。一个只服务20个客户、每月收几百美元的小工具，对开发者本人是实打实的收入，但Apify自己不可能去做这种长尾。被问到agent到底怎么「付钱」买工具，他说现实很朴素：一个人订阅（约20美元/月），把一个API key粘贴进Claude或ChatGPT，然后再也不回来看一眼——没有真正意义上的agent钱包。他给出两个支付协议的全球月流水：x402大约150万美元，MPP（Stripe和Tempo主推）大约1500美元，直接说这是「几乎不存在……原型阶段」。即便如此Apify还是官宣支持了MPP、跟Stripe结成战略合作——他说Apify是按事件/算力的可变计费，硬塞进agent支付的固定费率标准并不容易，计费系统是他自己写的，前阵子撞上一个bug，每天发票数被硬编码卡在1000张，后来才调到1万张。他把Apify形容成「工具界的OpenRouter」，说Stripe愿意为OpenRouter这种有网络效应的市场付溢价，正是因为网络效应生成不出来。节目里还提到Apify目前有一起正在处理的安全事件，已经通知受影响客户，他说数据暴露「有限」；swyx提到Fireworks也出过一次类似事件，牵连到了Notion。",
+          "summary_en": "Apify runs a marketplace of roughly 100,000 \"actors\" (mostly web-scraping/data tools), built by about 5,000 outside developers, serving roughly 100,000 customers. Čurn says ARR is near $100M (\"I think we're at 80,\" he says), up roughly 3x year over year; payouts to creators have grown to about $2M a month, 4x last year, and for many creators this is their primary income. He argues the real constraint now is demand, not supply — AI makes software cheap to build, but a marketplace's moat is network effects, which AI can't generate. A tool serving 20 customers at a few hundred dollars a month is real income for its creator, even though Apify itself could never build that long tail. Asked how agents actually pay for tools today, his answer is plain: a human subscribes (about $20/month), pastes one API key into Claude or ChatGPT, and never comes back — there's no real agent wallet in practice. He gave global volume figures for two payment protocols: x402 at about $1.5M/month, and MPP (pushed by Stripe and Tempo) at about $1,500/month — calling it \"basically non-existent... prototype stage.\" Even so, Apify announced MPP support and a Stripe partnership anyway. He noted Apify's own billing (usage- or compute-based) doesn't map cleanly onto fixed-fee agent-payment standards, and that he wrote the billing system himself — it recently hit a hardcoded cap of 1,000 invoices/day and had to be raised to 10,000. He calls Apify \"the OpenRouter for tools,\" arguing Stripe paid a premium for OpenRouter precisely because a network-effect marketplace can't be generated. He also mentioned an ongoing security incident at Apify, with affected customers notified and exposure described as \"limited\"; swyx noted a similar incident at Fireworks that touched Notion.",
+          "why": "跟头条OpenRouter的数据正好对上：同一天，Apify的CEO从卖方视角证实「agent钱包」还只是原型——真正花钱买工具的还是人在订阅，说明头条里「代理key」占比暴涨，底层支付手段并没有同步跟上。",
+          "why_en": "This lines up directly with tonight's banner data from the other side of the transaction — Apify's CEO confirms, from a seller's seat, that \"agent wallets\" are still prototype-stage, and what actually happens is a human subscribing. A reminder that the banner's token-share surge isn't matched by any equivalent leap in how agents actually pay.",
+          "flag": "ARR、分成、协议流水等数字都是Čurn本人在节目里口头给出，没有第三方审计；$1.5M/$1500这两个数字是他现场凭记忆说的。安全事件只有节目双方的说法，没有第三方确认。",
+          "flag_en": "The ARR, payout and protocol-volume figures are Čurn's own on-air claims, not independently audited; the $1.5M/$1,500 numbers were recalled from memory on the show. The security incident is confirmed only by the two speakers, no third-party source.",
+          "url": "https://www.youtube.com/watch?v=RgKcyG61-3Y"
+        },
+        {
+          "title": "Vercel拆解自家agent框架Eve：外壳就是一堆文件，核心是个while循环",
+          "title_en": "Vercel breaks down its Eve agent framework: the harness is just files",
+          "author": "Owen Kephart（Vercel）· AI Engineer workshop",
+          "author_en": "Owen Kephart (Vercel) · AI Engineer workshop",
+          "summary": "Eve是Vercel自己的agent框架，今年6月出公开beta，讲者说1.0正式版本周五发。Vercel内部先经历一波「agent寒武纪大爆发」（各团队各写各的agent），后来统一到Eve上；他们内部那个Slack公司agent要处理数据分析、写代码、读Notion政策、查Datadog日志做incident response、客户调研，出故障要拉事件单，当成关键基础设施对待。整个agent被设计成一套文件：agent定义文件、工具是文件、技能是文件，核心逻辑「就是个while循环」，难的部分全在周围。他讲了四条设计经验：（1）渠道（channel）要做成一等概念——不是每条Slack消息都要回，默认只回被@的，也可以加一次模型调用判断该不该接；（2）权限别用大而可怕的服务账号，也别用小而没用的，而是用「提问的那个人自己的权限」，由框架（不是模型）去触发「连接Notion」这种授权卡；（3）执行层把session状态做成持久化事件日志，跑在无服务器的Workflows上（开源，可选Postgres），agent可以在等审批时挂起，几天后再醒来接着跑——关键是别把agent循环和凭证塞进同一个sandbox，凭证放在sandbox外面，通过一个代理注入；（4）质量上，加一条过于主动的技能描述，或者把工具从10个加到60个，会拖累完全不相关的任务，得写evals去断言「该不该调用这个工具/该不该加载这个技能」，配合LLM判官，分三层测：单测、评测、再到PR预览环境里模拟Slack跑一遍。现场演示跑了npx eve@latest init，再/add slack，再部署，中途一个搜索工具报错；讲者报的几个模型名字（字幕写的「GPT-6 Luna」「Opus 55」）可能是字幕听写误差。workshop给了50美元免费额度（要填信用卡防刷）。他也提到当前的缺口：面向客户时还缺一层挡住原始报错信息不直达用户，删除trace在UI里也不直观。",
+          "summary_en": "Eve is Vercel's own agent framework: public beta in June, with the speaker saying 1.0 ships this Friday. Vercel went through an internal \"Cambrian explosion\" of ad hoc agents before consolidating onto Eve; their internal Slack company agent now handles data analysis, coding, Notion policy Q&A, incident response (pulling Datadog/logs), and customer research — treated as critical infrastructure, with an incident opened if it's slow. The whole agent is just files: an agent definition file, tools as files, skills as files, with the core loop \"literally just a while loop\" — all the hard parts live around it. Four design lessons: (1) make \"channels\" (how messages reach the agent — Slack, Teams) a first-class concept; don't answer every message by default, use a bot-mention default, optionally add a model call to judge relevance. (2) Permissions: don't use broad scary service accounts or narrow useless ones — use the asking person's own permissions, and have the framework (not the model) trigger auth cards like \"connect to Notion.\" (3) Execution: keep session state as a durable event log on serverless Workflows (open source, Postgres optional) so the agent can suspend while waiting on approval and wake up days later; critically, never put the agent loop and its credentials in the same sandbox — keep credentials outside, injected through a proxy. (4) Quality: one over-eager skill description, or going from 10 to 60 tools, can degrade unrelated workflows — write evals that assert \"this should/shouldn't trigger this tool or skill,\" pair with LLM judges, and test in three tiers: unit tests, evals, then a simulated Slack run on PR preview deploys. The live demo ran npx eve@latest init, then /add slack, then deploy — a search tool errored mid-demo; the model names the captions produced (\"GPT-6 Luna,\" \"Opus 55\") may be transcription errors. The workshop offered $50 of free credits (a card is required for fraud prevention). He named open gaps: no layer yet to keep raw error text from reaching end customers, and deleting traces isn't obvious in the UI.",
+          "why": "今晚上手环节直接用的就是这场里的npx eve@latest init；权限和凭证隔离这两条经验，不管用不用Eve，都能直接搬到自己维护的任何agent上。",
+          "why_en": "Tonight's hands-on exercise runs the exact npx eve@latest init command from this talk; the permissions and credential-isolation lessons transfer to any agent you maintain, Eve or not.",
+          "flag": "1.0发布日期和免费额度是讲者口头给出；部分模型名字可能是自动字幕的听写错误，没有去核对Eve官方文档逐条确认。",
+          "flag_en": "The 1.0 ship date and free-credit offer are the speaker's own claims; some model names may be auto-caption mis-transcriptions, and I didn't cross-check every detail against Eve's official docs.",
+          "url": "https://www.youtube.com/watch?v=8ySD9XA19_Y"
+        },
+        {
+          "title": "Databricks：让agent在数据库「分支」上试错，而不是一步步等人审批",
+          "title_en": "Databricks: let agents branch the database to try fixes, not wait for approval",
+          "author": "Ankit Mathur（Databricks）· AI Engineer",
+          "author_en": "Ankit Mathur (Databricks) · AI Engineer",
+          "summary": "Mathur的核心说法是：多个agent组队，靠探索决策空间取胜，就像棋局引擎；对代码来说，验证方式应该从「写几千个单测」换成「模拟真实情况」，因为一旦合并速度达到每分钟几十个PR，「这个PR分支出来那一刻就已经过时了」。Databricks把这套思路落到一个基于Neon（写时复制的Postgres，计算和存储分离）的「可分支」agent平台上：对话状态、记忆、沙箱文件系统、表、算力、权限管控，全都可以分支。用例是修复坏掉的数据管道（他说跑在Databricks上的有数万条），agent会在隔离分支里并行试十来个假设，再向主agent或人汇报。记忆这块：agent「每晚做梦」去整合、消解团队笔记里的冲突；分支记忆让一个agent可以先提议一条记忆、不污染共享记忆。安全事件调查用的是同一套分支并行手法，他原话是agent「比任何人都更有韧性」，还说信任是任何产品能卖出去的最重要的东西。整场是厂商自我推销，没给出具体指标。",
+          "summary_en": "Mathur's core claim: teams of agents win by exploring the decision space, like a chess engine; for code, verification should shift from writing thousands of unit tests to simulating reality, because once merge velocity hits tens of PRs per minute, \"a PR is stale the moment it branches.\" Databricks built this into a branchable agent platform on Neon (copy-on-write Postgres, compute separated from storage): conversation state, memory, sandbox filesystems, tables, compute and governance can all be branched. The use case is fixing broken data pipelines (he says tens of thousands run on Databricks) — agents explore roughly ten hypotheses in parallel on isolated branches, then report back to a main agent or a human. On memory: an agent \"dreams overnight\" to consolidate and de-conflict team notes, and branched memory lets an agent propose a memory without polluting the shared one. The same branch-and-parallelize approach is used for security-incident investigation; his line: agents are \"far more tenacious than any human,\" and trust is the most important thing any product sells. The whole talk is a vendor pitch with no hard metrics given.",
+          "why": "一个具体可抄的模式：让agent在「可丢弃的副本」上先试，而不是每一步等人点头——不管用不用Databricks，这个思路都能用在任何有副作用的agent任务上。",
+          "why_en": "A concrete, copyable pattern: let an agent try things on a disposable copy first, instead of waiting for a human nod at every step — usable for any side-effecting agent task, Databricks or not.",
+          "flag": "全程没有给出任何具体数字或第三方数据，「数万条管道」是厂商自己的说法。",
+          "flag_en": "No concrete numbers or third-party data were given anywhere in the talk; \"tens of thousands of pipelines\" is the vendor's own claim.",
+          "url": "https://www.youtube.com/watch?v=1KedACPCONk"
+        }
+      ]
+    },
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "三条都原文读完：一条是OpenRouter自家的年度数据（今晚头条），一条是GitHub自己踩过的缓存坑和解法，一条是来自海洋保育现场的PM判断。",
+      "why_en": "All three read at the source: OpenRouter's own annual data (tonight's banner), GitHub's own caching lesson and fix, and a PM read from a marine-conservation conference.",
+      "items": [
+        {
+          "title": "OpenRouter年度报告：agent类token占比从19%冲到79%，单价跌84%",
+          "title_en": "OpenRouter's annual report: agentic tokens hit 79%, price falls 84%",
+          "author": "OpenRouter",
+          "author_en": "OpenRouter",
+          "summary": "OpenRouter发布年度数据报告，统计口径是2025年12月到2026年11月，期间处理了3.13千万亿（3.13 quadrillion）token、2090亿次请求。token总量同比涨了25倍；付费token从1月到11月涨了52倍，付费金额涨了8.4倍，每token均价跌了84%。11月，agent类API key贡献了79%的token（去年12月只有19%），占52%的消费、21%的请求量——agent类请求平均带着约8.62万token，人类key的请求平均约3500token（差24倍）。agent输入里被缓存命中的比例从55%涨到91%；没被缓存的输入token大约比缓存命中的贵8倍，输出token大约贵28倍。开源权重模型11月9日那周处理了73%的token（11月23日那周涨到78%），但闭源模型仍吃掉接近四分之三的消费金额；按token量排进前十的开源模型厂商里有七家是中国公司。付费账户平均用的模型数从1月的3.2个涨到11月的4.6个，约六成机构走「一个主力模型+几个辅助模型」的结构。统计的2734个企业账户里，57%的11月token用量比6月高，但这其中31%的消费反而持平或更低。24.7万条护栏设置里，43%设了花费上限，其中95%从没碰到上限的八成，只有2%真的撞线，说明这些上限更像断路器，不是常触发的刹车。零数据保留（ZDR）账户已经占到token量的16%、消费金额的22%，一年前消费占比才9%。",
+          "summary_en": "OpenRouter published its annual data report covering December 2025 to November 2026: 3.13 quadrillion tokens processed, 209B requests. Total tokens rose 25x year over year; paid tokens grew 52x from January to November, paid spend grew 8.4x, and the average price per token fell 84%. By November, agentic API keys carried 79% of tokens (up from 19% the prior December), 52% of spend, and 21% of requests — the average agentic request carries about 86,200 tokens versus roughly 3,500 for human keys (24x). The cached share of agentic input rose from 55% to 91%; an uncached input token costs roughly 8x a cached one, and an uncached output token about 28x. Open-weight models handled 73% of tokens in the week of November 9 (78% by November 23), though closed models still take nearly three-quarters of spend; seven of the top ten open-weight labs by token volume are Chinese. The average paid account's model count rose from 3.2 in January to 4.6 in November, with about 60% of organizations running a \"hub-and-spoke\" setup. Among 2,734 enterprise accounts tracked, 57% sent more tokens in November than June — but 31% of those spent the same or less. Of 247,000 spend-limit guardrails set, 95% stayed under 80% of their cap and only 2% ever hit it, suggesting the limits function as circuit breakers rather than frequent brakes. Zero-data-retention (ZDR) accounts are now 16% of tokens and 22% of spend, up from 9% of spend a year ago.",
+          "why": "这是今晚最硬的一组数据，直接对应应用/GTM问题：省钱的大头在缓存命中率，不在换更便宜的模型；企业客户「token涨了但钱没涨」占了三成，说明光看token量会高估增长。",
+          "why_en": "The hardest data set of the night, and it maps directly onto application/GTM questions: the real cost lever is cache-hit rate, not switching to a cheaper model; nearly a third of enterprise accounts sent more tokens without spending more, so token volume alone overstates growth.",
+          "flag": "全部数字来自OpenRouter自家平台，不是全市场数据；HN热门评论指出这顶多代表「开发者/agent重度用户」这个窄样本，有人引用另一个统计站（tokensperday.com）说全市场每天token量约49万亿，比OpenRouter一周的量（约25万亿）还大，说明OpenRouter只是市场一个窗口。「agent类」标签来自OpenRouter自己的7项行为分类器，不是真的知道key背后是谁在用。",
+          "flag_en": "All figures are OpenRouter's own platform data, not market-wide; top HN comments call it at best a narrow sample of developers/heavy agent users — one cites a different tracker (tokensperday.com) putting market-wide volume at roughly 490T tokens/day, more than OpenRouter's own weekly total (~250T), underscoring that OpenRouter is one window, not the whole market. The \"agentic\" label comes from OpenRouter's own 7-signal behavioral classifier, not verified knowledge of who's actually behind a key.",
+          "url": "https://openrouter.ai/state-of-ai/2026"
+        },
+        {
+          "title": "GitHub把Copilot Fusion的省钱大头，押在「别打碎缓存」上",
+          "title_en": "GitHub bets Copilot Fusion's savings on not breaking the cache",
+          "author": "GitHub Blog",
+          "author_en": "GitHub Blog",
+          "summary": "Copilot Fusion（前身是研究预览「Project HydraFusion」）现在对所有Copilot付费计划开放，分Standard、High、Max三档。它每一轮对话都挑一个「方案」：工作流模式（Single、Cascade、Critique三种）配一个模型和推理档位。Cascade模式让一个便宜模型先起草，一个只读的判官模型打1到5分，3分以上直接采纳，不够就转给更强模型；Critique模式让最多三个不同模型家族的判官轮流审稿；Max档打开150多种方案组合。GitHub说Fusion Max在Artificial Analysis的编程agent排行榜上排第一，每个任务的成本只有Claude Code配Opus 5.5（max档）的三分之一；在Terminal-Bench 4.1上，Fusion Max拿了71.2%，比Opus 5.5和Fable 5.2高5.4分，同时比Fable 5.2省88%、比Opus 5.5省57%。但他们自己的早期数据显示了代价：一个模型连续对话，缓存命中率接近九成，一旦中途换了模型，立刻掉到一成左右。解法是让一个「根模型」全程拎着对话，判官和评审模型只给反馈、不接管，只有真的划算才切换——这让根模型被换掉的比例从52%降到37%。",
+          "summary_en": "Copilot Fusion (formerly the research preview \"Project HydraFusion\") is now GA on all Copilot plans, with three effort tiers: Standard, High, Max. Each turn it picks a \"plan\" — a workflow pattern (Single, Cascade, or Critique) paired with a model and reasoning effort. Cascade has a cheap model draft and a read-only judge score it 1-5; a score of 3+ gets accepted, anything lower escalates to a stronger model. Critique has up to three judges from different model families review the draft. Max opens up 150+ plan combinations. GitHub says Fusion Max ranks #1 on the Artificial Analysis Coding Agent Index at about a third of the per-task cost of Claude Code with Opus 5.5 (max); on Terminal-Bench 4.1 it scored 71.2%, 5.4 points above Opus 5.5 and Fable 5.2, while costing 88% less than Fable 5.2 and 57% less than Opus 5.5. But their own early telemetry showed the cost: same-model turns hit cache nearly 90% of the time, and that collapses to about 10% the moment a mid-conversation model switch happens. Their fix: one \"root\" model owns the whole conversation; judges and critics only give feedback, never take over, and the system switches only when it's worth it — which cut root-model switches from 52% to 37% of turns.",
+          "why": "直接对上头条OpenRouter数据里「缓存命中率决定利润率」那条：这是厂商自己踩过的坑，给出了具体解法（一个根模型拎全程），可以直接搬进自己维护的多步骤agent。",
+          "why_en": "A direct match to the banner's \"cache-hit rate decides margin\" finding, with a concrete production fix (one root model owns the whole conversation) you can port straight into any multi-step agent you maintain.",
+          "flag": "排名和成本数字来自GitHub自家博客，HN评论区没有第三方复现Artificial Analysis榜单或Terminal-Bench这组具体数字；多名评论者说没感觉到最新前沿模型有真实的质量提升，也有人说这套路由「太不透明」。",
+          "flag_en": "The ranking and cost figures are from GitHub's own post; no HN commenter independently reproduced the Artificial Analysis ranking or the Terminal-Bench numbers. Several commenters say they haven't noticed a real quality gain from the newest frontier models, and others call the routing \"too opaque.\"",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+        },
+        {
+          "title": "珊瑚保育科学家用Claude自己搭软件，fig.blue：界面不重要，接口才是护城河",
+          "title_en": "Coral scientists build their own tools with Claude: the API is the moat, not the UI",
+          "author": "fig.blue（匿名作者，在Reef Futures大会现场写）",
+          "author_en": "fig.blue (anonymous author, writing from the Reef Futures conference)",
+          "summary": "作者在一个珊瑚保育大会上看到：很多没有编程背景、不少地方甚至没有稳定电力的海洋科学家，正在用agent自己搭软件——珊瑚健康打标和标注系统、筹款网站，还有人当场把一篇发表过的疾病分类模型跑在当天刚拍的GoPro素材上。作者给出两条判断：第一，要主动去找用户，不然他们会自己从Claude那里凑合出一个够用的工具；第二，谁是「系统的记录方」、谁的接口好用，比以前更重要，因为agent会把人导向最便宜、最好接入的那个API，而不是界面做得最漂亮的那个。",
+          "summary_en": "At a coral-conservation conference, the author watched marine scientists — many with no coding background, some without reliable electricity — build their own software with agents: coral-health tagging/annotation systems, fundraising sites, and one person running a published disease-classification model live on that day's GoPro footage. Two takeaways: go find your users, or they'll get \"good enough\" out of Claude on their own; and being the system of record with a clean API matters more than ever, because agents will route people to whatever API is cheapest and easiest to reach, not whoever has the prettiest UI.",
+          "why": "一个具体、来自边缘场景的PM/GTM判断：产品护城河正在从「界面做得好」挪到「数据和接口好调用」，这条逻辑可以直接拿来检查自己手上的产品。",
+          "why_en": "A concrete PM/GTM read from an edge-case setting: the product moat is shifting from \"good UI\" to \"good, reachable data and API\" — directly usable as a check on anything you've built.",
+          "flag": "作者本人承认这是单次会议现场的早期印象，「这周还会学到更多」；案例都是个人观察，没有量化。",
+          "flag_en": "The author calls this an early impression from a single conference, saying \"I'll learn more as the week goes on\" — all anecdotes, unquantified.",
+          "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "从TLDR AI和Daniel Kang的Substack各取一条，专门补头条OpenRouter数据里两个没展开的角落：agent生态的互操作意向，和ZDR承诺到底有没有人验证过。",
+      "why_en": "One pick each from TLDR AI and Daniel Kang's Substack, specifically filling in two corners the banner's OpenRouter data didn't unpack: agent-ecosystem interoperability intent, and whether anyone's actually verified ZDR promises.",
+      "items": [
+        {
+          "title": "微软、Notion、英伟达、OpenAI联名发信：agent之间的技能和记忆应该能搬家",
+          "title_en": "Microsoft, Notion, NVIDIA, OpenAI co-sign a letter on agent portability",
+          "author": "Interoperable Context联署方（经TLDR AI）",
+          "author_en": "Interoperable Context signatories (via TLDR AI)",
+          "summary": "这封公开信主张：客户应该能把自己的「上下文」在不同agent之间搬走——举的例子是跨多个agent共用的知识库、能在agent之间复用的技能/插件/指令，以及一个agent生成、另一个agent能直接用的文档。对话历史、记忆和个性化设置可以留在各家平台内部不公开。信里把MCP、AGENTS.md、Agent Skills、Agent Plugins列为现成的基础。页面上能看到的签名只有四家logo：微软、Notion、英伟达、OpenAI；Anthropic和Google都不在列。联署方承诺采用并扩展现有标准、再建新标准，邀请其他公司加入一个工作组。",
+          "summary_en": "The open letter argues customers should be able to carry their \"context\" across different agents — citing examples like a knowledge base shared across many agents, skills/plugins/instructions reused across agents, and a document one agent creates that another can use directly. Conversation history, memory and personalization can stay private to each platform. It names MCP, AGENTS.md, Agent Skills and Agent Plugins as existing foundations to build on. The page shows only four logos as signatories: Microsoft, Notion, NVIDIA, OpenAI — Anthropic and Google are both absent. Signatories commit to adopting and extending existing standards, building new ones, and invite others to join a working group.",
+          "why": "跟今晚agent经济的其他线对上：大家都在往agent生态里加锁，这封信说明「别把客户锁死在一家」正在变成一个采购/竞争议题，但目前只是意向信，不是已签署生效的规范——核实了签名是真实logo，但没有规范文本或时间表。",
+          "why_en": "Connects to tonight's other agent-economy threads: portability of skills/instructions/knowledge is becoming a procurement and competitive issue, as everyone else adds more lock-in. But this is a statement of intent, not a ratified spec — the signatures are real logos on the page (checked directly), though there's no spec text or timeline yet.",
+          "url": "https://interoperable-context.org/letter"
+        },
+        {
+          "title": "研究者统计：至少5家推理服务商11月被曝「零数据保留」名不副实",
+          "title_en": "Researcher tally: at least 5 inference providers broke their ZDR promise in November",
+          "author": "Daniel Kang",
+          "author_en": "Daniel Kang",
+          "summary": "Kang指出，「零数据保留」（ZDR）目前只是一条政策承诺，用户没有任何证据能确认软件真的照做了。他列了11月的几起事件：安全公司Dragos报告好几家推理服务商存在隐私漏洞，其中包括标了ZDR的请求；OpenRouter随后直接取消了125个推理端点的ZDR资格；Notion披露供应商Fireworks AI在承诺ZDR的情况下仍然留存了数据；MiniMax承认自家安全系统保存并事后打开了prompt里的链接，其中包括OpenRouter标记为ZDR的请求；Phala披露一起事件，攻击者即便在号称可信的TEE硬件环境下仍能读到推理请求内容。Kang团队提出一个叫「Confine」的方案作为回应，目前只有两个小规模概念验证：Verity验证了Qwen3-0.6B这个小模型的推理和返回过程，Bastion证明一个没改过的llama2.c可执行文件不能创建、修改或删除文件，都还不是能上生产的系统。额外搜索确认了OpenRouter那部分：OpenRouter自己11月22日前后发过公告，确认取消了125个端点的ZDR资格，说这些问题没有涉及OpenRouter自身被攻破；没找到Dragos的原始报告或受影响端点的官方名单。",
+          "summary_en": "Kang's point: zero-data-retention (ZDR) is currently just a policy promise, with no way for a user to verify the software actually enforces it. He lists November incidents: security firm Dragos reported privacy failures across several inference providers, including requests marked ZDR; OpenRouter then removed 125 inference endpoints from ZDR eligibility; Notion disclosed that vendor Fireworks AI retained data despite a ZDR commitment; MiniMax acknowledged its own security system saved and later opened links from prompts, including OpenRouter-marked ZDR requests; Phala disclosed an incident where an attacker could read inference requests even inside supposedly-trusted TEE hardware. Kang's group proposes \"Confine\" in response — currently just two small proofs of concept: Verity verifies inference and response delivery for the small Qwen3-0.6B model, and Bastion proves an unmodified llama2.c executable can't create, modify or delete files; neither is production-ready. Independent search confirmed the OpenRouter part: OpenRouter's own announcement around 2026-11-22 confirms it pulled ZDR eligibility from 125 endpoints, stating the issues didn't involve OpenRouter itself being breached; couldn't find Dragos's original report or an official list of affected endpoints.",
+          "why": "直接给头条OpenRouter数据里「ZDR账户已占22%消费」这条加了一层背景：承诺写进合同不代表系统真的照做，这是任何打算靠ZDR去谈企业大单的团队都该知道的坑。",
+          "why_en": "Direct context for the banner's \"ZDR accounts are 22% of spend\" stat: a contract promise isn't the same as a verified system property — a trap worth knowing for anyone planning to sell enterprise deals on a ZDR claim.",
+          "flag": "Confine方案是作者自己的研究，只在很小的模型上做了概念验证；11月的事件本身已经是上个月的旧闻，这里当背景信息处理，不是突发新闻。",
+          "flag_en": "The Confine proposal is the author's own research, proven only on tiny models; the November incidents themselves are already a month old and are treated here as background, not breaking news.",
+          "url": "https://ddkang.substack.com/p/formally-verified-zdr-ai-inference"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚几条线凑在一起，说的是同一件事：钱已经开始成规模地流向agent，但底层的记账和信任机制还没跟上。OpenRouter的数据显示，agent类API key已经占到79%的token流量（一年前只有19%）。但Apify的CEO说，一个agent买工具的真实流程还是人订阅、复制一个API key，然后再也不管了。x402这类「agent钱包」协议，全球月流水才150万美元，他直接说这是「原型阶段」。省钱的办法反而落在更朴素的地方：GitHub把Copilot Fusion省下的钱，大头记在「别随便换模型、别打碎缓存」上；Vercel的Owen Kephart讲的做法是同一个判断，让一个模型管住对话，其他模型只打分、不接管。信任这块也还是手搓的：Daniel Kang数了至少五家推理服务商，11月被曝「零数据保留」名不副实；同一周，微软、Notion、英伟达、OpenAI联名发了封信，说以后技能和记忆要能在agent之间搬家，但那只是一封意向信，没有签署的标准文本，也没有Anthropic和Google。钱流向agent的速度，比账本和信任证明能跟上的速度快得多。",
+  "meta_read_en": "Tonight's threads add up to one point: money is already moving to agents at scale, but the ledger and trust layer underneath haven't caught up. OpenRouter's data shows agentic API keys now carry 79% of tokens, up from 19% a year ago. But Apify's CEO says the real way an agent buys a tool is still: a human subscribes, copies an API key, and never looks again. Agent-wallet protocols like x402 run about $1.5M a month globally; he calls that \"prototype stage.\" The actual savings are landing somewhere plainer: GitHub credits most of Copilot Fusion's cost cut to \"don't switch models carelessly, don't break the cache,\" the same lesson Vercel's Owen Kephart describes — let one model own the conversation, and have the others only judge, never take over. Trust is just as handmade: Daniel Kang counts at least five inference providers caught in November failing their own zero-data-retention promises; the same week, Microsoft, Notion, NVIDIA and OpenAI co-signed a letter saying skills and memory should move between agents someday, but it's a letter of intent, with no ratified spec and no Anthropic or Google. Money is moving to agents faster than the ledger and the proof of trust can keep up.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "Chrome DevTools for coding agents",
+      "language": "TypeScript",
+      "stars": 62283,
+      "stars_today": 398
+    },
+    {
+      "rank": 2,
+      "name": "helm/helm",
+      "url": "https://github.com/helm/helm",
+      "description": "The Kubernetes Package Manager",
+      "language": "Go",
+      "stars": 30743,
+      "stars_today": 23
+    },
+    {
+      "rank": 3,
+      "name": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "language": "Python",
+      "stars": 10080,
+      "stars_today": 1709
+    },
+    {
+      "rank": 4,
+      "name": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "description": "The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems.",
+      "language": "TypeScript",
+      "stars": 83433,
+      "stars_today": 129
+    },
+    {
+      "rank": 5,
+      "name": "prettier/prettier",
+      "url": "https://github.com/prettier/prettier",
+      "description": "Prettier is an opinionated code formatter.",
+      "language": "JavaScript",
+      "stars": 52697,
+      "stars_today": 19
+    },
+    {
+      "rank": 6,
+      "name": "fluxcd/flux2",
+      "url": "https://github.com/fluxcd/flux2",
+      "description": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+      "language": "Go",
+      "stars": 8714,
+      "stars_today": 13
+    },
+    {
+      "rank": 7,
+      "name": "rohitg00/ai-engineering-from-scratch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "description": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "language": "Python",
+      "stars": 82430,
+      "stars_today": 219
+    },
+    {
+      "rank": 8,
+      "name": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "The Open Standard for Generative UI",
+      "language": "TypeScript",
+      "stars": 21584,
+      "stars_today": 1187
+    },
+    {
+      "rank": 9,
+      "name": "elastic/elasticsearch",
+      "url": "https://github.com/elastic/elasticsearch",
+      "description": "Free and Open Source, Distributed, RESTful Search Engine",
+      "language": "Java",
+      "stars": 79109,
+      "stars_today": 18
+    },
+    {
+      "rank": 10,
+      "name": "nodejs/node",
+      "url": "https://github.com/nodejs/node",
+      "description": "Node.js JavaScript runtime",
+      "language": "JavaScript",
+      "stars": 123752,
+      "stars_today": 45
+    }
+  ],
+  "ota": {
+    "learned": [
+      "两路并行fork各自独立跑完：YouTube那路核对控制频道确认RSS全线正常，9个频道里5个有新视频；HN+文摘那路用Firebase topstories（90条，按分数扫了前45条，不只看关键词）挑候选，check-domain-reuse.py只对latent.space打了一个历史重复的标（7天内3次），却没能挡住一个更隐蔽的重复：YouTube那路独立选中的Apify访谈视频，和HN+文摘那路选中的同一期节目的Latent Space文字稿，其实是同一个主源的两个URL——check-domain-reuse.py只查7天历史，不查另一路同一次跑出来的候选。合并阶段手动核对了标题和嘉宾，保留了读了完整字幕的YouTube版本，文字版那条直接去掉，没有写进最终issue。已经把这条写进SKILL.md的merge章节。",
+      "OpenRouter的年度报告和HN评论区本身构成一次很干净的「供应商数据vs第三方质疑」案例：HN热评直接点出OpenRouter只是开发者/agent重度用户的窄窗口，还引用了另一个统计站的数字做对比，写进了这条的flag字段，没有只信原文。"
+    ],
+    "learned_en": [
+      "Both forks ran fully independently as usual. The YouTube fork confirmed RSS was globally up via a control channel, with 5 of 9 roster channels posting in-window. The HN+文摘 fork used Firebase topstories (90 ids, manually scanning the top 45 by score rather than relying on a title-keyword filter) and ran check-domain-reuse.py, which flagged latent.space for 3 historical hits in 7 days — but that script only checks history, not the sibling fork's SAME-run picks, so it missed a subtler duplicate: the YouTube fork's independently-picked Apify interview video and the HN+文摘 fork's independently-picked Latent Space show-notes post were one primary source under two URLs. Resolved at merge time by a manual title/guest check: kept the YouTube version (full transcript read), dropped the write-up entirely rather than writing both into the final issue. Written into SKILL.md's merge section.",
+      "OpenRouter's own annual report plus its HN comment section turned into a clean case of \"vendor data vs third-party pushback\" — top comments directly called out the narrow sample and cited a competing tracker's numbers, which went into that item's flag field instead of just trusting the report at face value."
+    ],
+    "new_capabilities": [
+      "合并两路并行fork的结果时，新增一步：对每条文本类（newsletter/博客）候选，检查标题和嘉宾是不是跟另一路YouTube候选的「同一期节目」——不只是同一事件，而是同一期播客的视频版和文字版——因为check-domain-reuse.py查不到这种同次运行内的重复。"
+    ],
+    "new_capabilities_en": [
+      "When merging two parallel-fork sweep results, added a check: for every text-source (newsletter/blog) candidate, verify whether its title/guest matches the OTHER fork's YouTube pick as the SAME episode — not just the same event, but the video and write-up of one single podcast episode — since check-domain-reuse.py has no visibility into same-run sibling-fork duplicates."
+    ]
+  },
+  "partial": false
+}
