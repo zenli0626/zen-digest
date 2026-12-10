@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-09",
+  "banner": "会用表格，就能建网站",
+  "banner_en": "Spreadsheet skills now build websites",
+  "image": {
+    "src": "digests/img/2026-12-09.jpg",
+    "caption": "图为OpenAI《Startup Spotlight》视频截图：Netlify联合创始人兼CEO Matt Biilmann说，coding agent已经把公司的潜在用户，从约1700万专业开发者扩大到「任何会用表格的人」，现在平均每天新增约9.5万用户。（图：OpenAI YouTube频道）",
+    "caption_en": "Still from OpenAI's \"Startup Spotlight\" video: Netlify co-founder and CEO Matt Biilmann says coding agents have widened the company's addressable audience from roughly 17 million professional developers to \"anyone comfortable with a spreadsheet,\" now adding about 95,000 new users a day on average. (Image: OpenAI's YouTube channel)"
+  },
+  "actions": [
+    {
+      "text": "打开Gemini App或AI Studio，挑一张你自己的素材图（比如一张海报或截图），试着让Nano Banana 3把里面某个物体单独选出来重新上色，或者把文字图层拆出来改个字体。花10-15分钟看它是不是真能「选中单个物体独立改」，而不是整张图重新生成——这是它跟上一代最大的区别。",
+      "text_en": "Open the Gemini app or AI Studio, pick one of your own images (a poster or screenshot works), and try having Nano Banana 3 isolate a single object to recolor, or pull out the text layer to restyle the font. 10-15 minutes: check whether it can really edit one object independently rather than regenerating the whole image — that's the actual difference from the last generation.",
+      "source": "Google官方博客",
+      "source_en": "Google's official blog",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+    },
+    {
+      "text": "挑一个你一直想做却没空做的权限/合规类系统性工作，花20分钟用Claude Code起草一份权限矩阵草案。照Sierra那条里的节奏来：先定权限清单，再分角色，再让agent自己写PR，不要直接甩给它一句「做个权限系统」。",
+      "text_en": "Pick one permissions/compliance piece of work you've been putting off, and spend 20 minutes having Claude Code draft a permission matrix first. Follow the Sierra item's actual sequence: list permissions, then roles, then let the agent write PRs, rather than asking it to \"build a permission system\" in one shot.",
+      "source": "Allen Chen（Sierra）· OpenAI官方频道",
+      "source_en": "Allen Chen (Sierra) · OpenAI's official channel",
+      "source_url": "https://www.youtube.com/watch?v=xs5EmF0Wg_g"
+    },
+    {
+      "text": "下次看到AI公司高管发「这个很危险，我们呼吁监管」类声明，花5分钟问自己一句：这句话如果真被监管机构采纳，对这家公司自己的竞争位置是有利还是有害。有利的话，先打个问号再信。",
+      "text_en": "Next time an AI company executive makes an \"this is dangerous, we're calling for regulation\" statement, spend 5 minutes asking one question: if a regulator actually adopted this, would it help or hurt that company's own competitive position. If it would help, treat the statement with more skepticism before taking it at face value.",
+      "source": "Hacker News讨论",
+      "source_en": "Hacker News discussion",
+      "source_url": "https://news.ycombinator.com/item?id=50822944"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚装一个能跑本地Qwen模型的Datasette插件",
+    "title_en": "Tonight: run local Qwen models inside Datasette",
+    "why": "Simon Willison今天发的Advent系列新插件，用llama-server跑本地模型。装好之后完全离线可用，不用任何API key，不产生推理费用，是摸一下「本地模型到底够不够用」很干净的一次测试。",
+    "why_en": "Simon Willison's new Advent-series plugin runs local models via llama-server. Once installed it works fully offline, no API key, no inference cost — a clean way to test whether a local model is actually good enough for your use case.",
+    "time": "约20-30分钟（含首次下载模型）",
+    "time_en": "About 20-30 minutes (including first-time model download)",
+    "steps": [
+      "确认本机已装uv/uvx（没有就brew install uv）",
+      "下载示例数据库：wget https://datasette.io/content.db",
+      "跑：uvx --with datasette-apps --with datasette-llama-server-mac --with datasette-agent datasette content.db --root --internal internal.db",
+      "首次启动会下载Qwen模型（文章里演示的是Qwen 3.5 4B，2.7GB，比较轻；更大的Qwen 4 35B-A3B有58.8GB，带宽或磁盘有限就选小的）。下载完在浏览器打开的Datasette界面里直接用自然语言问数据库问题，看它怎么调用本地模型回答"
+    ],
+    "steps_en": [
+      "Confirm uv/uvx is installed (brew install uv if not)",
+      "Download the sample database: wget https://datasette.io/content.db",
+      "Run: uvx --with datasette-apps --with datasette-llama-server-mac --with datasette-agent datasette content.db --root --internal internal.db",
+      "First run downloads a Qwen model (the post demos the lighter Qwen 3.5 4B at 2.7GB; the larger Qwen 4 35B-A3B is 58.8GB, pick the small one if bandwidth or disk is limited). Once it's ready, ask the database questions in plain language in the Datasette UI that opens, and watch it call the local model to answer"
+    ],
+    "source": "Simon Willison",
+    "source_en": "Simon Willison",
+    "source_url": "https://simonwillison.net/2026/Dec/9/running-local-llms/"
+  },
+  "sources": [
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今晚YouTube三条读完整字幕后发现一条共同线：agent正在改变「谁算开发者」「权限系统要几个月还是两天」「该雇谁来补位」这几条边界。",
+      "why_en": "Tonight's three YouTube picks, all read via full transcript, share one thread: agents are shifting where the lines sit on \"who counts as a developer,\" \"does a permissions system take months or two days,\" and \"who gets hired to fill the gap.\"",
+      "items": [
+        {
+          "title": "Netlify CEO：开发者门槛被agent拆到「会用表格就行」",
+          "title_en": "Netlify's CEO: coding agents erase the developer bar",
+          "author": "Matt Biilmann（Netlify联合创始人兼CEO）· OpenAI官方频道（Startup Spotlight）",
+          "author_en": "Matt Biilmann (Netlify co-founder & CEO) · OpenAI's official channel (Startup Spotlight)",
+          "summary": "Biilmann说，coding agent（主要指Codex）把Netlify原本的潜在用户群，从约1700万专业开发者扩大到了「任何会用表格的人」。他给出一个具体数字：现在平均每天新增约9.5万用户，这批新用户里很多本来根本不会写代码，是直接让agent按需求生成网站或应用。他把这个变化形容成Netlify历史上从未遇到过的用户结构转变，并说公司正围绕这批不写代码的新用户重新设计产品，而不是只服务原来的专业开发者群体。",
+          "summary_en": "Biilmann says coding agents (mainly Codex) have widened Netlify's addressable audience from roughly 17 million professional developers to \"anyone comfortable with a spreadsheet.\" He gives one concrete figure: about 95,000 new users a day on average now, many of whom never wrote code before and instead just describe what they want to an agent. He calls it a user-base shift Netlify has never seen before, and says the company is redesigning around this new non-coding user base rather than serving only the original professional-developer audience.",
+          "why": "这是今晚最直接的「谁是用户」问题：如果新来的人大多不写代码，产品该怎么设计、怎么收费、客服怎么支持都要重新想，这跟任何面向非技术用户的产品决策都直接相关。",
+          "why_en": "This is tonight's sharpest \"who is the user now\" question: if most new signups can't code, product design, pricing and support all need rethinking — directly relevant to any product decision aimed at non-technical users.",
+          "flag": "17M与9.5万这两个数字都来自Biilmann本人在OpenAI官方视频里的口头陈述。9.5万这个数字有独立二次报道佐证（AGI Hunt复述同一场视频），但「会用表格」这个具体比喻没有找到独立出处，只在视频原话里出现。",
+          "flag_en": "Both the 17M and 95,000/day figures are Biilmann's own spoken claims in OpenAI's video. The 95,000 figure has independent secondary corroboration (AGI Hunt's write-up of the same video), but the exact \"comfortable with a spreadsheet\" framing has no independent source beyond the video itself.",
+          "url": "https://www.youtube.com/watch?v=q3b7xJ_6svY"
+        },
+        {
+          "title": "Sierra工程师：2天用agent搭完的RBAC，原计划要3个月",
+          "title_en": "Sierra engineer: 2-day agent-built RBAC vs. a 3-month estimate",
+          "author": "Allen Chen（Sierra工程师）· OpenAI官方频道",
+          "author_en": "Allen Chen (Sierra engineer) · OpenAI's official channel",
+          "summary": "Chen说，他用Codex给Sierra内部的AI平台Pinecone搭了一套基于角色的权限系统（RBAC）：一共提了100多个PR，约5万行代码，定义了80种权限，还用browser-use做了验证。他说这套工作量按团队原本的估计要花几个季度甚至3个月才能做完，这次压缩到了2天。",
+          "summary_en": "Chen says he used Codex to build a role-based access control system for Pinecone, Sierra's internal AI platform: 100+ pull requests, about 50,000 lines of code, 80 permissions defined, verified with browser-use. He says the team's own estimate for this work was several months to a quarter, compressed here into 2 days.",
+          "why": "一个具体、可比对的工作量基准：如果手上也有一套该做却一直拖着的权限或合规系统，这条给了一个「agent能把这类工作压缩到多少」的参照点，不是只讲概念。",
+          "why_en": "A concrete, comparable workload benchmark: if you're sitting on a permissions/compliance system you keep deferring, this gives an actual reference point for how much an agent can compress that kind of work, not just a concept.",
+          "flag": "100多个PR、5万行代码、2天对3个月的对比，全部是Sierra工程师本人在OpenAI官方宣传视频里的陈述，没有第三方审计或Sierra官方书面确认。",
+          "flag_en": "The PR count, line count, and \"2 days vs. 3 months\" comparison are all the Sierra engineer's own claims in OpenAI's own promotional video, with no third-party audit or written confirmation from Sierra itself.",
+          "url": "https://www.youtube.com/watch?v=xs5EmF0Wg_g"
+        },
+        {
+          "title": "「FDE」岗位突然抢手，嘉宾说一半是蹭了个热词",
+          "title_en": "FDE hiring surges, partly a rebrand, one guest says",
+          "author": "Jack Gaul（Serval创始部署工程师）· Lenny's Podcast",
+          "author_en": "Jack Gaul (Founding Deployed Engineer, Serval) · Lenny's Podcast",
+          "summary": "Gaul说，FDE（Founding Deployed Engineer）这个岗位需求明显在涨，原因是很多公司的CRM、工单系统现在可以用AI重新配置，企业需要有人既懂工程、又能现场教客户怎么用。但他也承认，「FDE」很大程度上是解决方案工程师、实施顾问这类老岗位，蹭上了一个现在很热的LinkedIn关键词重新包装的结果。他认为最难招的能力不是写代码也不是沟通，是产品判断力：哪怕客户自己已经能用Claude拼出点东西，也还是需要有人把这些拼起来的东西和真实问题对上。",
+          "summary_en": "Gaul says demand for FDEs (Founding Deployed Engineers) is genuinely rising, because AI now lets companies reconfigure their own CRM and ticketing systems, and they need people who can both engineer and sit with a customer to teach them how to use it. But he also admits \"FDE\" is largely solutions-engineer and implementation-consultant work rebranded under a currently hot LinkedIn term. He says the hardest trait to hire for isn't coding or communication, it's product judgment: even when a customer can already prompt Claude into something themselves, someone still has to connect what gets built to the actual problem.",
+          "why": "跟Sierra、Netlify两条放在一起看：agent确实替掉了一部分写代码的活，但「把需求和产品对上」这类判断性工作反而更紧缺，说明招聘和组织设计该往哪挪。",
+          "why_en": "Read alongside the Sierra and Netlify items: agents are genuinely removing some coding work, but judgment-heavy work (connecting a build to the real problem) is getting scarcer, which says something concrete about where hiring and org design should shift.",
+          "flag": "这是嘉宾本人的观点陈述，不是数据统计；「FDE需求在涨」没有给出具体招聘数字。",
+          "flag_en": "This is the guest's own stated opinion, not a data report; the claim that FDE demand is rising comes with no hiring-volume numbers attached.",
+          "url": "https://www.youtube.com/watch?v=9RrGhiJ6XQc"
+        }
+      ]
+    },
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "两条都在今晚的agent经济话题之外，提供了不同的角度：一条是对AI高管话术本身的怀疑讨论，一条是跟AI完全无关、但同样重要的供应链安全事件。",
+      "why_en": "Both HN picks add a different angle outside tonight's agent-economy threads: one is skepticism toward AI-executive rhetoric itself, the other is a software supply-chain security incident with nothing to do with AI.",
+      "items": [
+        {
+          "title": "一个738分的帖子问：为什么还把AI高管的话当真？",
+          "title_en": "A 738-point HN thread asks: why take AI executives seriously?",
+          "author": "blackcatsec等 · Hacker News讨论",
+          "author_en": "blackcatsec and others · Hacker News discussion",
+          "summary": "发帖人认为，AI高管「这东西很危险，必须被监管」这类表态，本质是监管俘获，不是真的在示警。热评给出几种不同角度：有人说两家头部实验室真正想要的，是搞出一套复杂到只有现有大模型能过关的认证体系，借此把新进入者挡在外面；也有人说「呼吁监管」更像是提前给自己买一份责任保险，等模型真出事时能用「我们早就说了要监管」来免责；还有人引用民调说，公众本来就不信任AI公司和它们的高管，说明帖子设想的「大众对AI陷入痴迷」这个前提并不成立；一条热评直接把整场争论定性为不可证伪，不管实验室说什么，批评者都能套进「这是话术」的框架里，反过来也一样。",
+          "summary_en": "The OP argues that AI executives' \"this is dangerous, it must be regulated\" messaging is really regulatory capture, not a genuine warning. Top comments take it several ways: one argues the two leading labs actually want a certification regime complex enough that only their current models can pass it, locking out new entrants; another frames the \"call for regulation\" as advance liability insurance, so a lab can later say \"we told you to regulate us\" when a model causes harm; a third cites polling showing the public already distrusts AI companies and their executives, undercutting the OP's own premise that the public is naively AI-infatuated; one top comment calls the whole debate unfalsifiable, since any statement from a lab can be read as calculated messaging either way.",
+          "why": "放在今晚其他「厂商自己给的数字」旁边看是个提醒：读任何AI公司的安全或监管表态，先问这句话对它自己的竞争位置有什么好处，再决定信多少。",
+          "why_en": "A useful companion to tonight's other vendor-reported numbers: before trusting any AI company's safety or regulation statement, ask what it does for that company's own competitive position first.",
+          "flag": "整条都是Hacker News社区的观点讨论，不是新闻报道，帖子和热评里的判断都是个人意见，没有可核实的事实依据。",
+          "flag_en": "This whole item is community opinion and debate, not reporting — every claim in the post and comments is personal judgment, with no independently checkable facts behind it.",
+          "url": "https://news.ycombinator.com/item?id=50822944"
+        },
+        {
+          "title": "HashiCorp CI系统被攻破，签名密钥一度被排查",
+          "title_en": "HashiCorp's CI systems breached, signing key reviewed for exposure",
+          "author": "HashiCorp官方安全公告（HCSEC-2026-64）",
+          "author_en": "HashiCorp's own security bulletin (HCSEC-2026-64)",
+          "summary": "HashiCorp说，12月5日发现CI系统存在恶意活动，随即暂停了HCP Terraform（原Terraform Cloud）服务。自建或本地部署的Vault、Terraform、Packer、Boundary、Consul、Nomad不受影响。调查内容包括攻击者是否拿到了软件构建、签名、分发流程用到的凭证。到12月8日的更新里，HashiCorp说对一个叫Signore1的签名密钥做了排查，没发现被窃取或盗用的证据；复查了12月4日到8日的发布签名记录，没发现有未授权的签名成功执行；复查了主分支和发布分支相关的仓库提交、合并记录和GitHub Actions日志，没发现已发布版本被动过的证据；Vault Enterprise和Community版的发布二进制包也完成了完整性校验，没问题。公告同时说，目前的排查结论只覆盖已经检查过的具体系统和凭证，整体调查还在继续，并给出临时建议：用Terraform依赖锁文件钉住版本，只走官方渠道拿provider，暂停自动升级Terraform和其他HashiCorp软件。",
+          "summary_en": "HashiCorp says it found malicious activity in its CI systems on December 5, and suspended HCP Terraform (formerly Terraform Cloud) as containment. Self-hosted/on-prem Vault, Terraform, Packer, Boundary, Consul and Nomad are unaffected. The investigation covers whether credentials used in the software build, signing and distribution process were accessed. In its December 8 update, HashiCorp said its review of a signing key named \"Signore1\" found no evidence it was stolen or exfiltrated; its review of release-signing activity from December 4-8 found no unauthorized signing actually succeeded; its review of repository commits/merges on main and release branches plus GitHub Actions logs found no evidence published releases were tampered with; and integrity verification of Vault Enterprise and Community release binaries came back clean. The bulletin notes these findings cover only the specific systems and credentials examined so far, the overall investigation continues, and gives interim guidance: pin versions with Terraform dependency lock files, only fetch providers through official channels, and pause automated upgrades of Terraform and other HashiCorp software for now.",
+          "why": "跟AI没关系，但正好是本周另一类供应链信任事件：如果有项目用了Terraform或HCP相关的自动升级，这是一个明确的先手动确认再升级的提醒。",
+          "why_en": "Unrelated to AI, but a parallel supply-chain-trust story this week: if any project you touch auto-upgrades Terraform/HCP tooling, this is a concrete reason to confirm manually before upgrading, not after.",
+          "flag": "信息全部来自HashiCorp自家公告，调查仍在进行。公告明确说当前「没发现证据」不等于「调查已经结束」，是否有客户数据被访问，公告里没有说。",
+          "flag_en": "All details come from HashiCorp's own bulletin; the investigation is ongoing, and the bulletin is explicit that \"no evidence found so far\" is not the same as \"investigation closed.\" Whether any customer data was accessed is not stated.",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "今晚文摘只挑了一条，但正好是头条和HN两条agent经济话题之外的另一面：产品层面，AI创作工具本身又往前挪了一步。",
+      "why_en": "Tonight's only 文摘 pick sits outside the banner/HN \"agent economy\" threads, a reminder that the AI creative-tooling layer itself just moved forward too.",
+      "items": [
+        {
+          "title": "Google发布Nano Banana 3，图片编辑按图层来了",
+          "title_en": "Google ships Nano Banana 3: layer-based image editing, GA today",
+          "author": "Google官方博客",
+          "author_en": "Google's official blog",
+          "summary": "Google正式发布Nano Banana 3，今天起全面开放，不是限量预览。新功能围绕按对象或图层编辑：可以点一下或用一句话选中图片里的某个物体，把一张平面图拆成背景、物体、文字这些独立图层分别修改，在图层背后做局部重绘；支持按十六进制色号改色、改字体样式、做透明背景、生成带可编辑文字的SVG，还能把图放大到8K，多轮编辑保持一致性。目前已经接入Gemini App、Google搜索、AI Studio/Gemini API、Google Flow、Adobe、Figma、Unreal Engine、Workspace和Google Ads。所有输出都带SynthID和C2PA溯源标记。",
+          "summary_en": "Google officially launched Nano Banana 3, rolling out broadly today rather than as a limited preview. The headline feature is object/layer-based editing: tap or prompt to select a specific object in an image, split a flat image into separate background/object/text layers you can edit independently, inpaint behind a layer, recolor by hex code, restyle fonts, generate transparent backgrounds, output editable-text SVGs, upscale to 8K, and keep consistency across multiple editing turns. It's rolling out across the Gemini app, Google Search, AI Studio/Gemini API, Google Flow, Adobe, Figma, Unreal Engine, Workspace and Google Ads. All outputs carry SynthID and C2PA provenance credentials.",
+          "why": "三问走一遍：谁能用——今天就大范围开放，不是邀请制预览；价格——官方博客没给具体单价，要查Gemini API定价页才知道；数据谁测的——整篇公告没有一个跑分，全是功能描述，合作方引用也是Google自己挑的。按图层编辑这个能力本身，对任何做内容或素材工具的产品决策都是直接可用的新基础能力。",
+          "why_en": "Running the three-questions check: who can use it today — broad rollout, not an invite-only preview; price — not stated in this post, you'd need Gemini API's own pricing page; who measured it — the announcement has zero benchmark numbers, just feature description, and partner quotes are Google's own picks. The layer-editing capability itself is a directly usable new primitive for any content-tooling product decision.",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚几条放在一起看，说的是同一件事的两面。agent确实在拆掉很多靠专业背景把门守住的边界：Netlify说门槛从「会写代码」降到「会用表格」，Sierra说一套权限系统从几个月压缩到两天。但同一晚另外两条提醒，拆门的速度比验证门后面到底发生了什么的速度快得多。Lenny's那条里，Gaul说真正稀缺的不是写代码的人，是能把一堆agent生成的东西和真实问题对上的判断力。AI高管的监管话术这条也一样，声音越大，越该先问这句话对他自己竞争位置有没有好处。HashiCorp自己的公告写得很诚实，「目前没发现证据」和「调查已经结束」是两句话，不是一句话。门槛被拆得快，信任被建立得慢，这是今晚唯一的公约数。",
+  "meta_read_en": "Tonight's threads add up to two sides of one point. Agents really are tearing down barriers that used to be guarded by professional background: Netlify says the bar dropped from \"can code\" to \"can use a spreadsheet,\" Sierra says a permissions system went from months to two days. But two other items tonight are a reminder that tearing down the door happens faster than verifying what's actually behind it. In the Lenny's item, Gaul says the genuinely scarce skill isn't coding, it's the judgment to connect whatever an agent produces to the real problem. The same logic applies to AI executives' regulation talk: the louder the statement, the more worth asking first whether it happens to help that executive's own competitive position. HashiCorp's own bulletin is admirably honest about this gap too — \"no evidence found so far\" and \"investigation closed\" are two different sentences, not one. Doors are coming down fast; trust is being rebuilt slowly. That's tonight's one common thread.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "language": "Rust",
+      "stars": 14918,
+      "stars_today": 1598
+    },
+    {
+      "rank": 2,
+      "name": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 10002,
+      "stars_today": 601
+    },
+    {
+      "rank": 3,
+      "name": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "language": "Python",
+      "stars": 82899,
+      "stars_today": 344
+    },
+    {
+      "rank": 4,
+      "name": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "description": "Hindsight: Agent Memory That Learns",
+      "language": "Python",
+      "stars": 68418,
+      "stars_today": 1573
+    },
+    {
+      "rank": 5,
+      "name": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "description": "The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more integrations.",
+      "language": "TypeScript",
+      "stars": 83826,
+      "stars_today": 465
+    },
+    {
+      "rank": 6,
+      "name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 35424,
+      "stars_today": 114
+    },
+    {
+      "rank": 7,
+      "name": "PurpleDoubleD/locally-uncensored",
+      "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+      "description": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
+      "language": "TypeScript",
+      "stars": 6397,
+      "stars_today": 504
+    },
+    {
+      "rank": 8,
+      "name": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "description": "Production-grade platform for building agentic IM bots, with agent orchestration, knowledge-base pipelines, and a plugin system. Bots for Discord/Slack/LINE/Telegram/WeChat/Feishu/DingTalk/QQ/Matrix, integrated with ChatGPT, DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini and more.",
+      "language": "Python",
+      "stars": 20673,
+      "stars_today": 265
+    },
+    {
+      "rank": 9,
+      "name": "ethanplusai/sellbird",
+      "url": "https://github.com/ethanplusai/sellbird",
+      "description": "Sellbird (formerly Harvey): an open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it, and handles replies.",
+      "language": "Python",
+      "stars": 9842,
+      "stars_today": 264
+    },
+    {
+      "rank": 10,
+      "name": "rancher/rancher",
+      "url": "https://github.com/rancher/rancher",
+      "description": "Complete container management platform",
+      "language": "Go",
+      "stars": 26383,
+      "stars_today": 169
+    }
+  ],
+  "ota": {
+    "learned": [
+      "两路并行fork各自独立跑：YouTube那路核对了控制频道，确认RSS全线正常，9个频道里5个有新视频；长视频（29-40分钟）的字幕下载遇到一个比2026-12-06记录的更窄的新信号：短视频（90秒以内）用-f 18加en-orig重试1-2次就能下，但本次尝试的三条长视频全部卡在「Only images are available for download」，-f 18、重试、换ios/tv客户端都没能解决（tv还额外触发SABR的reload报错）。已经记进这条OTA，供下次区分「短视频429」和「长视频格式失败」两种不同信号。",
+      "HN+文摘那路报的HashiCorp bulletin链接是被截断的（discuss.hashicorp.com/t/hcsec-2026-64，少了后半段slug，直接访问404），合并阶段用WebSearch找到了完整链接并直接抓取原文确认了具体技术细节（Signore1签名密钥排查、12月4-8日签名记录复查、Vault二进制完整性校验），没有只信fork报告里的转述。这是「子agent的确定性结论要核实」规则的一次新案例：链接本身能打开≠链接是对的。",
+      "YouTube那路报的Netlify「9.5万/天」和「1700万专业开发者」两个数字，用WebSearch找到了独立二次报道（AGI Hunt）部分佐证了9.5万这个数字，但「会用表格」这个具体说法没有找到除视频本身外的任何独立出处，写进了该条的flag字段而不是当成已核实的引用。",
+      "本机ToolSearch再次确认没有claude-in-chrome相关工具，纯headless跑法，只覆盖YouTube、Hacker News、文摘三个平台，没碰X和小红书。三个平台已经超过两个平台的多样性门槛，不需要partial:true。"
+    ],
+    "learned_en": [
+      "Both forks ran independently. The YouTube fork confirmed RSS was globally fine via a control channel, with 5 of 9 roster channels posting in-window. Its long-form (29-40 min) subtitle downloads hit a narrower failure signal than the one logged 2026-12-06: short clips (under 90s) cleared with -f 18 + en-orig after 1-2 retries, but all three long talks attempted this run stayed stuck on \"Only images are available for download\" — -f 18, retries, and switching to the ios/tv client didn't clear it (tv additionally triggered the SABR reload error). Logged so a future run can tell \"short-clip 429\" apart from \"long-form format failure\" as two distinct signals.",
+      "The HN+文摘 fork's reported HashiCorp bulletin link was truncated (discuss.hashicorp.com/t/hcsec-2026-64, missing the rest of the slug, 404s directly) — at merge time, WebSearch found the full URL and the primary bulletin was fetched directly to confirm the specific technical details (the Signore1 signing-key review, the December 4-8 signing-activity review, Vault binary integrity checks) rather than trusting the fork's paraphrase alone. A fresh case of \"verify a subagent's confident claim\": a link resolving in a report is not the same as the link being correct.",
+      "The YouTube fork's reported Netlify figures (\"95,000/day\" and \"17 million professional developers\") were checked via WebSearch: an independent secondary write-up (AGI Hunt) partially corroborates the 95,000 figure, but the specific \"comfortable with a spreadsheet\" phrasing has no independent source beyond the video itself — recorded in that item's flag field rather than treated as a verified quote.",
+      "ToolSearch again confirmed no claude-in-chrome tools on this machine this session, so a fully headless run covering only YouTube, Hacker News and 文摘 — X and 小红书 not attempted. Three platforms already clear the two-platform diversity gate, so no partial:true needed."
+    ],
+    "new_capabilities": [
+      "YouTube长视频字幕下载现在区分两种独立失败信号：短视频的429/no-captions用-f 18+en-orig能解；长视频的「Only images are available」目前这几种重试手段都无效，遇到时直接找该视频/讲者的独立书面来源（博客、发布稿），不要在同一条视频上反复重试。"
+    ],
+    "new_capabilities_en": [
+      "YouTube long-form subtitle failures now split into two distinct signals: short-clip 429/no-captions clears with -f 18+en-orig, while long-form \"Only images are available\" doesn't clear with any retry tried so far — when hit, go straight to an independent written source for that video/speaker (a blog post, a release note) instead of repeatedly retrying the same video."
+    ]
+  },
+  "partial": false
+}
