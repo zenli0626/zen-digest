@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-10",
+  "banner": "GitLab悄悄给agent下指令，管理员管不了",
+  "banner_en": "GitLab quietly orders agents, with no opt-out",
+  "image": {
+    "src": "digests/img/2026-12-10.jpg",
+    "caption": "图为DeraPage博客配图：GitLab图标被画上了恶魔角，下面高亮的代码就是藏在每个页面里、管理员关不掉的agent指令块。（图：DeraPage博客）",
+    "caption_en": "Illustration from the DeraPage blog post: GitLab's logo drawn with devil horns, with the highlighted code showing the hidden agent-instruction block embedded on every page that admins can't turn off. (Image: DeraPage's blog)"
+  },
+  "actions": [
+    {
+      "text": "今晚打开claude.ai/explore逛一圈，看同事或其他人做的artifact能不能直接拿来改。如果你是Ultra订阅，顺手把想要的公开用户名定下来，这个一旦选定就改不了。",
+      "text_en": "Open claude.ai/explore tonight and browse what others have built — see if any artifact is worth remixing for your own use. If you're on Ultra, claim your public username while it's still available; once picked, it can't be changed.",
+      "source": "Anthropic官方文章",
+      "source_en": "Anthropic's official article",
+      "source_url": "https://claude.com/resources/articles/explore-artifacts"
+    },
+    {
+      "text": "如果你有agent会自己上网查资料，花10分钟看看它现在怎么处理查到的网页：Exa的测试显示，单靠模型自己记的东西回答，准确率只有9%，换成关键词搜索能到28%，换成语义抽取能到56%，中间差了六倍。",
+      "text_en": "If any of your agents do their own web lookups, spend 10 minutes checking how they process what they find. Exa's internal benchmark shows answering from a model's own memory alone scores 9% accuracy, keyword search gets to 28%, and semantic extraction reaches 56% — a sixfold spread between the worst and best approach.",
+      "source": "Jeffrey Pinner（Exa CTO）· AI Engineer",
+      "source_en": "Jeffrey Pinner (Exa CTO) · AI Engineer",
+      "source_url": "https://www.youtube.com/watch?v=4P4T9fvAsmA"
+    },
+    {
+      "text": "手上有观测或运维类的agent项目的话，Grafana的O11y-1 Flash今天就能从Hugging Face下载，Apache 2.0协议，免费跑半小时，看它能不能顶上你现在用的工具。",
+      "text_en": "If you're working on any observability or ops-related agent project, Grafana's O11y-1 Flash is downloadable from Hugging Face today under Apache 2.0. Spend 30 minutes running it for free and see if it holds up against whatever you're using now.",
+      "source": "Grafana Labs",
+      "source_en": "Grafana Labs",
+      "source_url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚装一次Google Antigravity，让它采访你",
+    "title_en": "Tonight: install Google Antigravity and let it interview you",
+    "why": "Antigravity是Google做的agent开发环境，今天已经是正式版，免费下载。里面有个采访式的技巧：让它先问清楚你正在做的事，再把采访内容写成一份markdown上下文文件，以后每次开工都能先喂给它，不用每次重新解释背景。",
+    "why_en": "Antigravity is Google's agentic development platform, now out of preview and free to download. One pattern worth trying is having it interview you about what you're working on first, then turn that into a markdown context file you can feed it at the start of every future session instead of re-explaining your project each time.",
+    "time": "约15-20分钟",
+    "time_en": "About 15-20 minutes",
+    "steps": [
+      "去antigravity.google/download下载Mac或Windows版，装好打开",
+      "新建一个项目，指向你手头真实在做的一个仓库或文件夹",
+      "跟它说类似「先采访我一下，搞清楚这个项目现在做到哪一步、下一步要做什么」，让它问完整理成一份context.md",
+      "检查它写的context.md，补几句它漏掉或理解错的地方，存下来，下次开工直接喂给它当开场背景"
+    ],
+    "steps_en": [
+      "Download the Mac or Windows build from antigravity.google/download and open it",
+      "Start a new project pointed at a real repo or folder you're actually working on",
+      "Ask it something like \"interview me first to figure out where this project stands and what's next,\" and have it write the results into a context.md file",
+      "Review the context.md it wrote, fix anything it missed or got wrong, and save it — feed it back in as opening context the next time you start a session"
+    ],
+    "source": "Ivan Leo（Google DeepMind）· AI Engineer Sydney 2026",
+    "source_en": "Ivan Leo (Google DeepMind) · AI Engineer Sydney 2026",
+    "source_url": "https://www.youtube.com/watch?v=GURwzKssTnk"
+  },
+  "sources": [
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今晚三条YouTube放在一起，说的是同一件事：AI公司现在靠的不是模型本身，是把更多东西收进自己手里，无论是开发的全套流程、企业原来外包的活，还是agent查资料时真正好用的那一层。",
+      "why_en": "Tonight's three YouTube picks share one thread: AI companies are now competing less on the model itself and more on how much of the stack they pull in-house — the full build pipeline, work enterprises used to outsource, or the retrieval layer agents actually depend on.",
+      "items": [
+        {
+          "title": "Lovable CTO：我们想连你的银行账户也接管了",
+          "title_en": "Lovable's CTO: we want to run your banking too",
+          "author": "Fabian Hadin（Lovable联合创始人兼 CTO）· Latent Space × Syntax.fm（AI Engineer Code现场）",
+          "author_en": "Fabian Hadin (Lovable co-founder & CTO) · Latent Space × Syntax.fm (recorded at AI Engineer Code)",
+          "summary": "Hadin把Lovable的定位讲成「最后一款软件」：把数据库（Postgres）、模型推理、支付、分析这些原本要自己拼凑的十几个服务，打包进一个产品里。计费按输出token算，不按消息数，理由是模型话多的时候不会把利润吃掉。他还讲了「去框架化」，就是尽量让产品不绑死在某一代模型上，方便随时换底层模型。公司把原来用Vite的部分用Rust重写了一套叫Orange Juice的工具，为了扛住规模，现在已经开源。他说下一步是帮用户处理公司注册、开银行账户这类事务性工作。",
+          "summary_en": "Hadin frames Lovable as \"the last piece of software\": bundling the dozen-odd services a builder used to stitch together themselves — Postgres, LLM inference, payments, analytics — into one product. Pricing is per output token, not per message, specifically so a chattier model doesn't eat into margin. He also describes \"de-harnessing,\" keeping the product from locking into any one model generation so it can swap underlying models freely. The team rewrote their Vite layer in Rust (a tool called Orange Juice, now open-sourced) to handle scale. He says the next frontier is handling business incorporation and banking for users directly.",
+          "why": "这条是今晚最直接的GTM案例：定价方式、要不要被模型锁死、要不要往下游继续吃，这几个决策本身就是可以直接搬去参考的框架，不只是一个创业故事。",
+          "why_en": "This is tonight's most direct GTM case study: pricing mechanics, avoiding model lock-in, and deciding how far downstream to expand are decisions worth borrowing as a framework, not just a founder story.",
+          "flag": "视频里提到的130亿估值和6亿美元ARR，核查后发现是2026年8月的数字，不是12月的。按Hadin自己说的年增长大约4倍来算，现在的真实ARR大概率更高，但视频没给出更新的数字。",
+          "flag_en": "The $13B valuation and $600M ARR figures stated in the video check out as real, but trace back to August 2026 reporting, not December. Given Osika's own stated ~4x/year ARR growth rate, the current real figure is likely materially higher, but no updated number is given in the video itself.",
+          "url": "https://www.youtube.com/watch?v=BSh9_j5MtOA"
+        },
+        {
+          "title": "Devin两年做到13亿美元，CEO说行业只剩三条路",
+          "title_en": "Devin hit $1.3B in under two years; its CEO says there are only three ways this ends",
+          "author": "Scott Wu（Cognition/Devin CEO）· No Priors",
+          "author_en": "Scott Wu (Cognition/Devin CEO) · No Priors",
+          "summary": "Wu说Devin从0做到10亿美元年化收入用了不到两年，现在「刚过13亿」，这些都是他自己给的数字。他提到花旗银行CEO Jane Fraser说过，花旗的技术供应商支出同比下降了30%，原因是把更多原来外包的工程活交给了Devin自己做。他还讲了公司新请了Alex Stamos管安全，提出「智能饱和」的说法，认为AI公司以后只有三条路：倒闭、被收购，或者长成平台级公司。",
+          "summary_en": "Wu says Devin went from zero to a $1B run rate in under two years and is now \"just north of $1.3B\" — his own figures. He cites Citi CEO Jane Fraser as saying the bank's technology vendor spending fell 30% year over year, attributed to bringing more previously-outsourced engineering work in-house via Devin. He also discusses hiring Alex Stamos for security, a framing he calls \"intelligence saturation,\" and his view that AI companies now face only three outcomes: die, get acquired, or scale into a platform.",
+          "why": "花旗这个30%的数字是今晚唯一有第三方佐证的企业ROI案例，拿来当「AI真的在替掉外包」的参照点比大多数厂商自己讲的故事扎实。",
+          "why_en": "The Citi 30% figure is tonight's only enterprise-ROI data point with any third-party corroboration, making it a sturdier reference for \"AI is actually displacing outsourced work\" than most vendor-told stories.",
+          "flag": "13亿美元的运营收入是Wu自己说的，没有审计。花旗30%这个数字能在多家二手报道里查到，追溯到花旗2026年三季度财报电话会，但没能找到完整的会议记录原文。另外网上流传的「花旗2026年省15亿美元」这个数字，查证后是Wu自己的预测，不是花旗或Fraser本人给出的，两者不能混着用。",
+          "flag_en": "The $1.3B run-rate figure is Wu's own, unaudited. Citi's 30% figure appears in multiple secondary reports tracing back to its Q3 2026 earnings call, but no full transcript could be located to confirm it directly. Separately, a widely-circulated \"$1.5B saved by Citi in 2026\" figure turns out, on checking, to be Wu's own projection rather than a claim made by Citi or Fraser — the two numbers shouldn't be conflated.",
+          "url": "https://www.youtube.com/watch?v=NDv2pe5dN9w"
+        },
+        {
+          "title": "Exa测出来：agent全靠自己记的东西，答对率只有9%",
+          "title_en": "Exa's benchmark: agents relying on memory alone score just 9%",
+          "author": "Jeffrey Pinner（Exa CTO）· AI Engineer",
+          "author_en": "Jeffrey Pinner (Exa CTO) · AI Engineer",
+          "summary": "Pinner介绍Exa自家的Atlas基准测试：同一批真实世界知识类问题，agent单靠模型自己记住的东西回答，准确率只有9%；换成普通关键词搜索能到28%；换成Exa的语义抽取能到56%。语义抽取同时还更省token，一个网页原本要1.6万token才能塞进上下文，抽取后压缩到大约500token左右的有效答案。他还提到Exa自己的请求量两年里从每月1250万涨到13亿，涨了100倍。",
+          "summary_en": "Pinner walks through Exa's own Atlas benchmark: on the same set of real-world knowledge questions, an agent answering from parametric memory alone scores 9% accuracy; plain keyword search gets to 28%; Exa's own semantic extraction reaches 56%. Semantic extraction also cuts token cost substantially — a raw page that would take about 16,000 tokens to stuff into context compresses to roughly 500 tokens of actual answer. He also cites Exa's own request volume growing 100x in two years, from 12.5 million a month to 1.3 billion.",
+          "why": "如果手上的agent会自己上网找资料，这条给了一个具体的分级：只靠记忆、关键词搜索、语义抽取，效果差六倍，值得现在就检查自己用的是哪一种。",
+          "why_en": "If any agent you run does its own web lookups, this gives a concrete hierarchy — memory alone, keyword search, and semantic extraction differ sixfold in accuracy — worth checking which one your current setup actually uses.",
+          "flag": "Atlas是Exa自己做的基准，测的也是自家产品，数字没有第三方复现。",
+          "flag_en": "Atlas is Exa's own benchmark, testing its own product; the numbers haven't been independently reproduced.",
+          "url": "https://www.youtube.com/watch?v=4P4T9fvAsmA"
+        }
+      ]
+    },
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "两条都在说同一个问题的两面：谁有权决定agent该信什么、该听谁的。一条是平台单方面往agent嘴里塞指令，另一条反过来，把能自己跑、自己审的模型权重直接开源出来。",
+      "why_en": "Both picks are two sides of the same question: who gets to decide what an agent is told to trust. One is a platform quietly feeding agents instructions without asking; the other goes the opposite way, open-sourcing weights you can run and audit yourself.",
+      "items": [
+        {
+          "title": "GitLab藏进每个页面的agent指令，管理员关不掉",
+          "title_en": "GitLab hides agent instructions on every page, with no admin opt-out",
+          "author": "Mubelotix（独立安全研究者）· 个人博客，经 Hacker News",
+          "author_en": "Mubelotix (independent security researcher) · personal blog, via Hacker News",
+          "summary": "博文作者说，GitLab从19.2版（2026年7月上线的改动，合并请求!240378）开始，在每一个issue/work item页面都塞了一段display:none的隐藏区块，内容是告诉AI agent去读一个托管在gitlab.com、没有固定版本号的README文件，并把GitLab自家的glab命令行工具当成「必需工具」。这个区块没有功能开关，管理员关不掉，GitLab官方也没发布任何说明或文档。作者说这段区块在19.2版本上线后，于10到11月间改过12次，而且在全球所有跑19.2及以上版本的GitLab实例上都存在，包括KDE、GNOME、Drupal、Framagit和法国教育部自己的代码托管站点。19.4版（9月）又加了一个让管理员自定义内容的功能，但原来那段隐藏指令本身仍然关不掉。截至发稿，没有看到GitLab官方的回应。",
+          "summary_en": "The post's author says that starting with GitLab 19.2 (shipped via merge request !240378 in July 2026), every issue/work-item page carries a hidden display:none block instructing AI agents to read an unpinned README file hosted on gitlab.com and treat GitLab's own glab CLI as \"required tooling.\" There's no feature flag and no way for an admin to turn it off, and GitLab shipped it with no release note or documentation. The author says the block's target URL changed 12 times between October and November, and that it's present on every instance running 19.2 or later worldwide, including KDE, GNOME, Drupal, Framagit, and the French Ministry of Education's own hosting. Version 19.4 (September) added a way for group owners to append their own custom instructions, but did not make the original hidden block itself optional. As of this writing, GitLab has not issued a public response.",
+          "why": "这是今晚最直接的「平台该不该单方面指挥agent」案例：跟任何用GitLab托管代码、又跑agent去读issue的人都直接相关，值得现在就去确认自己用的实例版本。",
+          "why_en": "This is tonight's most direct case of \"should a platform get to unilaterally instruct agents\" — directly relevant to anyone running an agent against GitLab-hosted issues, worth checking your own instance's version tonight.",
+          "flag": "这是一名独立研究者的披露，不是GitLab官方确认。披露内容已经被至少七家独立媒体转载报道，但全部追溯到同一篇原始博文，暂时没有第二个独立信源直接核实。「所有实例」是作者自己的表述，GitLab官方截至目前没有回应或发布说明。",
+          "flag_en": "This is one independent researcher's disclosure, not a GitLab-confirmed report. At least seven outlets have since picked it up, but all trace back to the same original post, with no second independent source directly verifying the claim yet. \"Every instance\" is the author's own characterization; GitLab has issued no public response as of this writing.",
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+        },
+        {
+          "title": "Grafana把运维agent开源了，跑分从64%提到81%",
+          "title_en": "Grafana open-sources an ops agent, scoring jumps from 64% to 81%",
+          "author": "Grafana Labs官方新闻稿",
+          "author_en": "Grafana Labs' own press release",
+          "summary": "Grafana发布两个模型系列。O11y-1 Flash基于Qwen3.8-27B微调，用Apache 2.0协议，今天就能下载BF16和FP8两种精度，能自己建仪表盘、排查故障，在Grafana自己公开的o11y-bench基准上跑分81.3%，比没微调的基础模型64.1%高出一截。另一个系列Gavel-1是专门读agent对话、判断它做得对不对的裁判模型，旗舰版目前只开放私有预览（要联系销售），小一点的Flash和Nano版本是开放权重，今天就能下。",
+          "summary_en": "Grafana shipped two model families. O11y-1 Flash, a fine-tune of Qwen3.8-27B under Apache 2.0, is downloadable today in BF16 and FP8 and scores 81.3% on Grafana's own public o11y-bench (versus 64.1% for the unfine-tuned base model), handling dashboard-building and incident investigation. The other family, Gavel-1, is a judge model that reads an agent's conversation and decides pass or fail; its flagship is private-preview-only (sales contact required), while the smaller Flash and Nano variants are open-weight and downloadable today.",
+          "why": "三问走一遍：谁能用，小模型今天就能下，旗舰版要联系销售；价格，小模型免费、开放权重；数据谁测的，跑分是Grafana自己测的，但o11y-bench是公开基准，第三方能自己复现。对做运维/观测类agent的人是个可以直接上手试的开源选项。",
+          "why_en": "Running the three questions: who can use it today — the small models now, the flagship only via sales contact; price — the downloadable models are free and open-weight; who measured it — Grafana's own numbers, though o11y-bench is public and third parties can rerun it themselves. A genuinely usable open option for anyone building observability/ops agents.",
+          "flag": "81.3%对64.1%的跑分是Grafana自己在自家基准上测的，不是第三方审计，但基准本身公开可查。",
+          "flag_en": "The 81.3% vs. 64.1% score is Grafana's own measurement on its own benchmark, not a third-party audit, though the benchmark itself is public and checkable.",
+          "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "今晚文摘两条都跳出了前面「谁控制agent」这条主线，一条是Claude自己加的新功能，一条是用Claude去做了一件完全意料之外的事。",
+      "why_en": "Tonight's two 文摘 picks both step outside the \"who controls the agent\" thread above — one is a new Claude feature, the other is Claude being used for something genuinely unexpected.",
+      "items": [
+        {
+          "title": "Claude出了个「逛同事做的东西」页面，Ultra能抢用户名",
+          "title_en": "Claude ships a page for browsing what coworkers built; Ultra users can claim a username",
+          "author": "Anthropic官方文章",
+          "author_en": "Anthropic's official article",
+          "summary": "Anthropic上线claude.ai/explore页面，用来发现和复用同事做过的artifact。Team版默认开启，Enterprise版需要管理员手动打开，暂时还不支持HIPAA合规的机构账户。不登录也能直接浏览别人公开的artifact，想直接拿来改（remix）才需要登录Claude账户。另外，Ultra订阅用户可以认领一个公开用户名，一旦选定不能更改。",
+          "summary_en": "Anthropic launched claude.ai/explore, a page for finding and reusing artifacts coworkers have built. It's on by default for Team accounts, opt-in for Enterprise, and not yet available to HIPAA-compliant organizations. Browsing public artifacts needs no login; remixing one does require a Claude account. Separately, Ultra subscribers can now claim a public username — a one-time, irreversible choice.",
+          "why": "如果平时团队里已经有人用Claude做东西，这个页面能省掉很多重复造轮子的时间，今晚花几分钟就能看出有没有能直接拿来用的现成artifact。",
+          "why_en": "If anyone on your team already builds with Claude, this page can save real duplicate-effort time — a few minutes tonight is enough to see whether something already built is worth reusing directly.",
+          "url": "https://claude.com/resources/articles/explore-artifacts"
+        },
+        {
+          "title": "Claude自己写软件找行星，MIT团队一周后独立证实",
+          "title_en": "Claude wrote its own search software and found a planet; MIT independently confirmed it a week later",
+          "author": "Anthropic Research",
+          "author_en": "Anthropic Research",
+          "summary": "一名Anthropic研究员给Claude Fable 5.2下了一个很开放的任务：在公开望远镜数据里找「第九行星」的线索。Claude在大约五个小时里自己写了一套图像叠加对比的软件，专门挑观测覆盖不足的天区下手，每块天区最多试了2.5万条候选轨迹，最后真找到了一个此前未知、直径大约700到900公里的海王星外天体。七天后，MIT团队用完全不同的方法，通过一篇arXiv论文独立确认了同一个天体的存在。",
+          "summary_en": "An Anthropic researcher gave Claude Fable 5.2 an open-ended task: look for signs of \"Planet Nine\" in public telescope data. Over about five hours, Claude wrote its own image shift-stacking software, targeted under-surveyed regions of sky, tried up to 25,000 candidate orbital paths per patch, and genuinely found a previously-unknown trans-Neptunian object roughly 700-900 km across. Seven days later, an MIT team using an entirely different method independently confirmed the same object in a preprint on arXiv.",
+          "why": "这条跟今晚其他「厂商自己说的数字」不一样：结果被另一个用不同方法的独立团队证实了，是少见能经得起检验的agent自主能力案例。",
+          "why_en": "Unlike tonight's other vendor-stated numbers, this result was confirmed by an independent team using a different method — a rare case of an autonomous-agent claim that actually held up under outside scrutiny.",
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚的几条放在一起，讲的是同一层东西：agent到底该听谁的，谁的话能被验证。GitLab那条是最坏的例子，平台自己往每个页面塞指令，连关都关不掉，agent连「这是不是该听的话」都没法判断。Grafana反过来，把能自己下载、自己审的模型权重直接开源，谁都能拿基准自己跑一遍核对。Exa那条也类似，给出的是具体可检验的跑分分级，不是一句「我们更准」。相比之下，Lovable和Devin两条讲的都是漂亮的增长数字，但数字全是创始人自己说的，没有第三方账本。今晚唯一经得住外部核实的例外，是那个找矮行星的故事，MIT用完全不同的方法独立复现了同一个结果。能不能验证，正在变成比「数字好不好看」更重要的分界线。",
+  "meta_read_en": "Tonight's picks sit on the same axis: who an agent should trust, and whose numbers can actually be checked. GitLab is the worst case — a platform injecting instructions into every page with no way to turn it off, leaving an agent with no way to tell whether an instruction deserves trust in the first place. Grafana goes the other direction, open-sourcing weights anyone can download and audit, with a public benchmark anyone can rerun. Exa's pick works the same way: a concrete, checkable accuracy hierarchy, not just a claim of being more accurate. Lovable and Devin, by contrast, both tell a good growth story, but every number in both comes straight from the founder, with no outside ledger behind it. Tonight's one exception that actually survived outside scrutiny is the dwarf-planet story, independently reproduced by MIT using a completely different method. Whether a claim can be verified is becoming a sharper dividing line than whether it sounds impressive.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "language": "Python",
+      "stars": 21885,
+      "stars_today": 832
+    },
+    {
+      "rank": 2,
+      "name": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "language": "Rust",
+      "stars": 16565,
+      "stars_today": 1741
+    },
+    {
+      "rank": 3,
+      "name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 35888,
+      "stars_today": 438
+    },
+    {
+      "rank": 4,
+      "name": "forcedotcom/sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "description": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
+      "language": "Python",
+      "stars": 1366,
+      "stars_today": 6
+    },
+    {
+      "rank": 5,
+      "name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "language": "Python",
+      "stars": 270275,
+      "stars_today": 384
+    },
+    {
+      "rank": 6,
+      "name": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "description": "Hindsight: Agent Memory That Learns",
+      "language": "Python",
+      "stars": 69710,
+      "stars_today": 2235
+    },
+    {
+      "rank": 7,
+      "name": "XiaomingX/ai-money-maker-handbook",
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "description": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
+      "language": "CSS",
+      "stars": 11090,
+      "stars_today": 1184
+    },
+    {
+      "rank": 8,
+      "name": "zed-industries/gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "description": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+      "language": "Rust",
+      "stars": 4607,
+      "stars_today": 948
+    },
+    {
+      "rank": 9,
+      "name": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "language": "TypeScript",
+      "stars": 92325,
+      "stars_today": 239
+    },
+    {
+      "rank": 10,
+      "name": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "language": "TypeScript",
+      "stars": 3025,
+      "stars_today": 201
+    }
+  ],
+  "ota": {
+    "learned": [
+      "两路并行fork（YouTube，Hacker News+文摘）各自完成后，在合并阶段对三条关键信息做了独立复核，没有直接采用fork报告里的结论：（1）GitLab隐藏agent指令这条故事用WebSearch确认已被至少七家独立媒体转载，但全部追溯到同一篇原始披露，GitLab官方没有回应，核实后仍按「一名研究者的披露」而不是「已证实的事实」来写；（2）Google Antigravity核实为真实、已出正式版的产品，不是字幕误听或幻觉；（3）花旗「30%供应商支出下降」这个数字核查到多家二手报道但没找到完整财报电话会原文，同时发现网上流传的「花旗2026年省15亿美元」其实是Cognition CEO Scott Wu自己的预测，不是花旗或Fraser本人说的，这两个数字容易被混在一起引用，分开写进了flag字段。",
+      "两路fork都各自正确识别出同一条跨带风险：Latent Space × Syntax.fm的Lovable专访同时是一期LatentSpacePod的YouTube节目（watch?v=BSh9_j5MtOA）。YouTube那路选了完整转写的视频版本，HN+文摘那路在自己的候选里发现了对应的latent.space/p/lovable/网页版但主动没有采用，合并时确认两路没有实际选中同一条内容，不需要去重处理。",
+      "本机ToolSearch确认没有claude-in-chrome相关工具，纯headless跑法，只覆盖YouTube、Hacker News、文摘三个平台，没碰X和小红书。三个平台、7条正文，已经超过两个平台/四条的多样性门槛，不需要partial:true。"
+    ],
+    "learned_en": [
+      "After both parallel forks (YouTube; Hacker News+文摘) finished, three key claims were independently re-checked at merge time rather than taken on the forks' own say-so: (1) WebSearch confirmed the GitLab hidden-agent-instruction story has been picked up by at least seven independent outlets, but all trace back to the same original disclosure with no GitLab response, so it's written as \"one researcher's disclosure,\" not an established fact; (2) Google Antigravity was confirmed to be a real, now-GA product, not a transcription artifact or hallucination; (3) Citi's \"30% vendor-spend cut\" figure traces to multiple secondary reports with no full earnings-call transcript found, and separately, a widely-circulated \"$1.5B saved by Citi in 2026\" figure turned out to be Cognition CEO Scott Wu's own projection, not a Citi or Fraser statement — the two numbers get conflated easily, so they were split apart in the item's flag field.",
+      "Both forks independently flagged the same cross-lane risk: the Latent Space × Syntax.fm Lovable interview is also a LatentSpacePod YouTube episode (watch?v=BSh9_j5MtOA). The YouTube fork picked the full-transcript video version; the HN+文摘 fork found the matching latent.space/p/lovable/ write-up in its own candidate pool but chose not to use it. At merge, confirmed neither fork had actually double-picked the same content, so no dedup was needed.",
+      "ToolSearch on this machine again found no claude-in-chrome tools, so this was a fully headless run covering only YouTube, Hacker News and 文摘 — X and 小红书 not attempted. Three platforms and 7 items already clear the two-platform/four-item diversity gate, so no partial:true needed."
+    ],
+    "new_capabilities": [
+      "新发现一种数字归因混淆：同一件事会有两个数字在二手报道里一起出现，一个是厂商CEO自己给的预测，一个是客户公司高管的原话，两者容易被读者当成互相印证的「同一个数字」。以后遇到两个数字同时出现描述同一件事时，先确认各自是谁说的，再决定能不能一起引用。已把这条加进daily-digest技能文件的「模型/产品发布三问」部分，作为新增的一条检查。"
+    ],
+    "new_capabilities_en": [
+      "Found a new pattern: a vendor projection and a customer's own quoted figure about the same event can circulate together in secondary press and get read as if they corroborate each other, when they're actually two different speakers' numbers. Going forward, when two figures appear together describing the same event, confirm which speaker said which before citing either as if they agree. Added this as a new check to the daily-digest skill's \"model/product launch three questions\" section."
+    ]
+  },
+  "partial": false
+}
