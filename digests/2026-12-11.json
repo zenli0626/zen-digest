@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-11",
+  "banner": "智能分追平，价格只要四分一",
+  "banner_en": "New model ties the leader at a quarter of the cost",
+  "image": {
+    "src": "digests/img/2026-12-11.jpg",
+    "caption": "图为OpenAI发布GPT-6.3 Astra的官方视频截图。（图：OpenAI YouTube频道）",
+    "caption_en": "Still from OpenAI's own launch video for GPT-6.3 Astra. (Image: OpenAI's YouTube channel)"
+  },
+  "actions": [
+    {
+      "text": "打开openface.co搜一下你常用的开源模型（Qwen、DeepSeek、Kimi这类），看看是不是已经被这个去中心化BT镜像网络收录，给自己留一个以后的下载备份渠道。",
+      "text_en": "Browse openface.co and check whether the open-weight models you actually use (Qwen, DeepSeek, Kimi, etc.) are already mirrored on this decentralized BitTorrent archive — worth having as a backup download channel.",
+      "source": "OpenFace",
+      "source_en": "OpenFace",
+      "source_url": "https://openface.co/"
+    },
+    {
+      "text": "如果你在用ChatGPT Plus/Pro或调API，今晚拿一个真实任务跑一次GPT-6.3 Astra，对比一下花费和效果，看这4倍的成本差距对你现在的agent调用量有没有实际意义。",
+      "text_en": "If you're on ChatGPT Plus/Pro or calling the API, run a real task through GPT-6.3 Astra tonight and compare cost against quality — see whether that 4x cost gap actually matters at your current agent call volume.",
+      "source": "Artificial Analysis",
+      "source_en": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+    },
+    {
+      "text": "下次agent做完任务，加一句固定追问：「回顾你做的全部工作，找出被你漏掉的简化机会：有没有可以删的废代码，你抄了什么近路」，看它能挑出什么。",
+      "text_en": "Next time an agent finishes a task, add a fixed follow-up: \"review your complete body of work, identify missed opportunities for simplicity — remove dead code, find shortcuts you took\" — see what it surfaces.",
+      "source": "Lucas Meijer · AI Engineer",
+      "source_en": "Lucas Meijer · AI Engineer",
+      "source_url": "https://www.youtube.com/watch?v=-ZQHi-OiED0"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚装一次Crush，当第二个终端agent试试",
+    "title_en": "Tonight: Install Crush, a Second Terminal Agent to Try",
+    "why": "Crush是Charm做的终端编程agent，今天刚出1.0正式版，免费、跨平台，能配Anthropic、OpenAI、Gemini、OpenRouter或本地模型。Zen平时天天用Claude Code，拿这个模型无关的同类工具对比一下，是个成本很低的参照实验。",
+    "why_en": "Crush is Charm's terminal-based coding agent, just hit v1.0.0 today, free and cross-platform, working with Anthropic/OpenAI/Gemini/OpenRouter or a local model. Since Zen runs Claude Code daily, trying a second, model-agnostic terminal agent on the same machine is a cheap, concrete comparison.",
+    "time": "约15分钟",
+    "time_en": "About 15 minutes",
+    "steps": [
+      "装一个版本：`brew install charmbracelet/tap/crush`，或者 `npm install -g @charmland/crush`",
+      "终端里运行 `crush` 启动",
+      "按 `ctrl+l` 打开模型选择器，选Anthropic或OpenAI，粘贴已有的API key（也可以提前用 `export ANTHROPIC_API_KEY=\"你的key\"` 设环境变量）",
+      "拿一个小任务试一下，跟Claude Code的体验比一比"
+    ],
+    "steps_en": [
+      "Install one way: `brew install charmbracelet/tap/crush`, or `npm install -g @charmland/crush`",
+      "Run `crush` in a terminal to start it",
+      "Press `ctrl+l` to open the model picker, choose Anthropic or OpenAI, and paste an existing API key (or set it beforehand via `export ANTHROPIC_API_KEY=\"your-key\"`)",
+      "Try one small task and compare the experience against Claude Code"
+    ],
+    "source": "charmbracelet/crush（GitHub）",
+    "source_en": "charmbracelet/crush (GitHub)",
+    "source_url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "两条都在说同一类事：谁来验证一个说法是不是真的。一条是国会要不要给开源模型下载设身份门槛，背后谁出钱很关键；另一条是厂商自己发布新模型，有没有独立测评当天跟上同样关键。",
+      "why_en": "Both tonight's picks turn on the same question: who gets to verify a claim. One is about whether Congress puts an identity gate on open-weight downloads, where who's funding the push matters; the other is a vendor's own launch, where whether an independent benchmark shows up the same day matters just as much.",
+      "items": [
+        {
+          "title": "新模型智能分只差1分，成本却砍到四分一",
+          "title_en": "New Model Trails by 1 Point, Costs a Quarter as Much",
+          "author": "OpenAI官方 + Artificial Analysis独立测评",
+          "author_en": "OpenAI (official) + Artificial Analysis (independent benchmark)",
+          "summary": "OpenAI今天发布GPT-6.3 Astra。ChatGPT Plus、Pro、Business订阅和API都能立即用，不是小范围内测。API用量上限比上一代提高3倍，推理速度快25%。价格维持原价：27.2万token以内每百万token输入$8、输出$40，超过这个长度翻倍到$16和$60，是正式牌价，不是限时优惠。独立测评机构Artificial Analysis用自己的Intelligence Index测出来，GPT-6.3 Astra在最高推理档排第二，64分，只比Claude Fable 5.2的65分差1分，但每道题只要$6.13，Fable 5.2要$26.54，多花四倍多的钱才多赢1分。弱点也测出来了：幻觉率从59%升到64%，比上一代和Fable 5.2都高，说明它更容易自信地编答案，而不是说不知道。OpenAI自己的推广视频里，Ramp的工程师Anton Biryukov说它不仅写了一个游戏，还主动录了一段讲解自己代码的视频，这是他没见过模型做过的事（这段来自OpenAI自己的宣传素材，算用户现场反应，不是独立验证）。",
+          "summary_en": "OpenAI launched GPT-6.3 Astra today, available immediately to ChatGPT Plus/Pro/Business subscribers and the API — not a limited beta. API usage caps are up 3x over the prior model, with serving speed up 25%. Pricing is unchanged and is the standing list price, not an intro deal: $8/$40 per million input/output tokens under 272K context, doubling to $16/$60 above that. Independent benchmarker Artificial Analysis measured it on its own Intelligence Index at #2 (64, max reasoning), one point behind Claude Fable 5.2's 65 — but at $6.13 per task versus Fable 5.2's $26.54, more than 4x cheaper for that single point. The same measurement found a real tradeoff: hallucination rate rose from 59% to 64%, higher than both the prior model and Fable 5.2, meaning it guesses confidently more often instead of abstaining. In OpenAI's own promo video, Ramp engineer Anton Biryukov says the model not only built a game but spontaneously recorded itself explaining its own code — something he says he'd never seen a model do (this is from OpenAI's own promotional material, a customer reaction, not independent verification).",
+          "why": "这是厂商发布当天就有独立测评跟上的少见情况，价格和分数都不是OpenAI单方面说的。对做产品决策的人，「每道题多少钱」比「谁多1分」更有用：同等水平下成本差4倍，意味着同一笔预算能跑更多agent调用。但幻觉率升高是真实代价，用在要求「宁可说不知道」的场景（法律、医疗类）要留意。",
+          "why_en": "A rare case where an independent benchmark lands the same day as the vendor's own launch, so the price and score aren't just OpenAI's word. For anyone making a build-vs-buy call, cost-per-task matters more than a 1-point score gap — 4x cheaper at near-parity means the same budget runs far more agent calls. The rising hallucination rate is a real tradeoff for any use case that needs \"say I don't know\" over a confident wrong guess.",
+          "flag": "游戏+视频讲解的细节来自OpenAI自己宣传视频里的客户反应，不是独立验证；跑分和价格是Artificial Analysis自己测的，第三方可以复现。",
+          "flag_en": "The game/self-narrated-video anecdote comes from a customer reaction in OpenAI's own promotional video, not independent verification; the benchmark and pricing figures are Artificial Analysis's own measurement, independently reproducible.",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+        },
+        {
+          "title": "下载开源模型要登记身份，提案背后有Anthropic的钱",
+          "title_en": "Bill Would Require ID to Download Open-Weight Models; Anthropic Money Is Behind Its Sponsors",
+          "author": "Artem（博主）· 经 Hacker News",
+          "author_en": "Artem (blogger) via Hacker News",
+          "summary": "众议员Josh Gottheimer（新泽西州民主党）和John Moolenaar（密歇根州共和党）12月9日公布了TRACE法案草案，要求Hugging Face、GitHub这类平台登记「受管辖外国实体关注」模型相关的上传者和下载者。草案写的是平台要登记用户，门槛由商务部设定参数阈值来判断哪些模型算数，微调、蒸馏、合并、量化出的衍生模型都算在内。作者查了联邦选举委员会（FEC）的原始申报记录：2025-2026选举周期里，申报雇主是Anthropic的8名捐款人，一共给Gottheimer和Moolenaar的竞选委员会捐了45,750美元（Gottheimer 14,000美元，Moolenaar 31,750美元）。另外，Anthropic今年两次给一个501(c)(4)倡导组织「Public First Action」捐款，一共40,000,000美元，这部分金额和用途Anthropic自己公开确认过，用于政策教育工作，不能用来影响具体选举。ABC News报道该组织证实为Gottheimer投放了感谢他「AI安全记录」的广告；Moolenaar那边，报道说的是「计划」投放，还没确认已经投。",
+          "summary_en": "Reps. Josh Gottheimer (D-NJ) and John Moolenaar (R-MI) announced the draft TRACE Act on December 9, which would have platforms like Hugging Face and GitHub register uploaders and downloaders tied to models from a \"foreign entity of concern,\" with Commerce setting the parameter threshold for which models count and derivatives (fine-tunes, distillations, merges, quantizations) included. The author's own search of FEC filings found 8 donors who listed Anthropic as their employer gave a combined $45,750 to Gottheimer's and Moolenaar's campaign committees in the 2025-26 cycle ($14,000 and $31,750 respectively). Separately, Anthropic has given a total of $40 million to the 501(c)(4) advocacy group Public First Action in two rounds this year — an amount and purpose Anthropic itself has publicly confirmed, earmarked for policy/education work and barred from influencing specific elections. ABC News reported the group confirmed running ads thanking Gottheimer for his \"AI safety record\"; for Moolenaar, reporting describes only a \"planned\" ad, not a confirmed one.",
+          "why": "捐款记录是作者自己查FEC原始申报核出来的，不是听谣传；Anthropic的40,000,000美元捐款金额和限制条件Anthropic自己也确认过。但「法案是为了帮Anthropic」这个判断是作者自己的推论，法案条文本身只写了身份登记和衍生模型认定规则，没有提到任何公司。如果平时用或打算用Qwen、DeepSeek、Kimi这类开源权重做产品，这个登记门槛一旦立法成功，会直接影响能不能继续简单地拉取模型。",
+          "why_en": "The donation trail comes from the author's own primary-source FEC search, not rumor, and the $40M figure and its restrictions are Anthropic's own public confirmation. But \"the bill helps Anthropic\" is the author's own inference — the bill text itself only sets registration and derivative-model rules and names no company. If Zen's own tooling pulls open-weight models (Qwen/DeepSeek/Kimi), this registration requirement would directly affect that workflow if the bill passes.",
+          "flag": "法案目前只是12月9日公布的草案，没有立法成功；「身份核验」准确说是平台登记用户，不是下载前必须验证身份；Moolenaar的广告是「计划」投放，报道未确认已经投放。",
+          "flag_en": "The bill is only a draft announced Dec 9, not enacted; \"ID verification\" is more precisely platform registration of users, not a download-time identity check; Moolenaar's ad is reported as \"planned,\" not confirmed run.",
+          "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants"
+        }
+      ]
+    },
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今晚唯一一条YouTube，讲的是具体可抄的agent审查习惯，不是又一个产品发布。",
+      "why_en": "Tonight's one YouTube pick is a set of concrete, copyable agent-review habits, not another product launch.",
+      "items": [
+        {
+          "title": "别找AGI了，到处都是能摘的果子",
+          "title_en": "Forget AGI, You're Surrounded by Low-Hanging Fruit",
+          "author": "Lucas Meijer · AI Engineer",
+          "author_en": "Lucas Meijer · AI Engineer",
+          "summary": "Meijer讲了他自己每天在用的几条agent编程习惯。每次agent做完一个任务，他都会固定追加一句话：「回顾你做的全部工作，找出被你漏掉的简化机会：有没有可以删的废代码，你抄了什么近路」，他说这句话能明显减慢代码腐化的速度。做代码审查时，他特意用一个全新、没有历史记录的agent实例去审查，而不是让原来做任务的那个agent自己审自己，避免它陷进自己的思路里；每条审查意见都要求配一份能复现问题的证明（集成测试或Playwright脚本），防止agent瞎编边缘情况。他还看diff里生产代码和测试代码行数的加减比例，作为读代码前的一个便宜的预警信号。他做了一个免费开源的本地工具「Agents in the Cloud」，可以同时管理多个并行的agent工作区（每个工作区自带终端、浏览器、IDE），不容易搞混哪个窗口对应哪个任务，但具体下载地址没能核实到，暂不推荐直接去装。他提交bug时会录一段带卡拉OK式字幕的屏幕录像，自己用来复查，也用来提给上游项目。",
+          "summary_en": "Meijer walks through several agent-coding habits he uses daily. After every agent task, he fires a fixed follow-up prompt: \"review your complete body of work, identify missed opportunities for simplicity — remove dead code, find shortcuts you took\" — he says it measurably slows codebase rot. For code review, he deliberately uses a fresh, empty-context agent instance rather than the one that did the task, to avoid it getting locked into its own reasoning trail; every review finding has to ship with a reproduction (an integration test or Playwright script) to stop the agent from inventing fictional edge cases. He also checks the +/- line-count split between production and test code in a diff as a cheap red-flag signal before reading anything closely. He built and open-sourced a free local tool, \"Agents in the Cloud,\" for running multiple parallel agent workspaces (each with its own terminal, browser, IDE) without losing track of which window belongs to which task, but its download location couldn't be verified, so it's not recommended to install directly yet. For bug reports, he records narrated screen captures with karaoke-style subtitles, both for his own QA and for filing upstream PRs.",
+          "why": "这条是今晚最直接能照抄的agent工作习惯：固定追问、换一个空白agent审查、要求复现证明，这几条随时能加进现在的流程，不用等任何新工具上线。",
+          "why_en": "Tonight's most directly copyable agent-workflow discipline — the fixed follow-up prompt, reviewing with a fresh agent instance, and requiring a reproduction for every finding can all be added to an existing workflow today, no new tool required.",
+          "url": "https://www.youtube.com/watch?v=-ZQHi-OiED0"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "文摘这条跳出了前面两条的主线，讲的是一个和AI本身关系不大、但很多AI项目都在用的基础库出了严重漏洞。",
+      "why_en": "Tonight's 文摘 pick steps outside the above threads — a severe bug in a foundational library many AI projects actually depend on, not an AI story per se.",
+      "items": [
+        {
+          "title": "Python最常用JSON库出现严重漏洞，作者不修",
+          "title_en": "Critical Bug Found in Python's Most-Used JSON Library; Maintainer Won't Patch",
+          "author": "Simon Willison",
+          "author_en": "Simon Willison",
+          "summary": "安全公司Trail of Bits在Python的orjson库里发现了几个严重漏洞，联系维护者后对方没有发补丁版本。orjson是PyPI上第155大热门包，月下载2.27亿次，vLLM、AutoGPT、Streamlit、DSPy等项目都依赖它。如果用它解析不受信任来源的JSON（这是它最常见的用法），建议现在处理：换成Trail of Bits刚放出的meteorjson分支，或者直接移除。查了一下Zen自己的机器和项目目录：没装orjson，项目文件里也没有真实依赖，这条不需要现在动手。",
+          "summary_en": "Security firm Trail of Bits found several critical vulnerabilities in orjson, Python's JSON library, and couldn't get the maintainer to ship a patch. It's PyPI's 155th most popular package (227M monthly downloads), with vLLM, AutoGPT, Streamlit, and DSPy among its dependents. If you parse untrusted JSON with it — its most common use case — act now: switch to Trail of Bits' new meteorjson fork, or remove it. Checked Zen's own machine and project directories directly: orjson isn't installed and nothing depends on it, so no action needed here.",
+          "why": "已经按「先查自己环境再写结论」的规则核实过，不影响Zen：pip3查无此包，项目目录里grep不到真实依赖。写成已核实的结论，不是要Zen自己去查的待办。",
+          "why_en": "Already verified against Zen's own environment per this skill's own-environment-check rule — pip3 shows nothing installed, grepping project directories found no real dependency. Written as a confirmed verdict, not a \"go check\" to-do.",
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚四条拼在一起，其实都在做同一件事：没有一条是直接拿别人说的话当答案。GPT-6.3 Astra发布当天，价格和跑分不是OpenAI自己定的调，是Artificial Analysis自己测的。TRACE法案那条，捐款和游说关系不是听谁转述，是作者自己翻联邦选举委员会的原始申报查出来的。orjson那条也一样，是Trail of Bits自己找出的漏洞，没拿维护者的说法当数。Lucas Meijer讲的那几条agent审查习惯，说到底也是在做同一件事：不相信agent自己说「我做完了」，一定要换个空白的agent再审一遍，还要求每条意见都配一份能跑起来的复现。查原始记录，还是信转述，正在变成今晚这几条故事真正的分界线。",
+  "meta_read_en": "Tonight's four items are all doing the same thing: none of them take someone else's claim as the answer. GPT-6.3 Astra's price and benchmark aren't set by OpenAI's own framing — Artificial Analysis measured them independently the same day. The TRACE Act story's donation and lobbying trail isn't secondhand — the author pulled the raw FEC filings directly. The orjson bug was found by Trail of Bits itself, not taken on the maintainer's word. Lucas Meijer's agent-review habits are built on the same instinct: don't trust an agent's own \"I'm done\" — review it with a fresh, uninvolved instance and require a working reproduction for every finding. Checking the primary record versus trusting what's repeated is becoming the real dividing line in tonight's stories.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 36890,
+      "stars_today": 468
+    },
+    {
+      "rank": 2,
+      "name": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "language": "JavaScript",
+      "stars": 85299,
+      "stars_today": 462
+    },
+    {
+      "rank": 3,
+      "name": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "language": "Python",
+      "stars": 23097,
+      "stars_today": 1556
+    },
+    {
+      "rank": 4,
+      "name": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "language": "TypeScript",
+      "stars": 92972,
+      "stars_today": 675
+    },
+    {
+      "rank": 5,
+      "name": "KKKKhazix/khazix-skills",
+      "url": "https://github.com/KKKKhazix/khazix-skills",
+      "description": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents",
+      "language": "Python",
+      "stars": 23480,
+      "stars_today": 178
+    },
+    {
+      "rank": 6,
+      "name": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "description": "Hindsight: Agent Memory That Learns",
+      "language": "Python",
+      "stars": 70856,
+      "stars_today": 1279
+    },
+    {
+      "rank": 7,
+      "name": "forcedotcom/sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "description": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
+      "language": "Python",
+      "stars": 1521,
+      "stars_today": 213
+    },
+    {
+      "rank": 8,
+      "name": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "language": "TypeScript",
+      "stars": 3349,
+      "stars_today": 413
+    },
+    {
+      "rank": 9,
+      "name": "MervinPraison/PraisonAI",
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "description": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
+      "language": "Python",
+      "stars": 10055,
+      "stars_today": 24
+    },
+    {
+      "rank": 10,
+      "name": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "language": "JavaScript",
+      "stars": 209467,
+      "stars_today": 643
+    }
+  ],
+  "ota": {
+    "learned": [
+      "两路并行fork（YouTube，Hacker News+文摘）独立跑完后，发现双方都报告了「GPT-6.3 Astra」这个型号名，WebSearch当时查不到任何结果（只查到9月发布的GPT-6 Astra），一度怀疑是两边fork各自产生了同样的幻觉。没有直接采信，也没有直接否定，而是分别用YouTube的oEmbed接口（不依赖搜索引擎索引）核实视频真实存在，再用WebFetch直接抓取HN fork引用的Artificial Analysis文章原文核对具体跑分数字，确认GPT-6.3 Astra是今天刚发布、WebSearch索引还没跟上的真实型号，两边fork的内容都准确。同样方法核实了HN fork提到的charmbracelet/crush v1.0.0——WebSearch当时也查不到（只查到v0.91.0），直接抓取GitHub releases页面确认v1.0.0确实在12月10日发布，是搜索引擎索引滞后，不是fork编造。",
+      "另外独立核实了TRACE法案故事的细节：原始来源（impidev.substack.com）直接抓取后发现「至少7名Anthropic员工捐款」应为8名，「法案已提出」应为「已公布草案」，fork提到的「SAFE AI Act姊妹法案」在该页面完全没有出现——WebSearch另外查到SAFE AI Act确实存在（Jacobs/Maloy/Beyer三人11月19日发布的提案大纲），但和TRACE法案不是同一来源直接关联的「姊妹法案」，写入正式条目时去掉了这个说法，只保留原始页面能核实的内容。",
+      "本机ToolSearch确认没有claude-in-chrome相关工具，纯headless跑法，只覆盖YouTube、Hacker News、文摘三个平台，没碰X和小红书。三个平台、4条正文，刚好过两个平台/四条的多样性门槛，不需要partial:true。"
+    ],
+    "learned_en": [
+      "After both parallel forks (YouTube; Hacker News+文摘) finished independently, both reported a model named \"GPT-6.3 Astra\" that WebSearch could not find at all (only turning up the September GPT-6 Astra launch), raising a real suspicion that both forks had converged on the same hallucination. Rather than trusting or rejecting it outright, verified the video's existence directly via YouTube's oEmbed API (which doesn't depend on search-engine indexing), then used WebFetch to pull the Artificial Analysis article the HN fork cited and check its exact benchmark numbers against the summary. Confirmed GPT-6.3 Astra is a real, same-day launch that WebSearch's index simply hadn't caught up to yet, and both forks' content was accurate. The same method confirmed the HN fork's charmbracelet/crush v1.0.0 claim — WebSearch also found nothing (only v0.91.0), but fetching GitHub's releases page directly confirmed v1.0.0 shipped December 10. Both were search-index lag, not fabrication.",
+      "Separately verified the TRACE Act story's details: fetching the original source (impidev.substack.com) directly found \"at least 7 Anthropic employee donors\" should read 8, \"bill introduced\" should read \"draft announced,\" and the fork's claimed \"sister bill, the SAFE AI Act\" does not appear anywhere on that page. A separate WebSearch confirmed the SAFE AI Act is real (a Nov 19 outline from Reps. Jacobs/Maloy/Beyer) but it isn't directly linked as a \"sister bill\" to TRACE in the original source, so that framing was dropped from the final item, keeping only what the primary page itself supports.",
+      "ToolSearch on this machine again found no claude-in-chrome tools, so this was a fully headless run covering only YouTube, Hacker News and 文摘 — X and 小红书 not attempted. Three platforms and 4 items clear the two-platform/four-item diversity gate exactly, so no partial:true needed."
+    ],
+    "new_capabilities": [
+      "发现WebSearch对发生在几小时内的新闻系统性滞后（索引没跟上），而不是均匀地偶尔滞后——今晚两条独立的「查无此事」结果（GPT-6.3 Astra、Crush v1.0.0）都是几小时内的真实发布，WebSearch两次都给出了看似确定的否定答案（「没有这个名字，你可能想的是另一个」），容易被误读成fork编造了内容。以后遇到WebSearch对一个具体型号名/版本号给出确定的否定结果，但该结果关联的是今天/最近几小时的发布，要再用一次不依赖搜索索引的直接核实（官方页面WebFetch、YouTube oEmbed、GitHub releases页面直接抓取）而不是直接采信WebSearch的否定结论。已把这条加进daily-digest技能文件的验证纪律部分。"
+    ],
+    "new_capabilities_en": [
+      "Found that WebSearch lags same-day news systematically, not just occasionally — tonight, two independent \"couldn't find this\" results (GPT-6.3 Astra, Crush v1.0.0) both turned out to be real launches from the last few hours, and WebSearch gave a confident-sounding negative both times (\"no such name, you may mean X instead\"), which could easily be misread as a fork having fabricated content. Going forward, when WebSearch gives a confident negative on a specific model name or version tied to something from today or the last few hours, re-verify with a method that doesn't depend on search-engine indexing (official-page WebFetch, YouTube oEmbed, a direct GitHub releases fetch) instead of trusting the negative outright. Added this to the daily-digest skill's verification discipline section."
+    ]
+  },
+  "partial": false
+}
