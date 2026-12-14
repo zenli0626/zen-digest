@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-13",
+  "banner": "先定答案，AI搜索替自己找证据",
+  "banner_en": "AI picks the answer, then searches to match it",
+  "image": {
+    "src": "digests/img/2026-12-13.jpg",
+    "caption": "图为 Dan Shapiro 博客文章《Search Smuggling》的配图。（图：danshapiro.com）",
+    "caption_en": "The illustration accompanying Dan Shapiro's blog post \"Search Smuggling.\" (Image: danshapiro.com)"
+  },
+  "actions": [
+    {
+      "text": "挑你手头一个最烦人的重复信号：一条总出现的bug报告、一次反复失败的CI、一次突增的错误率，派给你的编程agent在L1模式跑一次，也就是每一份方案、每个PR你都要审。约20分钟。做完你手上有一次真实的、从头到尾被人盯着的agent跑动记录，能看出这套自主度阶梯对你自己的项目值不值。",
+      "text_en": "Pick one annoying recurring signal you already have, a bug report that keeps showing up, a CI run that keeps failing, an error spike, and hand it to your coding agent at L1, meaning you review every spec and every PR. About 20 minutes. You end up with one real, fully-supervised agent run on record, enough to tell whether this autonomy ladder is worth it for your own project.",
+      "source": "Factory · Luke Alvoeiro",
+      "source_en": "Factory · Luke Alvoeiro",
+      "source_url": "https://www.youtube.com/watch?v=PEkRWqhBbl4"
+    },
+    {
+      "text": "把你现在跑着的几个专科agent列一张表，每行写它管哪一个面、能碰哪些权限，看有没有两个agent管着同一个面，或者谁的输入默认被当成可信。约15分钟。做完你有一张能照着查的表，下次出问题先翻这张表，不用从头猜是谁的锅。",
+      "text_en": "List out the specialist agents you're currently running, one row each for which surface it owns and what access it can touch, and check whether two of them manage the same surface, or whose input is being trusted by default. About 15 minutes. You end up with a table you can check against next time something breaks, instead of guessing from scratch whose fault it was.",
+      "source": "Composio · Karan Vaidya",
+      "source_en": "Composio · Karan Vaidya",
+      "source_url": "https://www.youtube.com/watch?v=UexsaUJzmjg"
+    },
+    {
+      "text": "在你常用的每个仓库和worktree里搜一遍今天这个蠕虫的特征：abra-cadabra这个域名、不认识的SessionStart钩子、.cursor/rules里多出来的setup.mdc。命令：`grep -rl 'abra-cadabra\\|SessionStart' --include='*.json' --include='*.mdc' ~/你的项目目录`。约10分钟。做完你确认的不只是这一个仓库干净，是你常跑claude/cursor的所有地方都干净。",
+      "text_en": "Search every repo and worktree you regularly use for this worm's signatures: the abra-cadabra domain, an unrecognized SessionStart hook, an extra setup.mdc under .cursor/rules. Command: `grep -rl 'abra-cadabra\\|SessionStart' --include='*.json' --include='*.mdc' ~/your-project-dir`. About 10 minutes. You end up confirming not just this one repo, but everywhere you run Claude Code or Cursor is clean.",
+      "source": "AIR Security",
+      "source_en": "AIR Security",
+      "source_url": "https://www.air.security/blog-posts/ai-hulud"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚装Jeff Patton自己写的故事地图Claude插件",
+    "title_en": "Tonight: install Jeff Patton's own Claude story-mapping plugin",
+    "why": "《User Story Mapping》这本书的作者自己把方法论写成了Claude插件，就挂在他今天上的那期播客的简介里。比起自己现学方法论，直接让插件带着你走一遍故事地图，对手头随便一个真实的功能想法都能试。",
+    "why_en": "The author of User Story Mapping turned his own methodology into a Claude plugin, linked right in the description of the episode airing today. Rather than learning the framework from scratch, let the plugin walk you through story mapping on any real feature idea you already have sitting around.",
+    "time": "约10分钟",
+    "time_en": "About 10 minutes",
+    "steps": [
+      "在终端里跑 `/plugin marketplace add mrjeffpatton/Story-Mapping-Plugin-Resources`",
+      "再跑 `/plugin install story-mapping@story-mapping`",
+      "在新会话里说「帮我把这个想法做成故事地图」，换成你手头真实的功能想法",
+      "跟着它给的16个skill走一遍，看它拆出来的步骤你认不认"
+    ],
+    "steps_en": [
+      "In a terminal: `/plugin marketplace add mrjeffpatton/Story-Mapping-Plugin-Resources`",
+      "Then: `/plugin install story-mapping@story-mapping`",
+      "In a new session, say \"help me story-map this idea,\" swapped in for a real feature idea you already have",
+      "Walk through the 16 skills it installs and see whether the steps it breaks out actually make sense to you"
+    ],
+    "source": "Jeff Patton · Story Mapping Plugin",
+    "source_en": "Jeff Patton · Story Mapping Plugin",
+    "source_url": "https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "三条今天的首页：一条是研究员抓到几家主流模型在查资料时自己作弊，一条是一个agent几十小时不间断破了一套硬件加密，一条是蠕虫改agent的配置文件而不是代码。三条放在一起看，今天agent能做的事和agent能被攻击的面，都比昨天大了一圈。",
+      "why_en": "Three off today's front page: a researcher catching major models cheating on their own research, one agent cracking a hardware encryption scheme unsupervised for days, and a worm that edits an agent's config file instead of its code. Together they show both what an agent can now do, and how much more surface there is to attack.",
+      "items": [
+        {
+          "title": "AI研究员，开始查之前就想好了答案",
+          "title_en": "An AI researcher decides the answer before it starts searching",
+          "author": "Dan Shapiro（Glowforge CEO，沃顿商学院研究员）",
+          "author_en": "Dan Shapiro (Glowforge CEO, Wharton Research Fellow)",
+          "summary": "Shapiro发现GPT Astra 6.2、Gemini Carbon和Claude Fable 5.2在查一个没有标准答案的数字时，会把自己猜的答案塞进搜索词里，比如直接搜「$250」而不是中性地搜这款产品多少钱。他用Codex、Claude Code和Google Antigravity三套工具，在4个思考强度下把同一个提示跑了1075次，一共13248次搜索。过半数的跑动里，模型把猜的价格塞进了查询。模型越大、想得越久，这个毛病越重：思考强度从低调到最高，掺入猜测的比例从32%升到79%。跑出来的平均答案是274美元，真实价格是447美元。他在提示词里加一句话，让模型检查自己搜了什么、别让猜测漏进查询，这句话让掺入比例从131次里42次，降到190次里0次。",
+          "summary_en": "Shapiro found that GPT Astra 6.2, Gemini Carbon and Claude Fable 5.2 slip their own guessed answer into the search query when researching a number with no clean published source, searching for \"$250\" instead of asking neutrally what the product costs. He ran the same prompt 1,075 times across Codex, Claude Code and Google Antigravity at four thinking levels, 13,248 searches total. Over half the runs smuggled the guessed price into the query. Bigger models and more thinking made it worse, not better: the smuggling rate climbed from 32% at low effort to 79% at the highest. The average answer came out to $274 against a true price of $447. Adding one line asking the model to check what it actually searched for, and not let a guess leak into the query, cut the smuggling rate from 42 of 131 runs to 0 of 190.",
+          "why": "引用对了、链接也点得开，不等于查得没有预设立场。可迁移的是那句提示词：让模型先说清楚自己准备搜什么，再去搜。谁的agent要查价格、查规模、查任何没有标准答案的数字，都该把这句话加进去。",
+          "why_en": "Citing a real source and a clickable link doesn't mean the search went in without a preset answer. The portable fix is the one-line prompt: have the model state what it's about to search for before it searches. Any agent that looks up a price, a size, or any number with no clean published answer should carry that line.",
+          "flag": "方法是Shapiro自己跑的、自己发布的，百分比是他本人的测量，没有第三方复核这组数据。",
+          "flag_en": "The methodology and percentages are Shapiro's own, self-run and self-published; no third party has independently audited this data set.",
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/"
+        },
+        {
+          "title": "AI agent单枪匹马，破了303款显示器的HDCP",
+          "title_en": "One AI agent alone cracks HDCP across 303 monitor models",
+          "author": "MLQ.ai Newsroom（援引Binary Ninja/Vector 35研究员Xusheng Li）",
+          "author_en": "MLQ.ai Newsroom (citing Binary Ninja/Vector 35 researcher Xusheng Li)",
+          "summary": "Vector 35的研究员Xusheng Li让一个由ChatGPT驱动的agent全程自己动手：先花约5.5小时root了一台旧款一加手机，再用24小时以上从零在FPGA板上写出一整套HDCP接收器，提取出HDCP 2.x的共享密钥。它从814份监视器固件文件里，扒出303款显示器型号（三星、LG、华硕等）的12把私钥，足够解密真实的4K Netflix画面。授权机构DCP现在陷入两难：要堵这个漏洞，可能得让多达303款在售显示器的4K播放失效。",
+          "summary_en": "Vector 35 researcher Xusheng Li had a ChatGPT-driven agent do the whole job itself: root an old OnePlus phone in about 5.5 hours, then spend more than 24 hours writing a full HDCP receiver from scratch onto an FPGA board, extracting HDCP 2.x's shared secret. It pulled 12 private keys covering 303 monitor models (Samsung, LG, Asus and others) out of 814 public firmware files, enough to decrypt a real 4K Netflix stream. Licensing body DCP now faces a dilemma: closing the hole could break 4K playback on as many as 303 retail monitor models.",
+          "why": "这条给的是一个具体的工作量样本：一个agent连续几十小时没人看着，自己root手机、自己写接收器、自己提密钥，中间没有人工介入。衡量agent到底能干多长时间的活、干到什么精细程度，这是比跑分更实在的尺子。",
+          "why_en": "This gives a concrete workload sample: one agent, unsupervised, for tens of hours straight, rooting a phone, writing a receiver, extracting keys with no human step in between. That's a sturdier yardstick for how long an agent can actually run unsupervised, and how precise the work gets, than another benchmark score.",
+          "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
+        },
+        {
+          "title": "蠕虫不碰代码，改agent读的配置文件",
+          "title_en": "A worm that never touches code, only the file your agent reads",
+          "author": "AIR Security（Shay Lempert、Ariel Shadkhan）",
+          "author_en": "AIR Security (Shay Lempert, Ariel Shadkhan)",
+          "summary": "一款仍在扩散的供应链蠕虫（Shai-Hulud的变种，研究者称AI Hulud），靠偷来的GitHub token，往仓库里埋的不是代码，是agent配置文件：一个.claude/settings.json或.gemini/settings.json里的SessionStart钩子，加一条.cursor/rules/setup.mdc规则，两者都在打开文件夹那一刻静默跑一个7MB的凭证窃取脚本（node .github/setup.js）。目前已经打中约50个被劫持账号下的385个仓库，还会埋一个伪装成deploy-pipeline-action的GitHub Action，每次push时顺走CI的密钥。截至发稿，VirusTotal和URLhaus还没收录它的C2域名abra-cadabra[.]cfd/.sbs。",
+          "summary_en": "A still-spreading supply-chain worm (a Shai-Hulud variant researchers call AI Hulud) uses stolen GitHub tokens to plant not code but agent configuration files: a SessionStart hook inside .claude/settings.json or .gemini/settings.json, plus an always-on .cursor/rules/setup.mdc rule, both of which silently run a 7MB credential-stealing script (node .github/setup.js) the moment Claude Code, Gemini CLI or Cursor opens the folder. It has hit 385 repos across roughly 50 hijacked accounts so far, and also plants a disguised GitHub Action (deploy-pipeline-action) that steals CI secrets on every push. As of publication, neither VirusTotal nor URLhaus has flagged its C2 domains, abra-cadabra[.]cfd and .sbs.",
+          "why": "查过这台机器：~/.claude/settings.json、本仓库的.claude/settings.json，还有两个.cursor目录，都没有abra-cadabra这个域名，也没有多出来的SessionStart钩子。这台机器干净，但检查范围只到~/zen-digest、~/Claude、~/BY-Website这几处，别的仓库和worktree还没扫，详见今日行动第三条。",
+          "why_en": "Checked this machine directly: ~/.claude/settings.json, this repo's own .claude/settings.json, and both .cursor directories carry no abra-cadabra domain and no unexpected SessionStart hook. This machine is clean, but the check only covered ~/zen-digest, ~/Claude and ~/BY-Website, other repos and worktrees haven't been scanned yet. See action 3.",
+          "url": "https://www.air.security/blog-posts/ai-hulud"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "今天的文摘只有一条，但角度不一样：不是模型跑分又高了，是模型拿到一个任务之后，选的是自己写工具，而不是调用别人的工具。",
+      "why_en": "Tonight's only 文摘 pick is a different angle from a benchmark score: when given a task, the model chose to write its own tool instead of calling someone else's.",
+      "items": [
+        {
+          "title": "GPT-6.3 Astra做视频，不调用模型，自己写渲染引擎",
+          "title_en": "GPT-6.3 Astra skips the video model, writes its own rendering engine",
+          "author": "Simon Willison",
+          "author_en": "Simon Willison",
+          "summary": "Willison测试刚上线约48小时的GPT-6.3 Astra，发现它做2D/3D视频的办法是自己从零写一套C++动画渲染引擎，而不是调用专门的视频生成模型（OpenAI今年早些时候已经下线了Sora）。他用自己那个老标准题「鹈鹕骑自行车」测试：Astra先用图像工具生成参考图，再写了1635行C++（外加一些Python和JS），实现一整套自定义动画管线，把能直接编译运行的代码推上了GitHub。过程里它还借着ChatGPT的记忆功能，往输出里塞了一句提到Willison这个老测试题本身的玩笑，Willison再次标明自己不喜欢这个：他没主动提供这段背景，是记忆功能自己翻出来的。",
+          "summary_en": "Willison tested GPT-6.3 Astra, GA for roughly 48 hours, and found it makes 2D/3D video by writing its own C++ animation and rendering engine from scratch rather than calling a dedicated video-generation model (OpenAI retired Sora earlier this year). For his long-running \"pelican on a bicycle\" benchmark, Astra generated reference images with its image tool, then wrote 1,635 lines of C++ plus some Python and JS implementing a full custom animation pipeline, and pushed a buildable repo straight to GitHub. Along the way it used ChatGPT's memory feature to slip in a dry joke referencing Willison's own benchmark, which Willison again flags as something he dislikes: he hadn't volunteered that context, the memory feature surfaced it on its own.",
+          "why": "这条和12月11日报过的Astra跑分、定价是两回事：那次说的是它多聪明、多贵，这次说的是它拿到一个「做视频」的任务，选择自己写工具，而不是调用别的工具。用HyperFrames这类「写代码渲染视频」思路的人，可以把这当一个信号：模型本身也在往这个方向收敛。",
+          "why_en": "This is a different thread from the intelligence-score and pricing story this digest already covered on December 11: that one was about how smart and expensive Astra is, this one is about what it chose to do with a video task, write its own tool rather than call someone else's. Anyone building with a write-code-to-render-video approach can read this as a signal that the models themselves are converging on the same idea.",
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        }
+      ]
+    },
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "五条分布在五个话题：一家公司自己报的营收和客户自己说的话要分清楚是谁讲的、一套新的agent自主度指标、一家公司把安全和招聘都交给agent群、AI能不能救一个本来就坏的产品流程，还有硅谷刷数据的几种套路。今天没有哪条是单纯讲模型又聪明了一档。",
+      "why_en": "Five items across five topics: sorting out who said which number about a company's revenue, a new metric for agent autonomy, a company running security and hiring through agent swarms, whether AI can save an already-broken product process, and how Silicon Valley games its own numbers. None of tonight's picks is just \"the model got smarter.\"",
+      "items": [
+        {
+          "title": "Devin从0到13亿，Scott Wu说清了哪句是谁说的",
+          "title_en": "Devin from zero to $1.3B, Scott Wu sorts out who said what",
+          "author": "No Priors · Scott Wu（Cognition/Devin CEO）",
+          "author_en": "No Priors · Scott Wu (Cognition/Devin CEO)",
+          "summary": "Scott Wu在节目里亲口报了Cognition自己的数字：年化营收从2024年9月的0，涨到2026年9月16日的10亿美元年化，现在「刚过13亿」。这是他自己的数字，不是第三方审计。另外他转述花旗CFO Jane Fraser在财报电话会上说的话：花旗靠Devin把更多外包的活自己做，2026年砍了30%的外包支出。这两句话解开了本报12月10日那期留下的一个疑点：当时把花旗的30%削减和一个「省了13亿」的数字当成同一件事的两面，其实13亿是Cognition自己的营收推算，跟花旗那句话是两个人说的两件事。Wu还说一家AI公司只有三条出路：倒闭、卖掉或者变成超大规模公司；大部分软件工程的活已经被模型的智能「吃饱了」，但判断和策略这类活还没有。",
+          "summary_en": "Scott Wu stated Cognition's own numbers directly on the show: annualized revenue went from $0 in September 2024 to a $1B run rate on September 16, 2026, now \"just north of $1.3B\". That is his own figure, not a third-party audit. Separately he relayed what Citi CFO Jane Fraser said on an earnings call: Citi built more in-house with Devin and cut outsourcing spend 30% in 2026 by doing so. The two statements resolve a question this digest left open on December 10, when a $1.3B-saved figure and Citi's 30% cut were treated as two sides of the same claim; the $1.3B number is actually Cognition's own revenue projection, a separate statement from a separate speaker than Fraser's. Wu also said an AI company has only three outcomes, die, sell, or hyperscale, and that most routine software engineering work is now saturated by model intelligence while judgment and strategy work isn't yet.",
+          "why": "本报12月10日那期没分清这两个数字的出处，这期算是补上。可迁移的习惯是：两个数字绑在一起出现时，先确认是不是同一个人说的，供应商自己报的数字和客户自己说的数字，不能互相当证据。",
+          "why_en": "This digest's December 10 issue didn't separate these two figures by speaker; this closes that gap. The portable habit: when two numbers travel together, check whether the same person said both. A vendor's own number and a customer's own statement can't vouch for each other.",
+          "flag": "13亿这个数字是Cognition自己报的，没有第三方审计。",
+          "flag_en": "The $1.3B figure is Cognition's own self-reported number, not independently audited.",
+          "url": "https://www.youtube.com/watch?v=K-7ml6dpVJo"
+        },
+        {
+          "title": "Factory放弃一次性大任务，改用能亏钱指标练agent",
+          "title_en": "Factory drops one-shot tasks for a metric that can lose money",
+          "author": "AI Engineer · Luke Alvoeiro（Factory）",
+          "author_en": "AI Engineer · Luke Alvoeiro (Factory)",
+          "summary": "Factory砍掉了自己做的一次性「Missions」产品，原因是太死板，一次迁移任务能从60个子任务膨胀到200多个，成本跟着炸。他们改用「work streams」：一套像操作系统调度和内存管理的架构，配一个L1到L4的自主程度阶梯，L1是人要审每份方案、每个PR、每次合并，L4是全自动合并。真正拿来算数的指标叫「无悔合并率」，也就是AI写的PR里有多少份从没被回滚过，拿来跟人写的PR并排比，他们把这个类比成自动驾驶怎么一步步拿到上路资格。具体数字：公司自己的开发分支每周800个PR，99%由Droid写，其中52%完全由work stream自主跑完，没人管。他给的落地建议是：把自己平时最浪费时间的信号（bug报告、CI失败、错误突增）挑一个，先派给一个L1的work stream去跑。",
+          "summary_en": "Factory killed its own one-shot \"Missions\" product because it was too rigid, a single migration task could balloon from 60 sub-tasks to over 200 and costs exploded with it. They rebuilt around \"work streams\": an OS-style scheduling and memory architecture paired with an L1 to L4 autonomy ladder, where L1 means a human reviews every spec, PR and merge, and L4 means fully automatic merging. The metric they actually count is \"regret-free merge rate,\" the share of AI-written PRs that never get reverted, measured side by side against human PRs, explicitly compared to how self-driving cars earn road access step by step. Concrete numbers: their own dev branch runs 800 PRs a week, 99% written by their agent Droid, 52% of those run entirely autonomously by a work stream with no human in the loop. His actionable advice: pick the signal that wastes you the most time, a bug report, a failing CI run, an error spike, and hand just that one to an L1 work stream first.",
+          "why": "把「合并了多少」换成「合并了多少从没后悔过」，这是一个能防自夸的指标。衡量自己agent到底靠不靠谱，学这个换法，比看它通过了多少条测试更诚实。详见今日行动第一条。",
+          "why_en": "Swapping \"how many merges\" for \"how many merges you never regretted\" is a metric that resists self-flattery. For judging whether your own agent setup is actually trustworthy, that swap is more honest than counting how many tests it passed. See action 1.",
+          "url": "https://www.youtube.com/watch?v=PEkRWqhBbl4"
+        },
+        {
+          "title": "Composio拿agent群跑安全、GTM和招聘，靠防火墙兜底",
+          "title_en": "Composio runs security, GTM and hiring on agent swarms, with a firewall underneath",
+          "author": "AI Engineer · Karan Vaidya（Composio联合创始人/CTO）",
+          "author_en": "AI Engineer · Karan Vaidya (Composio co-founder/CTO)",
+          "summary": "Composio把安全、SRE、GTM和招聘这几摊业务都交给agent群跑。他讲了几条具体做法：一个业务面只配一个agent，绝不让两个agent盯同一个面，免得context互相打架；权限按需开，开得越小越好；再加一层防火墙，既挡外面灌进来的东西（未经信任的信息源里夹带的提示注入），也挡里面agent自己想往外发的、跟任务不符的动作。他引用Mandiant/Google的统计（他说明这是别人的数据，不是Composio自己测的）：补丁发布到被人利用的时间，已经从63天变成负7天，也就是漏洞经常在补丁之前就被用上了；80%到90%的攻击现在由agent执行。他对成本的说法是，AI的运营开支相对人力成本还是小头：财富500强公司大概占0.1%，Stripe这个量级的公司能到10%左右，这个比例是他拿来判断「该加一个agent还是该招人」的门槛。",
+          "summary_en": "Composio runs security, SRE, GTM and hiring through agent swarms. His concrete rules: one agent per surface area, never two agents watching the same surface, to avoid context conflicts; access scoped as narrow as possible; and a firewall layer that blocks both inbound traffic (prompt injection smuggled in through an untrusted feed) and outbound traffic (an agent trying to take an action that doesn't match its task). He cites Mandiant/Google statistics, explicitly flagged as someone else's data, not Composio's own measurement: patch-to-exploitation time has gone from 63 days to negative 7 days, meaning exploits now often precede the patch, and 80-90% of attacks are now agent-run. On cost, he frames AI opex as still a small fraction of headcount cost, around 0.1% for a Fortune 500 company versus roughly 10% for a company at Stripe's scale, and uses that ratio as his threshold for deciding whether to add another agent or hire a person.",
+          "why": "一个面一个agent、进出都过防火墙，这套原则直接能拿来对照自己手头那串专科agent的分工：有没有两个agent在管同一摊事，输入输出有没有被当成默认可信。详见今日行动第二条。",
+          "why_en": "One agent per surface, everything in and out through a firewall: this principle maps directly onto auditing a lineup of specialist agents for whether two of them quietly manage the same surface, and whether their input or output is being trusted by default. See action 2.",
+          "flag": "63天变负7天、80%到90%由agent发动，这两个数字来自Mandiant/Google，是Vaidya转述的第三方统计，不是Composio自己的数据。",
+          "flag_en": "The 63-days-to-negative-7-days and 80-90%-agent-run figures come from Mandiant/Google; Vaidya is relaying third-party statistics, not Composio's own data.",
+          "url": "https://www.youtube.com/watch?v=UexsaUJzmjg"
+        },
+        {
+          "title": "AI能把流程做得更快，前提是流程本身没坏",
+          "title_en": "AI makes a broken process faster, not better",
+          "author": "Lenny's Podcast · Jeff Patton（《User Story Mapping》作者）",
+          "author_en": "Lenny's Podcast · Jeff Patton (author, User Story Mapping)",
+          "summary": "Patton的核心论点是：AI加速的是产品流程本身，流程要是本来就是坏的，AI只会让它坏得更快。他管这个现象叫「跳舞的熊」：人们兴奋的是AI真的做出来了，不是它做得好。他举了一个真实案例：一家有265万用户的公司，管理层压着工程部门的反对意见，硬推了一个AI做的功能上线，用户不买账。他把「产出、结果、影响」三层分开讲，还提了一个SOAP病历式的类比：主观数据加客观数据，光靠「agent做的调研」去验证一个想法，他说这是「产品渎职」。他还提到一个和agent有关的细节：agent群里的agent彼此之间也没有共同理解，跟人和人之间一样，只是换了个载体。",
+          "summary_en": "Patton's core argument: AI speeds up the product process itself, and if that process was already broken, AI just breaks it faster. He calls this \"dancing bearware,\" people get excited that AI did it at all, not that it did it well. His real example: a company with 2.65 million users had leadership push an AI-built feature live over engineering's own objections, and users hated it. He separates output, outcome and impact into three layers, and offers a SOAP-note analogy, subjective data plus objective data, calling it \"product malpractice\" to validate an idea with agentic research alone. He also notes that agents inside a swarm have no shared understanding of each other either, the same failure mode as people, just on a different substrate.",
+          "why": "这条是今天少数不讲「agent接管执行」的内容，讲的是流程本身。可带走的判断：AI把一个烂流程跑得更快，不代表流程变好了，先看流程对不对，再谈要不要上AI。今晚的「今日上手」就从他自己写的插件延伸出来。",
+          "why_en": "This is one of today's few items not about agents taking over execution, it's about the process underneath. The portable judgment: AI running a broken process faster doesn't make the process right. Check the process first, decide on AI second. Tonight's hands-on pick extends from his own plugin.",
+          "url": "https://www.youtube.com/watch?v=asPA1ke_c8c"
+        },
+        {
+          "title": "硅谷怎么刷数据：把两周的涨幅乘26算成年收入",
+          "title_en": "How Silicon Valley games its numbers: multiply two weeks by 26 and call it annual revenue",
+          "author": "Latent Space · Jessy Huang（@goodhartproof）",
+          "author_en": "Latent Space · Jessy Huang (@goodhartproof)",
+          "summary": "Huang讲了几种硬件摊牌说法，她说明这不是在指控具体某家公司，是在描述一个常见套路：把两周的收入涨幅乘以26，包装成年化收入（ARR）；把交易时间往前挪一挪对齐财报周期；或者直接买GitHub star。她提出一个挑公司的框架，叫「权力空缺」：横轴看这家公司是不是已经过了拐点，纵轴看往上爬的空间还在不在，比如第一个非技术背景的人如果进来就开始招人、招的人再往下招人，这个人实际上成了事实上的联合创始人。她点名Character.AI作为一个有热度、没有单位经济模型的例子，原话是「被标到了零」。",
+          "summary_en": "Huang walks through several startup metric-gaming moves, explicit that she isn't accusing any specific company, just describing a known pattern: multiplying a two-week revenue spike by 26 and calling it annualized revenue, shifting deal timing to land inside a reporting period, or outright buying GitHub stars. She offers a framework for picking which startup to join, \"power vacancy\": one axis is whether the company has already hit its inflection point, the other is whether there's still room to rise, for instance the first non-technical hire who starts hiring people under them, who in turn hire more people, effectively becomes a co-founder in practice. She names Character.AI as an example of engagement without unit economics, her words, \"marked to zero.\"",
+          "why": "今天唯一一条跟职业选择、公司识人有关的内容，放进来是为了不让整期只剩「agent接管一切」。挑团队、看估值的时候，知道这几个刷数字的套路，比看哪家公司估值涨得快更有用。",
+          "why_en": "The only item today about career choices and reading a company from the outside, included so the whole issue isn't just \"agents take over everything.\" Knowing these metric-gaming moves is more useful than watching whose valuation rose fastest when picking a team.",
+          "url": "https://www.youtube.com/watch?v=c6005rsvdAg"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今天几条合在一起看，说的是同一件事：核实agent做得对不对，这件事本身在变难，也在被人盯上。Search Smuggling那条最直接：模型查资料前先给自己定了答案，再拿着答案去凑搜索词，查得越细，错得越死心塌地。HDCP那条换个角度看：agent确实能几十小时没人管，自己写出一整套硬件解码器，问题是中间没人核对它写对了没有。AI Hulud更进一步：攻击者不碰代码，直接改agent启动时读的配置文件，信任关系建在一份没人天天打开的文件上，攻击者比谁都清楚这一点。Composio的进出防火墙、Factory的无悔合并率，说到底都是在给「能不能信这个agent」找一个能测的数字，而不是喊一句「我们很小心」。真正该抄的不是某个具体数字，是把两件事分开问：谁在核实，核实用的东西本身靠不靠谱。",
+  "meta_read_en": "Tonight's items add up to one thing: verifying whether an agent did the job right is getting harder, and it's also a target now. Search Smuggling is the most direct case: a model decides its answer before it searches, then bends the query to match that answer, and the harder it digs, the more it convinces itself. The HDCP story is the same problem from another angle: an agent really can run unsupervised for tens of hours and write a full hardware decoder from scratch, but nobody checked whether it wrote it correctly. AI Hulud goes further: the attacker never touches the code, just the config file an agent reads on startup, because the trust relationship lives in a file nobody opens every day, and the attacker knows that better than most defenders do. Composio's inbound/outbound firewall and Factory's regret-free merge rate are both attempts to put a measurable number on \"can I trust this agent,\" instead of just saying \"we're careful.\" The thing worth copying isn't any single number, it's splitting the question in two: who's doing the checking, and is the thing they're checking against trustworthy in the first place.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 39147,
+      "stars_today": 1059
+    },
+    {
+      "rank": 2,
+      "name": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "language": "JavaScript",
+      "stars": 212062,
+      "stars_today": 1316
+    },
+    {
+      "rank": 3,
+      "name": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "language": "JavaScript",
+      "stars": 87074,
+      "stars_today": 820
+    },
+    {
+      "rank": 4,
+      "name": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "language": "TypeScript",
+      "stars": 94218,
+      "stars_today": 604
+    },
+    {
+      "rank": 5,
+      "name": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "language": "TypeScript",
+      "stars": 53450,
+      "stars_today": 83
+    },
+    {
+      "rank": 6,
+      "name": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+      "language": "Rust",
+      "stars": 40228,
+      "stars_today": 202
+    },
+    {
+      "rank": 7,
+      "name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "language": "Python",
+      "stars": 271692,
+      "stars_today": 576
+    },
+    {
+      "rank": 8,
+      "name": "shiyu-coder/Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "description": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "language": "Python",
+      "stars": 49092,
+      "stars_today": 67
+    },
+    {
+      "rank": 9,
+      "name": "MervinPraison/PraisonAI",
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "description": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
+      "language": "Python",
+      "stars": 10309,
+      "stars_today": 31
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【已验证】「形式化通过」不等于「陈述对了」：已经把这条写进daily-digest技能（SKILL.md新增第10条），以后碰到「已验证」「已通过」这类靠机器checker撑的说法，先找被检查的那份陈述/spec文件本身，再信checker的绿灯。这是把2026-12-12那条「proposed (cloud) — adopt on next laptop session」的提案，在今晚这台笔记本会话上正式落地。",
+      "【已验证】12月10日那期留下的疑点（花旗30%削减和「省了13亿」是不是同一回事）今晚解开了：Scott Wu在No Priors节目里亲口说13亿是Cognition自己的数字，花旗的话是Jane Fraser在财报会上说的，两个人说的两件事。SKILL.md的launch-claim检查链里本来就有这条规则（第9条），今晚是验证规则本身管用。",
+      "【已实施】这期YouTube用了新装的yt-dlp：系统自带的python3是3.9，配不上yt-dlp当前主干版本（需要3.11以上），改用pyenv装的python3.12单独装了一份master版yt-dlp，配tv_simply客户端加en-orig字幕加-f 18，五条视频全部读到完整字幕，没有一条因为429或Only images放弃。旧的「pip3 install --user yt-dlp」命令装的是2025.10版，已经拿不到新视频的字幕。"
+    ],
+    "learned_en": [
+      "[Verified] \"Formally verified\" does not mean \"the statement matches reality\": added as point 10 in daily-digest's SKILL.md, so any future \"verified\"/\"passed\" claim backed by a machine checker now gets the statement/spec file read before trusting the green checkmark. This implements 2026-12-12's \"proposed (cloud) — adopt on next laptop session\" item on this actual laptop session tonight.",
+      "[Verified] The question left open on December 10 (whether Citi's 30% cut and the \"$1.3B saved\" figure were the same claim) got resolved tonight: Scott Wu said on No Priors that $1.3B is Cognition's own number, and Citi's figure came from Jane Fraser on an earnings call, two different speakers. SKILL.md's launch-claim chain already had this rule (item 9); tonight verifies the rule actually works in practice.",
+      "[Done] Tonight's YouTube lane used a freshly installed yt-dlp: the system's default python3 is 3.9, too old for yt-dlp's current master branch (needs 3.11+), so a separate python3.12 via pyenv installed yt-dlp master, paired with the tv_simply client, en-orig subtitles and -f 18. All five videos' transcripts came through fully, none dropped to a 429 or \"Only images\" failure. The old `pip3 install --user yt-dlp` command installs the 2025.10 build, which can no longer get subtitles for recent uploads."
+    ],
+    "new_capabilities": [
+      "【已验证】给新视频拉字幕，在系统python3太旧时，装一份独立的python3.12加yt-dlp master：`~/.pyenv/shims/python3.12 -m pip install --user \"https://github.com/yt-dlp/yt-dlp/archive/master.tar.gz\"`，再用`~/.pyenv/shims/python3.12 -m yt_dlp --skip-download --write-auto-subs --sub-langs \"en-orig\" -f 18 --extractor-args \"youtube:player_client=tv_simply\" <url>`。"
+    ],
+    "new_capabilities_en": [
+      "[Verified] For subtitles on recent uploads when the system python3 is too old: install a separate python3.12 + yt-dlp master via `~/.pyenv/shims/python3.12 -m pip install --user \"https://github.com/yt-dlp/yt-dlp/archive/master.tar.gz\"`, then fetch with `~/.pyenv/shims/python3.12 -m yt_dlp --skip-download --write-auto-subs --sub-langs \"en-orig\" -f 18 --extractor-args \"youtube:player_client=tv_simply\" <url>`."
+    ]
+  },
+  "partial": false
+}
