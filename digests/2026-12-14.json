@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-14",
+  "banner": "ChatGPT接管电脑，今天就能用",
+  "banner_en": "ChatGPT now takes over your computer, live today",
+  "image": {
+    "src": "digests/img/2026-12-14.jpg",
+    "caption": "图为OpenAI在YouTube官方频道发布的Skydive介绍视频画面。（图：YouTube/OpenAI）",
+    "caption_en": "A still from OpenAI's own Skydive announcement video on its YouTube channel. (Image: YouTube/OpenAI)"
+  },
+  "actions": [
+    {
+      "text": "挑一个你现在同时跑着多个worktree或并行subagent写代码的仓库，列一张表：每个agent管哪个文件或功能面，看看有没有两个agent正盯着同一处。如果有，试着按Debois说的风险分层来放权：改文档这类低风险活让agent直接合并，碰认证、计费这类逻辑一律留给人审。约15分钟。做完你手上有一张能照着查的地盘表，下次合并出冲突，不用从头猜是谁的锅。",
+      "text_en": "Pick a repo where you're currently running multiple worktrees or parallel subagents, and list which file or feature area each agent owns. Check whether two of them are watching the same spot. If they are, try tiering autonomy by risk the way Debois describes: let agents merge low-risk changes like docs directly, and keep anything touching auth or billing logic for a human to review. About 15 minutes. You end up with a turf map you can check next time a merge breaks, instead of guessing from scratch whose fault it was.",
+      "source": "AI Engineer · Patrick Debois（Tessl）",
+      "source_en": "AI Engineer · Patrick Debois (Tessl)",
+      "source_url": "https://www.youtube.com/watch?v=jff02Et8VvA"
+    },
+    {
+      "text": "如果你最近在用或打算用Google的Antigravity CLI跑长时间的后台任务，先跑一遍`du -sh ~/.gemini/antigravity-cli/brain`自查一下占用。这台机器现在是2.9MB、没有超过1MB的任务日志，暂时没中招，但这个bug开了快一个月还没修，用得越久、任务越长，风险越大。约2分钟。",
+      "text_en": "If you've been using or plan to use Google's Antigravity CLI for long background tasks, run `du -sh ~/.gemini/antigravity-cli/brain` first to check your own exposure. This machine is currently at 2.9MB with no task log over 1MB, so there's no issue yet, but the bug has sat unfixed for nearly a month, and the longer and more often you run background tasks, the bigger the risk. About 2 minutes.",
+      "source": "GitHub Issue #1641",
+      "source_en": "GitHub Issue #1641",
+      "source_url": "https://github.com/google-antigravity/antigravity-cli/issues/1641"
+    },
+    {
+      "text": "想看看这份法案现在走到哪一步、要不要表态，OSAI Defense的活动页面上有直接联系国会议员的入口，几分钟能填完。约5分钟。",
+      "text_en": "If you want to check where this bill actually stands or weigh in, OSAI Defense's campaign page has a direct way to contact your representative, fillable in a few minutes. About 5 minutes.",
+      "source": "OSAI Defense",
+      "source_en": "OSAI Defense",
+      "source_url": "https://osaidefense.org/campaigns/stop-the-trace-act/"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚试一次自己网站的「分享长图」导出",
+    "title_en": "Tonight: try your own site's \"share as image\" export",
+    "why": "这是你自己这份情报网站上已经做好、但平时翻页读新闻用不上的功能：点一下顶部「⬇ 分享长图」按钮，把当天头版连带照片导出成一张PNG长图，本来就是做出来给小红书这类平台发的。顺手验一遍它还正常工作。",
+    "why_en": "This is a feature already built into your own digest site that reading the page daily never exercises: clicking the \"⬇ 分享长图\" button at the top exports the day's front page, photo included, as one PNG image, built specifically for posting to a platform like RedNote. Worth checking it still works.",
+    "time": "约3分钟",
+    "time_en": "About 3 minutes",
+    "steps": [
+      "打开今天的情报页面（mrqb.space或本地都行）",
+      "点顶部工具条里的「⬇ 分享长图」按钮",
+      "等它用html2canvas把整版渲染成一张PNG（masthead、头条、配图、版面都在一张图里）",
+      "打开导出的图片，看看字有没有挤变形、照片有没有裁歪，确认这功能还能正常用"
+    ],
+    "steps_en": [
+      "Open today's issue (mrqb.space or your local copy)",
+      "Click the \"⬇ 分享长图\" button in the top toolbar",
+      "Let it render the whole front page into one PNG via html2canvas (masthead, banner, photo, layout all in one image)",
+      "Open the exported image and check nothing's squished or cropped wrong, confirming the feature still works"
+    ],
+    "source": "zen-digest（index.html）",
+    "source_en": "zen-digest (index.html)",
+    "source_url": "https://mrqb.space"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今天首页四条：一条是OpenAI把电脑操作agent做成实时流；一条是Google自家agent CLI的日志bug，开了快一个月能把硬盘写穿；一条是PostHog把「拿自己数据训小模型」做成了开源产品；还有一条是国会一份要求下载AI模型先交身份信息的法案。四条合在一起，今天说的不是模型又聪明了，是agent这层工程本身（性能、质量、成本、监管）都在被重新打量。",
+      "why_en": "Four off today's front page: OpenAI turning a computer-use agent into a real-time stream; a bug in Google's own agent CLI that's been writing through SSDs for nearly a month unfixed; PostHog turning \"train a small model on your own data\" into an open-source product; and a House bill that would require ID before downloading some AI models. Together they're less about the model getting smarter, more about the agent layer itself, performance, quality, cost, regulation, all getting re-examined at once.",
+      "items": [
+        {
+          "title": "ChatGPT的Skydive：电脑操作最快提速26倍，今天上线Mac",
+          "title_en": "ChatGPT's Skydive: computer-use gets up to 26x faster, live on Mac today",
+          "author": "OpenAI 官方",
+          "author_en": "OpenAI",
+          "summary": "OpenAI在ChatGPT里上线Skydive，一款实时电脑操作agent：对着麦克风说话，它就能边看屏幕边动鼠标键盘，不再是截图、决策、点击的轮次循环。模型是GPT-6.1 Terra。官方说默认模式点击速度比原来的ChatGPT电脑操作快17倍，最快档快26倍，每分钟能点300次；在OSWorld 2.1基准里，原来的ChatGPT电脑操作要11分钟做完的任务，Skydive两分钟内做完，人类平均要1.6小时。安全这块换成实时两级系统：一个分类器盯着模型内部的激活信号标记可疑动作，标出来的再交给第二个推理系统复核，碰到发消息、彻底删除这类高风险操作会先暂停等确认。官方说视频音频流不保留，不用来训练模型。今天起，ChatGPT Pro用户（欧盟、英国、瑞士除外）和全球的Business Premium用户能用，只支持Mac，Windows说「稍后」；用量算进原有的订阅额度（Pro的Default档一周25小时，Fastest档一周2.7小时）；Plus和Business Standard用户假期有免费试用窗口。同一天OpenAI自家YouTube频道也放出了这期发布演示视频，内容一致。",
+          "summary_en": "OpenAI launched Skydive inside ChatGPT, a real-time computer-use agent: talk to it and it watches the screen while moving the mouse and keyboard continuously, replacing the old screenshot-decide-click loop. It runs on a model called GPT-6.1 Terra. OpenAI says default-mode clicking is 17x faster than the prior ChatGPT computer-use feature, 26x faster at the fastest setting, up to 300 clicks a minute. On the OSWorld 2.1 benchmark, a task that took the old ChatGPT computer-use feature 11 minutes now finishes in under 2, against a human median of 1.6 hours. Safety moved to a real-time two-stage system: a classifier reading the model's internal activations flags suspicious actions, a second reasoning system reviews anything flagged, and risky actions like sending a message or permanently deleting something pause for confirmation first. OpenAI says the video and audio stream isn't retained or used for training. Starting today it's live for ChatGPT Pro users outside the EEA, UK and Switzerland, and for Business Premium users globally, Mac only, with Windows support \"coming soon\"; usage draws from the existing subscription quota (Pro's Default tier gets 25 hours a week, Fastest gets 2.7), and Plus/Business Standard users get a free trial window over the holidays. OpenAI's own YouTube channel posted a matching demo video the same day.",
+          "why": "先回答三个问题。谁今天能用：Mac上的Pro（部分地区除外）和Business Premium，不是所有人。算不算新收费：不额外收钱，算进原有订阅额度。数字是谁测的：17倍、26倍、OSWorld这些都是OpenAI自己的测试，没有第三方复核。电脑操作agent第一次把语音和视频流做成实时的，如果真这么快，录屏教程和产品演示的做法会变。",
+          "why_en": "Three questions first. Who can use it today: Mac-only Pro (minus a few regions) and Business Premium, not everyone. Is it a new charge: no, it draws from the existing subscription quota. Who measured the numbers: the 17x, 26x and OSWorld figures are all OpenAI's own testing, no third party has checked them. This is the first time a computer-use agent runs voice and video in real time; if it's really this fast, it changes how screen-recorded demos and tutorials get made.",
+          "flag": "17倍、26倍这些提速数字和OSWorld跑分都是OpenAI自己测的，没有第三方复核。",
+          "flag_en": "The 17x/26x speed figures and the OSWorld benchmark numbers are all OpenAI's own measurements; no third party has verified them.",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "title": "Google的Antigravity CLI每秒重写一次日志，有人写爆了79TB",
+          "title_en": "Google's Antigravity CLI rewrites its log every second, one user hit 79TB of writes",
+          "author": "GitHub Issue #1641（约10名工程师独立复现）",
+          "author_en": "GitHub Issue #1641 (independently reproduced by ~10 engineers)",
+          "summary": "Google的Antigravity CLI（基于Gemini的编程agent命令行）有个bug：后台任务每跑一次，就把整份日志文件重写一遍，而不是追加写。这个issue从11月18日开到现在快一个月，约10名工程师在Linux、macOS、Windows上用系统调用级别的追踪各自独立复现。写入放大倍数从24倍到34.8万倍不等，取决于日志本身有多大；有人一次22小时的会话，从40MB的日志总量写出36GB；另一个人1TB的SSD在558小时开机时间里写了79TB。反编译Go源码找到的原因是LogProgress函数用O_TRUNC做读改写，而不是O_APPEND追加，外加SQLite WAL churn和四份重复的JSONL转录文件一起加重。社区今天发了个开源缓解插件antigravity-ssd-shield和一个修复PR，官方还没合并。",
+          "summary_en": "Google's Antigravity CLI (a Gemini-based coding-agent harness) has a bug where every background-task tick rewrites the entire log file instead of appending to it. The GitHub issue has been open since November 18, nearly a month, and about 10 engineers independently reproduced it on Linux, macOS and Windows with syscall-level traces. Measured write amplification ranges from 24x to 348,000x depending on log size; one 22-hour session wrote 36GB from a 40MB total of logs, and another user's 1TB SSD took 79TB of writes over 558 power-on hours. Decompiled Go source traces the cause to a LogProgress function doing a read-modify-write with O_TRUNC instead of appending with O_APPEND, compounded by SQLite WAL churn and quadruple-mirrored JSONL transcripts. A community member published an open-source mitigation plugin (antigravity-ssd-shield) and a patch PR today; it hasn't been merged.",
+          "why": "查了这台机器：装的agy是1.2.1版，比报告里出问题的1.5.11到1.5.30老；~/.gemini/antigravity-cli/brain目录总共2.9MB，没有一个任务日志超过1MB，现在没中招。但这bug开了快一个月没修，以后用Antigravity CLI跑长后台任务前，值得先跑一遍`du -sh ~/.gemini/antigravity-cli/brain`自查，详见今日行动第二条。",
+          "why_en": "Checked this machine directly: the installed agy is version 1.2.1, older than the 1.5.11-1.5.30 builds named in every report; ~/.gemini/antigravity-cli/brain totals 2.9MB with no single task log over 1MB, so there's no exposure right now. But the bug has sat unfixed for nearly a month, so before running a long background task on Antigravity CLI going forward, a quick `du -sh ~/.gemini/antigravity-cli/brain` self-check is worth doing. See action 2.",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641"
+        },
+        {
+          "title": "PostHog开源Grad：用你自己的生产数据，训一个只干一件事的小模型",
+          "title_en": "PostHog open-sources Grad: train a small model on your own production traces",
+          "author": "PostHog（Gradiated）",
+          "author_en": "PostHog (Gradiated)",
+          "summary": "PostHog做了个叫Grad的开源训练工具，想法是：与其每次都调用前沿大模型，不如用自己产品里真实发生过的决策记录，训一个只做一件事的小模型，精度可能更高，成本肯定更低。第一个发布的模型叫linden-1，是个开放权重的「决策模型」，专门干工单分类这类打分、选择题，输出选项、概率或者分数。路线图上还有模型路由、代码审查、浏览器自动化、测试筛选、上下文压缩、diff合并这几个方向，目前在做或排期中。推理接口跟OpenAI、Anthropic SDK兼容，把base_url换成api.gradiated.com就行，权重和数据都留在自己这边，请求失败会自动回落到你原来用的那个供应商。",
+          "summary_en": "PostHog built an open-source post-training toolkit called Grad, on the idea that a small model trained on your own product's real past decisions can beat always calling a frontier model, both on accuracy (it's seen your actual data) and on cost. Its first released model, linden-1, is an open-weight \"decision model\" built for scoring/choice tasks like ticket triage, returning choices, probabilities or scores. Its roadmap also lists a model router, code review, browser automation, test selection, context compaction and diff merging, each in progress or queued. Inference is OpenAI/Anthropic SDK-compatible, swap the base URL to api.gradiated.com, weights and data stay in your own storage, and a failed request falls back to whichever provider you were already using.",
+          "why": "这是「别总调前沿模型」这个applied AI工程思路里，少见的一个开箱即用、还开源权重的落地版本。今晚的「今日上手」就是去注册试一把，看linden-1这类小模型在分类打分任务上，跟平时用的前沿模型差多少、便宜多少。",
+          "why_en": "This is a rare, ready-to-use, open-weight version of the \"stop always calling the frontier model\" applied-AI pattern. Tonight's hands-on pick is signing up and testing it directly, comparing linden-1 against whatever frontier model gets used normally on a scoring/classification task, for both accuracy and cost.",
+          "url": "https://gradiated.com"
+        },
+        {
+          "title": "国会提案：下载「外国相关」AI模型，先交身份信息",
+          "title_en": "A House bill would require ID checks before downloading some AI models",
+          "author": "OSAI Defense（开源模型倡导组织）",
+          "author_en": "OSAI Defense (open-model advocacy group)",
+          "summary": "12月9日，众议员Josh Gottheimer和John Moolenaar向众议院能源和商业委员会提交了H.R. 11301号法案（TRACE Act）。法案要求托管「外国相关实体」AI模型的网站，在用户下载前先收集姓名、国籍、单位、验证过的邮箱和电话；单独上传模型的人还得交政府身份证件。只要模型是从被列入名单的模型微调、合并或量化而来，也算在内；商务部可以随时调整模型的规模门槛，或者把新模型加进名单。开源模型倡导组织OSAI Defense反对这版法案，认为它可能把美国开发者自己做的衍生版本也扫进去，小型托管方和大平台承担的合规负担一样重。",
+          "summary_en": "On December 9, Reps. Josh Gottheimer and John Moolenaar introduced H.R. 11301, the TRACE Act, in the House Energy and Commerce Committee. It would require sites hosting AI models tied to a \"foreign entity of concern\" to collect a name, country, affiliation, verified email and phone number before a download, with anyone uploading a model required to provide a government ID. The requirement also covers anything fine-tuned, merged or quantized from a listed model, and Commerce could adjust the size threshold or add new models to the list at any time. Open-model advocacy group OSAI Defense opposes the bill as written, arguing it could sweep in American developers' own derivative versions and puts the same compliance burden on small hosts as on large platforms.",
+          "why": "这跟12月11日报过的另一件事方向很像，但不是同一件事：那次是Anthropic在推「下载实名制」这类提案，这次是真的有一份具体法案进了委员会，管的是「外国相关」模型这个更窄的口子。开源模型下载要不要实名，正在从倡导变成正式立法议程。",
+          "why_en": "This runs in a similar direction to what this digest covered on December 11, but it isn't the same thing: that one was Anthropic pushing for download-registration-style proposals, this is an actual bill that has reached committee, aimed at the narrower category of \"foreign entity of concern\" models. Identity verification for open-model downloads is moving from advocacy into an actual legislative track.",
+          "url": "https://osaidefense.org/campaigns/stop-the-trace-act/"
+        }
+      ]
+    },
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "两条都是关于「agent多了以后，管道怎么搭」：一条是一家公司全员共用一座agent工厂之后冒出来的新麻烦，一条是拆开编程agent和服务器之间到底传了什么。都不是讲模型又聪明了一档，是讲agent这套系统本身怎么运转。",
+      "why_en": "Both items are about plumbing once there's more than one agent: one on the new failure modes that show up once a whole company shares one agent factory, one dissecting what actually moves between a coding agent and the server. Neither is about the model getting smarter, both are about how the system around it actually runs.",
+      "items": [
+        {
+          "title": "不是一人配几个agent，是全公司挤在一条主分支上",
+          "title_en": "Not one person with a few agents, a whole company on one branch",
+          "author": "AI Engineer · Patrick Debois（Tessl）",
+          "author_en": "AI Engineer · Patrick Debois (Tessl)",
+          "summary": "DevOps运动发起人之一、现在在Tessl做FDE的Patrick Debois讲「多人agent工厂」：大多数人说的「agent工厂」还是一个人配几个agent的单人模式，真正难的是销售、市场、工程都往同一个看板提工单，所有agent抢着往同一条主分支合并。打开工厂后冒出的新麻烦：agent之间抢同一个文件或函数，引发「地盘战」；CI变成新瓶颈，大家排队等彼此先合并，算力账单跟着涨；多出一种新工单类型叫「agent事故」；工厂本身也要维护，他们团队一度有五张工单是在修工厂自己。他举了个真实例子：一个agent把计价函数从美元改成美分，测试全过；同时另一个agent在用同一函数做发票页面，发票金额也跟着跳成美分，两个PR各自测试都通过，合在一起才出错。现在有团队用「投机合并队列」，提前把待合并的几个PR组合起来跑一遍测试。他给的建议是按风险分层放权：改文档可以让agent直接上生产，碰认证系统不行，完全自动化上生产对大多数公司等于找死。他还提到一个新岗位叫「工厂工程师」，专门维护公司内部的agent工厂，类似平台团队，只是服务对象换成了写代码的agent。",
+          "summary_en": "Patrick Debois, a DevOps-movement co-founder now working as an FDE at Tessl, spoke on \"multiplayer software factories.\" Most people's version of an agent factory is still solo, one person with a few agents; the hard version is a whole company, sales, marketing, engineering, all filing into the same board, with every agent trying to land on the same main branch. New failure modes show up once that's turned on: agents fighting over the same file or function (\"turf wars\"), CI becoming the bottleneck as everyone waits to rebase past each other (and the compute bill climbing with it), a new ticket type called \"agent incidents,\" and the factory itself needing upkeep, his team once had five open tickets just fixing the factory. His real example: one agent changed a billing function from dollars to cents and passed its own tests; another agent building an invoice page off the same function inherited the bug and also showed amounts in cents, and both PRs passed individually before breaking once merged together. Some teams now run \"speculative merge queues\" that test combinations of pending PRs ahead of time. His advice: tier autonomy by risk, let agents push documentation changes straight to production, never touch auth that way, and treat a fully-automated \"dark factory\" as close to business suicide for most companies. He also named an emerging role, \"factory engineer,\" someone who maintains a company's internal agent factory the way a platform team maintains cloud infrastructure, just for agents instead of people.",
+          "why": "Zen自己同时跑多个worktree和并行subagent写代码，Debois讲的「地盘战」「合并成本暴涨」「测试都过但intent冲突」基本是把已经踩过的坑系统地讲了一遍，风险分层放权和投机合并队列这两条可以直接搬来用。详见今日行动第一条。",
+          "why_en": "Zen already runs multiple worktrees and parallel subagents on his own repos; the failure modes named here (turf wars, merge-cost blowups, tests-pass-but-intent-breaks) read like a systematic version of problems he's likely already hit, and tiered-risk autonomy plus speculative merge queues are both directly portable. See action 1.",
+          "url": "https://www.youtube.com/watch?v=jff02Et8VvA"
+        },
+        {
+          "title": "你的编程agent和服务器之间，到底在传什么",
+          "title_en": "What actually moves between your coding agent and the server",
+          "author": "AI Engineer · Francisco Javier Arceo（Baseten）",
+          "author_en": "AI Engineer · Francisco Javier Arceo (Baseten)",
+          "summary": "Baseten的Francisco Arceo拆解Codex、Claude Code这类客户端和OpenAI、Anthropic服务器之间真正传的东西。OpenAI的responses API是有状态的：每轮只传增量，不用把整段历史重发一遍，这是Codex会话感觉快的原因之一；Anthropic上周刚发的「messages threads」用的是同一个思路。服务器侧还藏着对话分支、服务器端自动压缩上下文（以前这活在客户端做，挪到服务器端是因为这样模型可以直接针对压缩策略做强化学习）、内置文件检索（自带分块、向量化、混合检索，不用自己写RAG管线）、还有shell工具和skills容器。他现场把自己维护的开源项目Agentic API接到本地VLM推理引擎，用Codex和Claude Code各跑一遍同一个修bug的例子，全程在自己家的DGX Spark上跑，没碰任何商业API。他最后提到OpenAI最近花了大约一千万美元，跑了几千个agent去解Navier-Stokes方程的候选解，「agent蜂群」会是下一步，开源社区得跟上服务器端的agent研究，不然只能一直追前沿实验室发布的东西。",
+          "summary_en": "Baseten's Francisco Arceo demystified what actually moves between a coding harness (Codex, Claude Code) and the lab's server. OpenAI's responses API is stateful, each turn sends only the marginal payload instead of resending the full history, part of why Codex sessions feel fast; Anthropic's new \"messages threads\" feature, announced last week, uses the same idea. The server side hides more: conversation branching, server-side auto-compaction of context (moved off the client because labs can now directly RL the compaction policy itself), built-in file search and RAG with chunking, embedding and hybrid retrieval already handled, plus shell tools and skills containers. He demoed his own open-source project, Agentic API, wired to a local VLM inference engine, running the same bug-fix example through both Codex and Claude Code entirely on his home DGX Spark, with no commercial API involved. He closed on OpenAI reportedly spending about $10M running thousands of agents to find a candidate solution to the Navier-Stokes equations, calling \"agent swarms\" the next frontier that open source needs its own server-side research to keep up with, rather than always chasing what the labs publish.",
+          "why": "讲的是大多数人用Codex、Claude Code时完全看不到的那层黑箱：上下文怎么压缩、怎么只传增量、RAG怎么内置。搞清楚这层，有助于判断为什么同样的agent换个harness速度和成本差这么多，对选型或者自己搭agent工具有参考价值。",
+          "why_en": "Covers the layer most Codex/Claude Code users never see: how context gets compacted, why only the marginal payload gets sent, how RAG ends up built in. Understanding this layer helps explain why the same agent feels faster or cheaper under a different harness, useful if Zen ever evaluates or builds his own agent tooling.",
+          "url": "https://www.youtube.com/watch?v=8qaJcrhTraA"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今天几条放一起，说的都不是模型又聪明了一档，是agent外面包的那层管道。Skydive比的是谁家实时视频流传得快，Arceo讲的是客户端和服务器之间到底传什么、谁来压缩上下文。Antigravity那个bug提醒：模型再聪明，包进一个写日志方式错了的壳子，照样能把一块SSD写穿。Debois说的是agent多了之后，谁来管地盘、管合并顺序。Gradiated干脆绕开前沿模型，直接拿自己的数据训一个小模型。这几件事叠在一起，决定一个agent好不好用的，正在从「模型聪明不聪明」挪到「外面这层管道工程扎不扎实」。",
+  "meta_read_en": "Tonight's items aren't about the model getting smarter, they're about the plumbing wrapped around it. Skydive is a contest over who streams real-time video fastest; Arceo's talk is about what actually moves between client and server, and who compacts the context. The Antigravity bug is a reminder that no matter how smart the model is, wrap it in a harness with a broken logging routine and it can still write through an SSD. Debois's talk is about who manages turf and merge order once there's more than one agent. Gradiated just skips the frontier model altogether and trains a small one on your own data. Put together, what decides whether an agent is actually good is shifting from how smart the model is to how solid the plumbing around it is.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "language": "TypeScript",
+      "stars": 104403,
+      "stars_today": 1514
+    },
+    {
+      "rank": 2,
+      "name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 40367,
+      "stars_today": 1527
+    },
+    {
+      "rank": 3,
+      "name": "abhinavxd/libredesk",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "description": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
+      "language": "Go",
+      "stars": 4994,
+      "stars_today": 768
+    },
+    {
+      "rank": 4,
+      "name": "horizon-rust/horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "description": "Minecraft 26.3 rewritten in Rust.",
+      "language": "Rust",
+      "stars": 12968,
+      "stars_today": 85
+    },
+    {
+      "rank": 5,
+      "name": "openai/skills",
+      "url": "https://github.com/openai/skills",
+      "description": "Skills Catalog for Codex",
+      "language": "Python",
+      "stars": 29891,
+      "stars_today": 95
+    },
+    {
+      "rank": 6,
+      "name": "Alishahryar1/free-claude-code",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "description": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
+      "language": "Python",
+      "stars": 80051,
+      "stars_today": 496
+    },
+    {
+      "rank": 7,
+      "name": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+      "language": "Rust",
+      "stars": 40783,
+      "stars_today": 547
+    },
+    {
+      "rank": 8,
+      "name": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "language": "TypeScript",
+      "stars": 54102,
+      "stars_today": 673
+    },
+    {
+      "rank": 9,
+      "name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "language": "Python",
+      "stars": 272332,
+      "stars_today": 671
+    },
+    {
+      "rank": 10,
+      "name": "qbittorrent/qBittorrent",
+      "url": "https://github.com/qbittorrent/qBittorrent",
+      "description": "qBittorrent BitTorrent client",
+      "language": "C++",
+      "stars": 42623,
+      "stars_today": 45
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【已实施】GitHub热榜脚本的「成人内容条目」问题昨晚（12-13）第一次当一次性编辑判断处理，今晚（12-14）原始抓取里又出现了一条同类条目。两次之内就复现，按「量化触发点」原则把它改成脚本里的真实过滤：bin/fetch-github-trending.mjs新增一个关键词正则，在截到前10之前就把命中的条目剔掉，剩下的名次自动补位，不再是「少一条」。",
+      "【已实施】daily-digest技能SKILL.md里那条「可核查说法」检查链（CVE/版本号→CLI/功能说法→市场插件绕过→恶意模型文件）今晚加了第5环：一个开源harness工具自己报出来、还没修的bug。今晚遇到Google Antigravity CLI的日志写放大bug时，直接查了这台机器装的agy版本（1.2.1，比报告里出问题的版本都老）和实际占用（~/.gemini/antigravity-cli/brain只有2.9MB），确认没中招，写进条目的why里，而不是留一句「你自己查查」当行动项。",
+      "【已验证】Skydive这条按「发布说法三问」核对了一遍：谁今天能用（Mac上的Pro部分地区除外+Business Premium，不是所有人）、算不算新收费（不额外收钱，走原有订阅额度）、数字谁测的（17倍、26倍、OSWorld全是OpenAI自己的测试），三问都答在了why里，而不是把官方通稿的数字直接当结论。"
+    ],
+    "learned_en": [
+      "[Done] The GitHub-trending adult-content entry, handled as a one-off editorial call last night (12-13), recurred within two runs (tonight, 12-14). Per the \"quantify the trigger\" principle, that's enough to convert it into a real script filter: bin/fetch-github-trending.mjs now drops any entry matching an adult-content keyword regex before the top-10 cut, so the next-ranked repo backfills automatically instead of the list just coming up short.",
+      "[Done] daily-digest's SKILL.md checkable-claim chain (CVE/version → CLI/feature claim → marketplace-skill bypass → malicious model file) gained a 5th link tonight: an unfixed bug self-reported against an open-source harness tool. Hit this directly with Google's Antigravity CLI log-write-amplification bug tonight, checked this machine's installed agy version (1.2.1, older than every affected build in the report) and actual exposure (~/.gemini/antigravity-cli/brain at 2.9MB), confirmed no exposure, and wrote the verdict into the item's `why` instead of leaving \"go check yourself\" as a generic action.",
+      "[Verified] Ran the Skydive item through the launch-claim three questions: who can use it today (Mac-only Pro minus a few regions, plus Business Premium, not everyone), is it a new charge (no, it draws from the existing subscription quota), who measured the numbers (the 17x, 26x and OSWorld figures are all OpenAI's own testing). All three answered in `why` instead of repeating the vendor's press numbers as settled fact."
+    ],
+    "new_capabilities": [
+      "【已实施】GitHub热榜脚本自带成人内容过滤：bin/fetch-github-trending.mjs里的ADULT_CONTENT_RE正则会在抓取阶段就把命中仓库名或描述的条目剔除，再补齐到10条，不用每次手动检查、手动删。"
+    ],
+    "new_capabilities_en": [
+      "[Done] The GitHub-trending script now filters adult content on its own: bin/fetch-github-trending.mjs's ADULT_CONTENT_RE regex drops any repo whose name or description matches at fetch time, backfilling to 10 entries automatically, no manual per-run check needed."
+    ]
+  },
+  "partial": false
+}
