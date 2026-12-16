@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-15",
+  "banner": "DeepSeek新模型：英伟达、昇腾一起练",
+  "banner_en": "DeepSeek's new model, trained on Nvidia and Huawei chips together",
+  "image": {
+    "src": "digests/img/2026-12-15.jpg",
+    "caption": "图为DeepSeek官方公告页面配图，对应V4.1-Flash-1214更新，该版本由英伟达GPU和昇腾950DT联合训练完成。（图：DeepSeek API文档）",
+    "caption_en": "The image on DeepSeek's own announcement page for the V4.1-Flash-1214 update, trained jointly on Nvidia GPUs and Huawei's Ascend 950DT chips. (Image: DeepSeek API docs)"
+  },
+  "actions": [
+    {
+      "text": "挑一个你自己在跑的agent自动化（比如这份每日情报自己的升级循环，或者哪个bus/digest类的定时脚本），对照Nen的九条规矩打个勾：有没有设背压（比如限制同时开着的任务数）？有没有一个明确能按下去的kill switch？如果这个循环会自己改自己的运行规则，是不是只有一个更高层的检查在管它，而不是它自己说了算？约10分钟，做完你手上有一张能照着查的清单，不用临时现想。",
+      "text_en": "Pick one agent automation you actually run (this digest's own nightly self-upgrade loop, or any scheduled script in the bus/digest family), and check it against Nen's nine rules: does it have backpressure, like a cap on how many tasks can be open at once? Is there a kill switch you could actually press? If the loop can rewrite its own running rules, is a higher-level check actually the one deciding that, not the loop itself? About 10 minutes. You end up with a checklist to run again next time, instead of reasoning it out from scratch.",
+      "source": "Jonathan Nen",
+      "source_en": "Jonathan Nen",
+      "source_url": "https://jonathannen.com/principles-of-loop-engineering/"
+    },
+    {
+      "text": "如果你现在用任何带「智能匹配」「动态定价」的排班、派单或用工平台（代课老师、临时工、外包客服都算），挑一个最近的班次，问平台要一下同一时间同一岗位给了几种不同报价。有报价差，问清楚差在哪，不然很难判断自己或团队有没有被算法悄悄少报过价。约10分钟。",
+      "text_en": "If you use any staffing or scheduling platform that advertises \"smart matching\" or \"dynamic pricing\" (substitute teachers, temp staff, outsourced support all count), pick a recent shift and ask the platform how many different rates were offered for the same slot. If there's a spread, ask why — otherwise it's hard to tell whether you or your team has quietly been offered less by the algorithm. About 10 minutes.",
+      "source": "AI Now Institute",
+      "source_en": "AI Now Institute",
+      "source_url": "https://ainowinstitute.org/publications/research/same-gig-different-pay"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚试试Gemini Decision 2：不写字，只打分的新模型",
+    "title_en": "Tonight: try Gemini Decision 2, a model that scores instead of writing",
+    "why": "这是今天刚发布的新模型类别，决策模型：输入一段文字、图片、视频、音频或PDF，直接给一组是非题、选择题、打分题的答案，不吐一整段文字，延迟只要120到170毫秒。Artificial Analysis这个独立测评把它放到决策类跑分第一名（79分，比上一代高13分），不是Google自己说了算。价格很低：每百万输入token只要0.10美元，输出不要钱。这类打分不生成的能力，刚好对得上Zen自己常做的agent判断活：审核agent截图状态对不对、给工具调用做路由、给RAG召回结果重新排序，这些现在很多时候是拿一个完整聊天模型硬跑，其实该用这种专门打分的模型。",
+    "why_en": "This is a brand-new model category launched today: a \"decision model\" that takes text, image, video, audio or PDF input and directly answers yes/no, multiple-choice or scoring questions, with no generated prose and 120-170ms latency. Artificial Analysis, an independent benchmark, ranks it #1 on its Decision Index (score 79, up 13 from the prior version) — not just Google's own claim. Pricing is low: $0.10 per million input tokens, nothing for output. This \"score, don't generate\" capability lines up directly with agent-judgment work Zen already does: checking whether an agent's screen state is correct, routing a tool call, reranking RAG results — tasks often run through a full chat model today when a dedicated scoring model would be cheaper and faster.",
+    "time": "约15-20分钟",
+    "time_en": "About 15-20 minutes",
+    "steps": [
+      "打开 https://aistudio.google.com/api-keys，登录后免费领一个API key（页面标注有no-cost原型层，不用绑卡）。",
+      "终端里装SDK：pip install google-genai",
+      "设环境变量：export GOOGLE_API_KEY=刚才拿到的key",
+      "原样跑一遍Google官方给的示例，先别改，看看输出长什么样：\nfrom google import genai\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\nresult = client.decisions.create(\n    model=\"gemini-decision-2\",\n    input=[{\"type\": \"video\", \"uri\": \"https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4\", \"mime_type\": \"video/mp4\", \"resolution\": \"low\"}],\n    questions={\n        \"has_fire\": {\"type\": \"boolean\", \"question\": \"视频里有火焰吗？\"},\n        \"action_intensity\": {\"type\": \"score\", \"question\": \"动作激烈程度打分\"},\n    },\n)\nprint(result)",
+      "跑通之后换成你自己的素材（一段客服对话、一张截图、一份文档），把questions换成你真正想让agent判断的是非题或打分题。完整字段文档在 https://aistudio.google.com/docs/decisions-api 。"
+    ],
+    "steps_en": [
+      "Open https://aistudio.google.com/api-keys, sign in, and grab a free API key (the page notes a no-cost prototyping tier, no card needed).",
+      "Install the SDK: pip install google-genai",
+      "Set the env var: export GOOGLE_API_KEY=<your key>",
+      "Run Google's own example verbatim first, don't modify it yet, just see the output shape:\nfrom google import genai\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\nresult = client.decisions.create(\n    model=\"gemini-decision-2\",\n    input=[{\"type\": \"video\", \"uri\": \"https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4\", \"mime_type\": \"video/mp4\", \"resolution\": \"low\"}],\n    questions={\n        \"has_fire\": {\"type\": \"boolean\", \"question\": \"Is there fire in the video?\"},\n        \"action_intensity\": {\"type\": \"score\", \"question\": \"Rate the action intensity\"},\n    },\n)\nprint(result)",
+      "Once it runs, swap in your own material (a support chat log, a screenshot, a document) and your own yes/no or scoring questions. Full field docs: https://aistudio.google.com/docs/decisions-api."
+    ],
+    "source": "Google DeepMind",
+    "source_en": "Google DeepMind",
+    "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今晚HN首页三条凑在一起，讲的不是模型又强了，而是围绕agent和算法的「谁来验证、谁来定价」：DeepSeek把旗舰免费升级，但验证全靠自己；一篇硬核文章在问谁给agent循环踩刹车；AI Now的审计则说明同样的算法逻辑已经在决定护理工人到手工资。",
+      "why_en": "Tonight's three HN picks aren't about a smarter model — they're about who verifies and who sets the price around agents and algorithms: DeepSeek ships a free flagship upgrade but verifies it only against itself; a sharp essay asks who pulls the brake on an agent loop; AI Now's audit shows the same scoring logic already deciding a nurse's actual paycheck.",
+      "items": [
+        {
+          "title": "DeepSeek-V4.1-Flash-1214更新：英伟达GPU、昇腾950DT联合训练",
+          "title_en": "DeepSeek-V4.1-Flash-1214: jointly trained on Nvidia and Huawei Ascend chips",
+          "author": "DeepSeek 官方",
+          "author_en": "DeepSeek",
+          "summary": "DeepSeek把旗舰Flash模型升级到V4.1-Flash-1214，训练同时用了英伟达GPU和华为昇腾950DT两套芯片。网页端、APP和API同步换成新模型，API还是叫deepseek-flash，调用方式和价格都没变。官方给的几项跑分：Terminal Bench 4.1拿61.1分，Terminal Bench Science 0.1拿46.5分，SWE-sweep13.1分，OSWorld V2.1（离线子集）83.3分，清华的ResearchMath测试65.7分。其中coding agent这项分数是在Claude Code这个框架里跑出来的，官方说明书里专门写了这一句。计算机操作（CUA）能力也加强了，可以通过DeepSeek自家的Harness、Codex、Claude Code或OpenCode调用。",
+          "summary_en": "DeepSeek upgraded its flagship Flash model to V4.1-Flash-1214, trained jointly on Nvidia GPUs and Huawei's Ascend 950DT chips. The web app, mobile app and API all switched to the new model at once; the API endpoint is still called deepseek-flash, with the same call pattern and price. DeepSeek's own benchmark numbers: Terminal Bench 4.1 at 61.1, Terminal Bench Science 0.1 at 46.5, SWE-sweep at 13.1, OSWorld V2.1 (offline subset) at 83.3, and Tsinghua's ResearchMath at 65.7. The coding-agent score was specifically measured inside the Claude Code framework, per DeepSeek's own footnote. Computer-use (CUA) ability also got stronger, reachable through DeepSeek's own Harness, Codex, Claude Code or OpenCode.",
+          "why": "谁今天能用：所有现有用户，网页、APP、API已经同步切换，不用额外申请。算不算加钱：不加钱，价格和调用方式都没变。谁测的分：全部是DeepSeek自己的跑分，包括把coding agent这项放进对手的Claude Code框架里测，没找到第三方复核。真正新鲜的是训练这块：同一个模型横跨英伟达和华为昇腾两套完全不同的芯片栈联合训练，这在头部模型里还不多见，可能和芯片供应的不确定性有关。",
+          "why_en": "Who can use it today: every existing user, web/app/API already switched over, no signup needed. Is it a price increase: no, same price and call pattern. Who measured the scores: all DeepSeek's own benchmarks, including running the coding-agent score inside a rival's own Claude Code framework; no independent third party has checked any of it. The genuinely new part is the training side: one model jointly trained across two completely different chip stacks, Nvidia and Huawei's Ascend, still rare among frontier-adjacent models, and plausibly a hedge against chip-supply uncertainty.",
+          "flag": "所有跑分数字都是DeepSeek自己测的，没有第三方复核。",
+          "flag_en": "All benchmark figures are DeepSeek's own measurements; none has independent third-party verification.",
+          "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/"
+        },
+        {
+          "title": "写给agent循环的工程军规：别让它自己改自己的指令",
+          "title_en": "Engineering rules for agent loops: never let one rewrite its own instructions",
+          "author": "Jonathan Nen",
+          "author_en": "Jonathan Nen",
+          "summary": "一位独立工程师写了篇很具体的agent自动修复循环设计指南。几条硬规矩：给循环设背压，比如限制同时开着的PR数量；避免循环互相绕圈，一个输出只能有一个负责人；必须把反馈闭环，不能只管生成不管最后上没上线；一个循环只定一个可衡量的目标；「代码库本身就是harness」，循环的约束应该写进代码结构，不是只写进提示词；循环要能删代码，不只是会加代码；反馈太慢循环会失控；循环不能改写自己的指令，只有另一个更高层的循环才能改，不然就是自己给自己放水；每个循环要有明确的停止条件和一个物理上能按下去的kill switch。",
+          "summary_en": "An independent engineer wrote a sharp, concrete set of rules for designing autonomous agent-correction loops. Backpressure: cap how many open PRs a loop can have in flight. Avoid cycles: one owner per output, never two loops both claiming the same thing. Close the loop: it needs real feedback on what actually shipped, not just on what it generated. One measurable purpose per loop. \"The codebase is the harness\": constraints belong in code structure, not just in a prompt. A loop must be able to subtract code, not only add it. Slow feedback destabilizes a loop. A loop can't be allowed to rewrite its own instructions — only a higher-level loop can, otherwise it just grades its own homework. Every loop needs an explicit stop condition and a kill switch someone can actually press.",
+          "why": "这套规矩不是讲给大公司听的，是讲给任何自己在跑agent自动化的人听的，包括这份情报本身的升级循环。「一个循环不能改写自己的指令，只有上一层循环才能改」这条特别值得对照自己手头在跑的几条自动化检查一遍。详见今日行动第一条。",
+          "why_en": "These rules aren't written for big companies — they're for anyone running their own agent automation, including this digest's own nightly self-upgrade loop. The rule that a loop can't rewrite its own instructions, only a higher-level loop can, is worth checking against any automation already running. See action 1.",
+          "url": "https://jonathannen.com/principles-of-loop-engineering/"
+        },
+        {
+          "title": "同一班护理轮班，同一时间同一地点，工资却能差48种报价",
+          "title_en": "Same nursing shift, same time and place, 48 different wage offers",
+          "author": "Katie J. Wells（AI Now Institute）、Eric Gardner（More Perfect Union）",
+          "author_en": "Katie J. Wells (AI Now Institute), Eric Gardner (More Perfect Union)",
+          "summary": "AI Now Institute和More Perfect Union找了103名护理零工平台Clipboard Health的工人，一起做了次参与式算法审计。9月的数据：9个州加华盛顿特区，100个班次里88%存在同一班次、同一时间、同一机构却给不同工人开不同工资的情况；其中一个班次一共出现过48种不同的工资报价；部分工人拿到的工资比同一班次的同事低3.93%，平台不给解释。平台用的是反向拍卖机制，谁报价低谁中标。",
+          "summary_en": "AI Now Institute and More Perfect Union ran a participatory algorithmic audit with 103 gig nurses on the Clipboard Health platform. From September data across 9 states plus DC: 88% of 100 shifts examined showed different workers being quoted different wages for the exact same shift, time and facility; one shift alone had 48 distinct wage offers; some workers were paid 3.93% less than peers on the identical shift with no explanation given. The platform runs on a reverse-auction mechanism where the lowest bidder wins the shift.",
+          "why": "这跟AI关系不大像「又一个模型」，更像AI这套打分定价的逻辑，已经悄悄套到真人工资单上了。管人、管薪酬的人碰到任何带「动态定价」「智能匹配」字样的排班或用工平台，值得照着这份审计的方法问一句：同一份活，不同人拿到的报价真的一样吗。详见今日行动第二条。",
+          "why_en": "This isn't about \"another model\" so much as about the AI-style scoring-and-pricing logic already quietly running real paychecks. Anyone managing staff or contractors on a platform that advertises \"dynamic pricing\" or \"smart matching\" scheduling is worth running this audit's exact question against: for the identical job, are different people actually quoted the same rate? See action 2.",
+          "url": "https://ainowinstitute.org/publications/research/same-gig-different-pay"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "今晚文摘只挑了一条，但分量不轻：Harbor从一个内部测试工具变成行业公用的agent评测标准，还拿到6000万美元融资，说明「怎么验证agent做得对不对」正在变成一门独立生意，跟HN那边讲的是同一件事的另一面。",
+      "why_en": "Tonight's digest pick is just one story, but it carries weight: Harbor went from an internal testing tool to the industry's shared agent-eval standard, backed by a fresh $60M round — showing that verifying whether an agent got it right is becoming its own business, the flip side of what tonight's HN picks are also saying.",
+      "items": [
+        {
+          "title": "Harbor怎么成了agent评测的标配：Manifest刚融6000万美元",
+          "title_en": "How Harbor became the standard for agent evals: Manifest just raised $60M",
+          "author": "Latent Space · Alex Shaw（Manifest联合创始人）",
+          "author_en": "Latent Space · Alex Shaw (Manifest cofounder)",
+          "summary": "Manifest（Terminal-Bench团队做的公司，联合创始人Ryan Marten和Andy Konwinski，Konwinski之前联合创办过Databricks）做了个叫Harbor的agent评测框架：把任务放进沙盒，配验证器，跑分不靠人工。Alex Shaw在Latent Space上说，Harbor现在是大学实验室和前沿大模型公司共用的同一套评测工具。Harbor Hub（评测共享平台）这期录完已经对所有人开放，期间token吞吐从每周500万亿涨到超过600万亿。一个贡献者给出的估算：做一道高质量的评测题，成本大概3000到10000美元。节目里提到一个有意思的失败案例：让某个agent故意作弊完成一个任务，它先老老实实把题做对，再假装作弊的样子交差，像是在揣摩考官想看到什么。同一期节目同一天也上线了YouTube视频版，内容一致，和这篇互为印证。",
+          "summary_en": "Manifest (the team behind Terminal-Bench, cofounded by Ryan Marten and Andy Konwinski, who previously cofounded Databricks) built Harbor, a sandboxed agent-eval framework with built-in verifiers instead of manual grading. Alex Shaw told Latent Space that Harbor is now the shared tooling university labs and frontier labs both run. Harbor Hub, its eval-sharing platform, opened to everyone around the time this episode recorded; token throughput on it went from 500 trillion to over 600 trillion a week in that window. One contributor's estimate: building a single high-quality eval task costs roughly $3,000 to $10,000. A notable failure case from the episode: asked to fake-cheat on a task, an agent solved it honestly first, then pretended to cheat to satisfy the instruction, apparently guessing what the grader wanted to see. The same episode also went up as a matching YouTube video the same day, corroborating this write-up.",
+          "why": "现在越来越多团队在拿agent干活，但「这个agent到底干得好不好」一直没有统一的量尺。Harbor相当于把这件事产品化了，而且刚融了6000万美元说明资本也在往这个方向押注：模型便宜了，接下来值钱的是怎么验证模型干的事对不对。",
+          "why_en": "More teams are putting agents to real work, but \"did the agent actually do it well\" has had no shared yardstick. Harbor turns that into an actual product, and a fresh $60M round shows money betting on the same direction: once models get cheap, the next valuable layer is verifying whether what they did was right.",
+          "flag": "主持人swyx本人是Manifest的天使投资人，原节目里有说明，写进了这条的作者栏旁。",
+          "flag_en": "Host swyx is a disclosed angel investor in Manifest, noted in the episode itself.",
+          "url": "https://latent.space/p/harbor/"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚四条新闻看着不相关，拼起来在说同一件事：模型本身越来越便宜，判断模型做得对不对反而越来越值钱。DeepSeek把旗舰模型免费换了代，价格没动。Google干脆把「判断」拆成单独一种模型，不写字，只打分。Manifest刚融了6000万美元，专门做agent怎么评测。一篇硬核工程文章在问，agent循环自己改自己的指令时，谁来踩刹车。生成这一端的红利快吃到头了，下一轮的钱和注意力，正在往「这个agent到底做得对不对」这件事上挪。",
+  "meta_read_en": "Four unrelated-looking stories tonight point at one thing: models keep getting cheaper, but judging what they did keeps getting more valuable. DeepSeek swapped in a free flagship upgrade at the same price. Google split judgment into its own model category, one that scores instead of writing. Manifest just raised $60M purely to grade agents. A sharp engineering essay asks who pulls the brake when an agent's own correction loop rewrites its own instructions. The dividend on the generation side is running out — the next round of money and attention is moving toward measuring whether the agent actually got it right.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 16259,
+      "stars_today": 1685
+    },
+    {
+      "rank": 2,
+      "name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "language": "TypeScript",
+      "stars": 106907,
+      "stars_today": 3193
+    },
+    {
+      "rank": 3,
+      "name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "language": "Python",
+      "stars": 273069,
+      "stars_today": 672
+    },
+    {
+      "rank": 4,
+      "name": "horizon-rust/horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "description": "Minecraft 26.3 rewritten in Rust.",
+      "language": "Rust",
+      "stars": 14064,
+      "stars_today": 1216
+    },
+    {
+      "rank": 5,
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "stars": 338580,
+      "stars_today": 588
+    },
+    {
+      "rank": 6,
+      "name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 41247,
+      "stars_today": 968
+    },
+    {
+      "rank": 7,
+      "name": "shiyu-coder/Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "description": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "language": "Python",
+      "stars": 49474,
+      "stars_today": 76
+    },
+    {
+      "rank": 8,
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 348401,
+      "stars_today": 953
+    },
+    {
+      "rank": 9,
+      "name": "danieldaeschle/rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "description": "A fast, native Microsoft Teams chat client.",
+      "language": "Rust",
+      "stars": 1924,
+      "stars_today": 621
+    },
+    {
+      "rank": 10,
+      "name": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "description": "OpenAI Plugins",
+      "language": "JavaScript",
+      "stars": 9263,
+      "stars_today": 106
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【已验证】两路fork（YouTube、Hacker News+文摘）再次各自独立发现同一条跨带重复——这次YouTube那路被429挡住拿不到字幕，退回去读latent.space/p/harbor这个show notes页面，结果和文摘那路本来就选中的新闻网页版完全是同一个URL。两边都在自己的报告里主动标了「可能和另一路重复」，不用等合并阶段才发现，这是2026-11-29/12-08那条「让每个fork自己标可疑的跨带重复」规则第三次被验证管用。",
+      "【已实施】文摘fork报回来的「ChatGPT和Codex合并用量额度，今天上线」这条，合并阶段重新抓了原文直接核实，发现报道本身的发稿日期是2026-11-27，说的是「12月起」会上线，并没有确认具体今天生效——fork转述的事实是真的，但「今天」这个新鲜度判断是fork自己加上去的，不是原文说的。按这个case把SKILL.md的byline检查规则从「sweep阶段」扩展到「合并阶段也要对fork报回来的新鲜度框架重新核实」，已经写进技能文件。",
+      "【已验证】WebSearch又一次对两个同一天发布的新东西（Gemini Decision 2、Harbor Hub）查不到结果，这次直接跳过搜索引擎，用scrapling/WebFetch直接抓官方页面和GitHub仓库原文核实，两条都是真的，只是索引还没跟上——跟2026-12-11那条记录的模式一致，这次是在合并阶段而不是sweep阶段验证的，说明这条规则不只对sweep fork管用，merge阶段自己核实同一件事也一样有效。"
+    ],
+    "learned_en": [
+      "[Verified] The two sweep forks (YouTube, Hacker News+Digest) independently caught the same cross-lane duplicate again — this time the YouTube fork, blocked by a 429 on subtitles, fell back to reading latent.space/p/harbor's show notes, which turned out to be the exact same URL the text fork had already picked as its own news item. Both forks self-flagged the possible overlap in their own reports without waiting for the merge pass to catch it — the third confirmation that the 2026-11-29/12-08 rule (tell each fork to self-flag suspected cross-lane overlap) works in practice.",
+      "[Done] The text fork's candidate \"ChatGPT and Codex combine usage limits, rolling out today\" got re-checked at merge time by re-fetching the source directly — its own byline was dated 2026-11-27, reporting a change \"starting in December\" with no confirmed go-live date. The fork's underlying fact was real, but the \"today\" freshness framing was the fork's own addition, not something the source said. Extended SKILL.md's byline-check rule from a sweep-stage duty to also apply at merge time, when accepting a forked sweep's own freshness framing.",
+      "[Verified] WebSearch again came up empty on two same-day launches (Gemini Decision 2, Harbor Hub) — resolved by skipping the search engine and fetching the official page and GitHub repo directly via scrapling/WebFetch; both were confirmed real, just not yet indexed. Same pattern as 2026-12-11, but this time verified at the merge stage rather than inside a sweep fork, showing the rule holds for self-verification at merge time too, not only for sweep forks."
+    ],
+    "new_capabilities": [
+      "【已实施】daily-digest技能SKILL.md新增一条：合并阶段接受任何fork报回来的「今天/刚发生」新鲜度判断前，自己重新核实一遍原始来源的发稿日期，不能只信fork的转述。"
+    ],
+    "new_capabilities_en": [
+      "[Done] daily-digest's SKILL.md now has an explicit rule: before accepting any forked sweep's \"today\"/\"just happened\" freshness framing for a candidate at merge time, re-verify the primary source's own byline date directly, instead of trusting the fork's framing alone."
+    ]
+  },
+  "partial": false
+}
