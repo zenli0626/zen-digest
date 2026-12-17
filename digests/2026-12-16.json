@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-16",
+  "banner": "AI把解题练到极致，却跳过找问题",
+  "banner_en": "AI aces the answer, skips the question",
+  "image": {
+    "src": "digests/img/2026-12-16.jpg",
+    "caption": "fast.ai文章里的插图，页内图注为“Rearranging items for a still life”，放在1960年代Getzels和Csikszentmihalyi的静物写生实验一节，指学生反复换物件、换摆法、推倒重来的过程。（图：fast.ai / Rachel Thomas）",
+    "caption_en": "The figure from fast.ai's article, captioned \"Rearranging items for a still life\", in the section on Getzels and Csikszentmihalyi's 1960s still-life drawing study, referring to students repeatedly swapping objects and arrangements and starting over. (Image: fast.ai / Rachel Thomas)"
+  },
+  "actions": [
+    {
+      "text": "翻出你最近发出去的一封长邮件或文档，看里面有没有整段标注不明、自己也没通读过的AI生成内容；如果有，删到只剩你能当面说清的三条结论，标出哪几条是自己核过的。约10分钟。做完以后，对外发送的规矩改成“说不清就不发”，收件人不用再替你校对。今天Hacker News最高分帖骂的就是这个。",
+      "text_en": "Open the last long email or doc you sent and check whether it contains unlabeled AI-generated blocks you never read through; if so, cut it down to the three conclusions you can defend in person and mark which ones you verified yourself. About 10 minutes. Afterward your sending rule becomes \"if I can't say it myself, I don't send it,\" and the recipient no longer proofreads for you. Today's top Hacker News post was an expletive-laden rant about exactly this.",
+      "source": "pupppet · Hacker News",
+      "source_en": "pupppet · Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=50927814"
+    },
+    {
+      "text": "拿一张纸写下你负责的客户系统如果连续几周反复被打到必须滚动停机，客服、理赔或交付靠什么备用流程顶住，哪些费用要主动退、哪些过期服务要恢复；写完把缺的那一项标红。约15分钟。做完你有一页可以直接和运维、客服负责人对的连续性清单。Allstate这份公告给了一个现成的检查顺序：先保住客户服务，再谈系统恢复。",
+      "text_en": "On one page, write down how your customer-facing system would keep serving customers through weeks of repeated rolling outages: what backup process covers support, claims or delivery, which fees you would waive proactively and which expired services you would restore; mark the missing piece in red. About 15 minutes. You end up with a one-page continuity checklist you can walk through with ops and support leads. Allstate's notice offers a ready-made order to check against: protect the customer first, then talk about restoring systems.",
+      "source": "Allstate",
+      "source_en": "Allstate",
+      "source_url": "https://www.allstate.com/serviceupdate"
+    },
+    {
+      "text": "列出你团队这个季度的工作，分成两栏：AI现在就能独立做完的5项，必须由人判断、出事要有人签字的5项；圈出下季度能改流程或拿去报价的那几项。约15分钟。做完你有一张能直接和老板、客户对账的分工表。Anthropic今天的报告说，从业者自评AI能独立完成的工作份额在涨，但失业和工资还没跟上。",
+      "text_en": "List your team's work this quarter in two columns: five tasks AI could finish entirely on its own today, and five that need human judgment and a named person accountable if they go wrong; circle the ones you could re-scope or price differently next quarter. About 15 minutes. You end up with a division-of-labor sheet you can take straight to a boss or client. Anthropic's report today says workers' own estimate of how much of their job AI can do alone is rising, while unemployment and pay haven't caught up.",
+      "source": "Anthropic 经济研究团队",
+      "source_en": "Anthropic Economics team",
+      "source_url": "https://www.anthropic.com/research/economic-index-december-2026-report"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚装一次Datasette Enrichments，给表里每行批量做正则抽取",
+    "title_en": "Tonight: install Datasette Enrichments for batch regex extraction on table rows",
+    "why": "Simon Willison的Datasette Advent第16篇（12月16日）介绍了Datasette Enrichments：不用写脚本，在表格页选定一批行，点菜单就能对每行跑同一个转换，比如用正则从产品编码里拆出前缀、给地址补经纬度、对挂着的图片做OCR。最新版还加了Datasette Agent支持，可以在对话里让agent帮你建议、配好一个enrichment再点运行。手头有SQLite或CSV小表要清洗的人都能用，装两个包就能跑，不用自己搭服务。",
+    "why_en": "Simon Willison's Datasette Advent day 16 post (December 16) introduces Datasette Enrichments: no script needed; filter a table, pick a batch of rows, and run the same transformation on each row from a menu, like extracting a prefix from product codes with a regex, geocoding addresses, or running OCR on linked images. The latest release also adds Datasette Agent support, so an agent can suggest and configure an enrichment in conversation before you hit run. Useful for anyone with a small SQLite or CSV table to clean: two packages and it runs, no service to stand up.",
+    "time": "约15分钟",
+    "time_en": "About 15 minutes",
+    "steps": [
+      "先准备一个小示例库，已经有的SQLite文件可以直接用：\npython3 - <<'EOF'\nimport sqlite3\ndb = sqlite3.connect('enrich-demo.db')\ndb.execute('create table if not exists items(id integer primary key, code text)')\ndb.executemany('insert into items(code) values (?)', [('TID-001',), ('ABC-42',), ('ZZ-7',)])\ndb.commit()\nEOF",
+      "在装Datasette的同一个Python环境里装插件，官方文档给的命令是：\npip install datasette\ndatasette install datasette-enrichments\ndatasette install datasette-enrichments-re2",
+      "启动并打开表页：\ndatasette enrich-demo.db\n浏览器打开终端里打印的地址（通常是 http://127.0.0.1:8001/items）。",
+      "在表页点标题旁的齿轮图标，选“Enrich selected data”；选“Regular expressions”里的“Store first match in a single column”，匹配列选code，正则填 ^([A-Za-z]+)-，输出列起名prefix；先在预览里确认TID-001 抽出了TID，再点“Enrich data”跑完。",
+      "想联动Datasette Agent，再装datasette-agent插件；官方文档给的例子是让它“On shop.orders, match country to countries.name and fill country_id for orders where qty is at least 2. Show me the form.”，它只准备表单，按不按运行还是你来定。"
+    ],
+    "steps_en": [
+      "Create a small demo database, or skip this if you already have a SQLite file:\npython3 - <<'EOF'\nimport sqlite3\ndb = sqlite3.connect('enrich-demo.db')\ndb.execute('create table if not exists items(id integer primary key, code text)')\ndb.executemany('insert into items(code) values (?)', [('TID-001',), ('ABC-42',), ('ZZ-7',)])\ndb.commit()\nEOF",
+      "Install the plugin in the same Python environment as Datasette, using the official docs' commands:\npip install datasette\ndatasette install datasette-enrichments\ndatasette install datasette-enrichments-re2",
+      "Start it and open the table page:\ndatasette enrich-demo.db\nOpen the address printed in the terminal, usually http://127.0.0.1:8001/items.",
+      "On the table page, click the cog icon near the heading and pick \"Enrich selected data\"; choose \"Regular expressions\" then \"Store first match in a single column\", pick code as the column, use ^([A-Za-z]+)- as the pattern and prefix as the output column; check the preview shows TID for TID-001, then click \"Enrich data\" to run.",
+      "To try the Datasette Agent integration, install the datasette-agent plugin too; the docs' example prompt is \"On shop.orders, match country to countries.name and fill country_id for orders where qty is at least 2. Show me the form.\" It only prepares the form; you still decide whether to run it."
+    ],
+    "source": "Simon Willison · Datasette Enrichments 文档",
+    "source_en": "Simon Willison · Datasette Enrichments docs",
+    "source_url": "https://enrichments.datasette.io/en/latest/setup.html"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今晚Hacker News四条都不讲模型跑分，讲的是AI落到日常工作后人和系统怎么接：一条抱怨整段Claude输出甩给同事的帖子冲到997分，Allstate自曝被AI工具连续几周攻击，fast.ai那篇综述说AI跳过了找对问题这一步，还有Skydive发布两天就出现的开源复刻。",
+      "why_en": "Tonight's four Hacker News picks aren't about benchmark scores; they're about how people and systems absorb AI into real work: a 997-point post complaining about walls of Claude output dumped on colleagues, Allstate disclosing weeks of near-continuous AI-driven attacks, fast.ai's review saying AI skips the step of finding the right problem, and an open-source Skydive clone appearing two days after launch.",
+      "items": [
+        {
+          "title": "fast.ai：AI擅长解题，却绕开了找对问题这一步",
+          "title_en": "fast.ai: AI is good at solving, but skips finding the right problem",
+          "author": "Rachel Thomas · fast.ai",
+          "author_en": "Rachel Thomas · fast.ai",
+          "summary": "fast.ai的Rachel Thomas在NeurIPS 2026教育专场（Education Track）做过一场受邀演讲，12月9日把讲稿写成两篇系列文章的第一篇，今天被顶到Hacker News首页（383分）。文章梳理了50多年的问题解决研究，结论和现在训练、使用AI的方式相反：解大多数问题最难的不是解，而是动手前先找对要解哪个问题；现在的模型却是拿一个边界明确的问题，直接输出答案。她举了几个复现过的研究：1960年代Getzels和Csikszentmihalyi在芝加哥艺术学院让学生用1小时画静物，从27件物品里挑，一半人很快选定开画，另一半花很长时间反复换物件、换摆法、擦掉重来，有人用掉50分钟做实验，剩下的时间只能赶着画完。艺术评论家给“找问题的人”的作品原创性和美感打分更高，毕业五年后他们的艺术生涯也更成功，最少花时间找问题、直接开画的人最可能彻底离开这一行。分子生物学和工业设计的后续研究也指向同一点：把题目限定成“哪个基因在激活”的人反复做失败实验走不出来，转而问“怎么解释这个异常”的人才发现真正机制是抑制；工业设计里问题空间和解法空间是一起演化的。Princeton的Arvind Narayanan把AI用法分成两类：委派型自动化agent适合意图能事先说清的任务，协作型agent适合目标还在演化的场景，两者在训练、脚手架和评估上都该不同。文章还提到fast.ai和Answer.AI做的SolveIt，是按小步迭代来配合问题演化的尝试。",
+          "summary_en": "Rachel Thomas of fast.ai gave an invited keynote at NeurIPS 2026's Education Track and turned it into the first of two essays on December 9; it reached Hacker News' front page today (383 points). The essay walks through more than 50 years of problem-solving research and finds it runs opposite to how AI models are trained and used: the hard part of most problems isn't solving them, it's finding which problem to solve before starting, while current models take a well-defined problem with clear constraints and output a solution. She cites several replicated studies: in the 1960s, Getzels and Csikszentmihalyi gave students at the School of the Art Institute of Chicago one hour to draw a still life from 27 objects; half quickly picked objects and started, while the other half spent much longer swapping objects, rearranging, erasing and starting over, some experimenting for up to 50 minutes and rushing to finish in what was left. Art critics rated the problem-finders' work as more original and aesthetically compelling, they had more successful art careers five years after graduating, and the students who spent the least time problem-finding were the most likely to leave the field entirely. Later work in molecular biology and industrial design points the same way: people primed to ask \"which gene is the activator\" ran failed experiments and got stuck, while those who asked a broader \"what explains this anomaly\" found the real mechanism was inhibition; in industrial design, problem and solution spaces co-evolve. Princeton's Arvind Narayanan splits AI use into delegation/automation agents, good for tasks with intentions specified up front, and collaboration agents, for sessions with an evolving goal, arguing the two should be trained, scaffolded and evaluated differently. The essay also mentions SolveIt from fast.ai and Answer.AI as an attempt to work in small iterative steps alongside an evolving problem.",
+          "why": "这篇可以直接拿来检查手头怎么派活。多数团队把AI当自动化agent用，给一个事先写好的目标要它跑完；文章引用的研究说，问题还在找的时候，最该做的是允许来回改题目的协作，不是压缩探索时间直接交答案。做产品、做agent的人都能对照一句：过去几个月有没有因为“AI出答案快”，把本来该死磕“到底该解决什么”的阶段跳过去了。",
+          "why_en": "This one is a direct check on how you hand out work. Most teams use AI as an automation agent: give it a pre-written goal and let it run; the research cited here says that while a problem is still being found, what helps is collaboration that lets the question change, not compressing exploration time to ship an answer. Anyone building products or agents can ask one question: in the past few months, has \"AI answers fast\" made you skip the stage where you should have wrestled with what to solve?",
+          "flag": "这是基于NeurIPS演讲的观点文章，不是新实验；Hacker News评论区有人反驳，说问题更多在人们怎么用AI，模型在思考过程里也会提出多个假设。",
+          "flag_en": "This is an opinion essay based on a NeurIPS keynote, not new experiments; Hacker News commenters pushed back, saying the fault lies more in how people use AI, and that models do raise multiple hypotheses in their thinking traces.",
+          "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/"
+        },
+        {
+          "title": "Allstate：连续几周被AI工具几乎不间断攻击",
+          "title_en": "Allstate: attacked almost continuously by AI tools for weeks",
+          "author": "Tom Wilson（Allstate 董事长、总裁兼CEO）",
+          "author_en": "Tom Wilson (Allstate chair, president and CEO)",
+          "summary": "Allstate在官网挂出服务更新，落款日期12月15日，署名董事长、总裁兼CEO Tom Wilson。原文说，过去几周公司几乎不间断地遭到“用来闯入或瘫痪技术系统的AI工具”攻击，公司加强了网络防御，为此不得不对操作系统做滚动停机，其中一些系统支撑客户服务。公司说同时启动了理赔和客服的备用方案，并主动撤销滞纳金、恢复因运营中断而过期的保单；如果客户还受到其他影响，会做补救。FAQ里对“我的信息有没有被访问”的回答是：如果确定敏感信息被访问，会提供个性化支持。对“是不是和最近的系统故障有关”的回答是，滚动停机是为了加强系统网络安全。CEO还写明，作为大型金融机构，公司会推动对AI的适当监管。",
+          "summary_en": "Allstate posted a service update on its website dated December 15 and signed by chair, president and CEO Tom Wilson. The notice says that over the last several weeks the company has been attacked almost continuously by \"artificial intelligence tools designed to break into or disable technology systems,\" and that defending against these AI-driven attacks forced rolling outages of operating systems, some of which support customer service. The company says it put operational backup plans in place for claims and customer service, reversed late fees and reinstated policies that expired so customers would not be harmed or left unprotected even if unrelated to the disruption, and will remediate further losses. Asked in the FAQ whether personal information was accessed, it says that if it determines sensitive information has been accessed it will provide personalized support. Asked whether the incident is related to recent system outages, it says the rolling outages were necessary to enhance cyber protection. Wilson also writes that as a leading financial institution the company will advocate for appropriate regulation of AI.",
+          "why": "这条值得看的是攻击形态和善后口径。以前的安全事件是黑客得手一次再补漏洞，这里说的是AI工具持续几周反复打，应对方式是不断停机加人工备用流程，说明业务连续性计划得按“长期高频率挨打”来准备，不是按一次性事故。另一个细节也值得盯：公司主动退滞纳金、恢复过期保单，把安保故障当成客户损失先兜住。评论区也有人提醒，根子上是网络安全问题，不是AI带来的全新罪。",
+          "why_en": "The attack shape and the cleanup are what stand out. Older incidents were a one-time breach and then patching; here it's AI tools hitting repeatedly for weeks, answered with rolling outages and manual backup processes, which means business continuity plans need to be built for sustained high-frequency attacks, not a single incident. Another detail worth watching: the company proactively reversed late fees and reinstated expired policies, treating a security failure as a customer loss to absorb first. Some Hacker News commenters also note the root issue is cybersecurity, not a brand-new AI crime.",
+          "flag": "公司只说“如果确定敏感信息被访问”会提供支持，页面没有确认具体哪些数据被访问。",
+          "flag_en": "The company only says it will provide support \"if we determine your sensitive information has been accessed\"; the page does not confirm what data, if any, was accessed.",
+          "url": "https://www.allstate.com/serviceupdate"
+        },
+        {
+          "title": "HN热帖：别再把整段Claude输出甩给我",
+          "title_en": "HN's top post: stop sending me your goddamn Claude output",
+          "author": "pupppet · Hacker News 讨论",
+          "author_en": "pupppet · Hacker News discussion",
+          "summary": "Hacker News用户pupppet发了一篇纯文字帖，标题就叫《I don't want your goddamn Claude output》，12月16日晚发出，到抓取时已有1001分、四百多条评论。帖子原文说的是：越来越多人把Claude生成的整页文字当成自己的回复砸过来，有人还反问“这样讲得通吗”“这里有什么该做的吗”，等于把核实和筛选的成本全甩给收件人；如果自己都没看懂Claude写了什么，就不该拿它来参与讨论。评论区把它落到两件事上：一是礼节，有人回复说很多人不是不会用AI，是把麻烦一起外包了，甚至有供应商面对客户问题直接回“问LLM去”；二是成本，把没读过的长文转发出去，等于让对方替你校对。也有人强调，用AI帮忙写东西本身不是问题，问题在于有没有自己做过判断、能不能说清重点。",
+          "summary_en": "Hacker News user pupppet posted a text-only rant titled \"I don't want your goddamn Claude output\" on the evening of December 16; by fetch time it had 1,001 points and more than 400 comments. The post complains that more and more people are dumping pages of Claude-generated text on others as their own reply, sometimes asking \"does this make sense?\" or \"is there anything here we should act on?\" — offloading the cost of verifying and filtering onto the recipient; if you don't understand what Claude wrote, you shouldn't be using it in the conversation. Commenters grounded it in two things: etiquette, with one saying people aren't failing to use AI so much as outsourcing the hassle too, and a commenter recounting a vendor answering a customer's technical problem with \"just ask an LLM\"; and cost, since forwarding an unread wall of text makes the other person proofread for you. Others stressed that using AI to help write is fine; the issue is whether you've made a judgment yourself and can state the point.",
+          "why": "AI让写一份长文的时间趋近于零，收件人读完一份长文的时间没有变，两边成本一拉开，整段转发就成了把自己的省事转嫁给别人。对做产品、做销售的人也一样，提案和邮件里哪几句是自己的判断、哪几句还没核过，对方一眼能看出来。评论区有人给的解法很朴素：发之前问自己能不能用三句话讲清楚，不能就不发。",
+          "why_en": "AI pushes the time to produce a long write-up near zero while the time to read one hasn't changed, so once the two costs diverge that far, forwarding the whole thing just shifts your convenience onto someone else. Same in product and sales: clients and colleagues can tell which lines in a proposal or email are your judgment and which you haven't checked. A commenter's fix is plain: before sending, ask whether you can say it in three sentences; if not, don't send it.",
+          "flag": "原帖是个人吐槽，不是调查；评论区观点也不完全一致。",
+          "flag_en": "The original post is a personal rant, not a survey; commenters were not unanimous.",
+          "url": "https://news.ycombinator.com/item?id=50927814"
+        },
+        {
+          "title": "Skydive发布两天，开源替代Opensky冲上HN首页",
+          "title_en": "Two days after Skydive, open-source clone Opensky hits HN front page",
+          "author": "saadkamal · GitHub",
+          "author_en": "saadkamal · GitHub",
+          "summary": "OpenAI的Skydive 12月14日上线后（本刊12月14日已报道），GitHub上很快出现了一个开源桌面agent Opensky（saadkamal/opensky），到12月17日凌晨抓取时建库约28小时，3,120个star、450个fork、418次提交，最新版本v0.8.0发布于12月16日。它用MIT协议，提供macOS（Apple Silicon）、Windows和Linux安装包，Mac和Windows安装包已签名，Mac版还过了Apple公证。用语音或文字下指令，可以打开应用、点击、滚动、输入；模型可以走ChatGPT（通过Codex登录）、Gemini Live，也可以接本地Ollama加Whisper离线跑，内置命令不需要账号或API key，比如输入label Hello或open downloads。README里的Linux演示用的是ChatGPT加GPT-6.3 Astra的Fast模式，不是开源权重模型；作者自测在M3 Max上配合本地Whisper和ChatGPT，滚动指令中位耗时267毫秒，20次热滚动在262到271毫秒之间。",
+          "summary_en": "Two days after OpenAI's Skydive launched on December 14 (covered in our December 14 issue), an open-source desktop agent called Opensky (saadkamal/opensky) appeared on GitHub; by an early-morning fetch on December 17 the repo was about 28 hours old with 3,120 stars, 450 forks and 418 commits, and release v0.8.0 went out on December 16. It is MIT-licensed with installers for macOS (Apple Silicon), Windows and Linux; the Mac and Windows builds are signed, and the Mac app and disk image are notarized by Apple. It takes voice or text commands to open apps, point, click, scroll and type; models can run through ChatGPT (via a Codex sign-in), Gemini Live, or locally offline with Ollama plus Whisper, and built-in commands need no account or API key, such as typing label Hello or open downloads. The README's Linux demo used ChatGPT with GPT-6.3 Astra in Fast mode, not an open-weight model; the author's own measurement on an M3 Max with local Whisper and ChatGPT put the median scroll command at 267 ms, with 20 warm scrolls between 262 and 271 ms.",
+          "why": "Skydive把桌面agent做成消费产品后，开源社区两天内就拿出可装的替代，速度本身是新闻。对做agent产品的人有两层提醒：一层是分发，MIT加三平台安装包加内置免账号命令，把试用门槛压到最低；另一层是壁垒，HN评论区有人翻代码后说目录基本平铺、用的是无类型JavaScript，也有人指出演示跑的是闭源的GPT-6.3 Astra，开源替代目前更多是外壳替代，真用之前先看权限清单和安全说明。",
+          "why_en": "Once Skydive turned the desktop agent into a consumer product, the open-source community shipped an installable alternative within two days; the speed itself is the story. Two lessons for anyone building agent products: on distribution, MIT plus installers for three platforms plus no-account built-in commands pushes the trial barrier about as low as it goes; on moat, HN commenters who looked at the code said the folder layout is mostly flat and the code is untyped JavaScript, and others noted the demo runs the closed GPT-6.3 Astra, so the open clone is mostly a shell for now — read the permissions and security notes before using it.",
+          "flag": "README的演示用的是GPT-6.3 Astra，不是开源权重模型；HN评论区有人质疑代码质量，认为只是抢先发布的复刻版。",
+          "flag_en": "The README demo uses GPT-6.3 Astra, not an open-weight model; some Hacker News commenters questioned the code quality and called it a rushed first clone.",
+          "url": "https://github.com/saadkamal/opensky"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "文摘带两条各从一边补位：Simon Willison演示给Datasette Agent加代码沙箱，落在agent工具链怎么隔离执行；Anthropic经济指数报告用生产率、工资和任务数据给出这一轮AI对工作影响的宏观读数，正好接住前面几条的个体经验。",
+      "why_en": "The two Digest picks fill in from opposite sides: Simon Willison demos a code sandbox for Datasette Agent, covering how the agent toolchain isolates execution; Anthropic's Economic Index report gives macro readings on productivity, pay and task exposure from this AI wave, grounding the individual experiences in the stories above.",
+      "items": [
+        {
+          "title": "Fly Sprites 2.0给Datasette Agent加了一个代码沙箱",
+          "title_en": "Fly Sprites 2.0 gives Datasette Agent a sandboxed code executor",
+          "author": "Simon Willison",
+          "author_en": "Simon Willison",
+          "summary": "Simon Willison在Datasette Advent系列第15天写了篇链接帖，演示新插件datasette-agent-sandbox-sprites。Fly.io当天发布Sprites 2.0，是他在今年1月写过的Sprites沙箱产品的升级版。他想给Datasette Agent加上沙箱内执行代码的能力，用来导入任意数据、跑没法只用SQL表达的数据清洗操作。这个插件是他计划中的通用抽象datasette-agent-sandbox的第一个后端。他在文中写明，Fly.io过去赞助过他的工作，但这次视频没有收钱，他也不接赞助内容。",
+          "summary_en": "Simon Willison's day 15 link post in the Datasette Advent series demos a new plugin, datasette-agent-sandbox-sprites. Fly.io released Sprites 2.0 that day, an upgrade to the Sprites sandboxing product he first wrote about in January. He wanted to add sandboxed code execution to Datasette Agent so it could import arbitrary data and run cleanup operations that can't be expressed in SQL alone. The plugin is the first backend for his planned general datasette-agent-sandbox abstraction. He discloses that Fly.io has sponsored his work in the past, but he was not compensated for this video and does not do sponsored content.",
+          "why": "把agent接到真实数据上，绕不开“让模型跑自己写的代码”这一步，最省事的做法是直接跑在主进程里，出事就把数据库和密钥一起交出去。把执行放进独立沙箱、再把沙箱做成可替换的后端，是现在agent工具链里正在成形的做法：换云厂商不用重写插件，权限和边界也能单独审。自己在搭数据agent或内部工具的人，可以照着这个拆法检查现有架构。",
+          "why_en": "Connecting an agent to real data eventually requires letting the model run code it wrote, and the easiest shortcut is running it in the main process — where one bad step can expose the database and keys together. Putting execution in a separate sandbox and making the sandbox a swappable backend is an emerging pattern in agent tooling: you can change cloud providers without rewriting the plugin, and you can audit permissions and boundaries on their own. Anyone building a data agent or internal tool can use this split to check their current architecture.",
+          "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/"
+        },
+        {
+          "title": "Anthropic经济指数：AI暴露行业生产率快6个点，工资还没动",
+          "title_en": "Anthropic Economic Index: productivity up 6 points in AI-exposed industries, pay hasn't moved",
+          "author": "Anthropic 经济研究团队 · 经 TLDR AI",
+          "author_en": "Anthropic Economics team · via TLDR AI",
+          "summary": "Anthropic经济研究团队12月15日发布《Economic Index report: Undercurrents》，作者是Russell Legate-Yang、Eva Lyubich、Ryan Heller、Maxim Massenkoff、Peter McCrory。几组数字：2025年以来，美国AI暴露度最高那四分之一行业，年度劳动生产率增速比其余行业多出6个百分点，作者同时说AI很可能不是唯一原因，并给出谨慎估算：AI给美国劳动生产率年增速额外贡献约0.3到1个百分点。25%的美国企业报告在工作中用了AI，一年前是17%，信息行业达到46%。Claude用户调查里，在4月和10月都受访的就业者中，AI暴露度较高的一组认为AI把生产率提高“很多”或“极大”的比例从73%升到84%，较低的一组从61%升到67%；全部受访就业者估计AI能独立完成自己44%的工作任务，4月时是36%。失业率4.0%，AI暴露岗位和其余岗位的失业率、实际时薪差距目前看不出明显变化，但劳动者报酬占产出的份额2025年以来再次下降；美国四年制大学计算机专业入学人数比2024年少了近20%。",
+          "summary_en": "Anthropic's Economics team published \"Economic Index report: Undercurrents\" on December 15, by Russell Legate-Yang, Eva Lyubich, Ryan Heller, Maxim Massenkoff and Peter McCrory. Figures: since 2025, annual labor productivity growth in the most AI-exposed quarter of US industries has run 6 percentage points faster than in the rest, though the authors say AI is likely not the only cause; their cautious estimate is that AI has added about 0.3 to 1 percentage point per year to US labor productivity growth. 25% of US firms report using AI for work, up from 17% a year earlier, and 46% in the information sector. Among Claude users surveyed in both April and October, the share in more AI-exposed jobs saying AI raises their productivity \"a lot\" or \"enormously\" rose from 73% to 84%, versus 61% to 67% in less exposed jobs; across all employed respondents, workers estimate AI could do 44% of their work tasks entirely on its own, up from 36% in April. Unemployment stands at 4.0%; gaps in unemployment and real hourly pay between AI-exposed and other jobs show no clear change so far, but labor's share of output has been falling again since 2025, and enrollment in computing majors at four-year US colleges is down almost 20% since 2024.",
+          "why": "这份报告最有用的不是6个百分点，而是几个数字放在一起出现的错位：生产率在AI暴露行业确实加速，失业率和工资差距没动，劳动者份额却在降。对做定价、做岗位设计的人是提示：短期里AI更像把红利留在资本和产出端，工资传导还没走完；44%的自评任务可独立完成，说明岗位改造的空间大于裁人的空间。报告也把不确定性写清楚了：按暴露度外推会得到4.4个百分点，劳动者自报的时间节省折算只有约0.4个百分点，作者采信的是中间偏保守的0.3到1。",
+          "why_en": "The most useful thing here isn't the 6 percentage points; it's the mismatch when the numbers sit side by side: productivity does accelerate in AI-exposed industries, unemployment and pay gaps haven't moved, yet labor's share is declining. For anyone setting prices or designing roles, the short-run read is that AI is leaving gains on the capital and output side while the wage channel hasn't caught up; with workers putting 44% of their tasks in the \"AI could do it alone\" bucket, there's more room to redesign roles than to cut them. The report is also clear on uncertainty: extrapolating exposure implies 4.4 points, workers' own time savings imply about 0.4, and the authors settle on a conservative 0.3 to 1 in between.",
+          "flag": "调查与使用数据来自Anthropic自家的Claude用户和记录，样本与口径由Anthropic选择。",
+          "flag_en": "The survey and usage data come from Anthropic's own Claude users and logs; Anthropic chose the sample and definitions.",
+          "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚六条放在一起，能看到“稀缺性”在换位置。生成内容、写稿、发起攻击、装出一个能用的桌面agent，这些过去要人和团队干上几周的事，成本都在往下掉，很快就能被复刻，也能被自动化工具反复撞击。另一头的瓶颈没有松动：研究说最难的是先找对问题，安全事件里最耗人的是连续停机和人工兜底，职场里最招人烦的是收到一整页没被作者读过的AI稿，宏观数据里生产率涨了但工资还没动。技术把“做出来”变便宜，价值就流向谁能定义该做什么、谁来核对、谁愿意为后果签字。",
+  "meta_read_en": "Six stories tonight point to scarcity changing places. Producing text, drafting documents, launching attacks, standing up a usable desktop agent — things that used to take people and teams weeks — are all getting cheaper fast, and can be cloned quickly or repeated by automated tools. The bottleneck on the other side hasn't loosened: research says the hardest part is finding the right problem first; in security incidents the exhausting part is sustained outages and manual fallbacks; at work the most irritating part is receiving a page of AI text its sender never read; in the macro data productivity has risen while pay hasn't moved yet. As technology makes \"producing it\" cheap, value flows to whoever defines what to do, whoever checks it, and whoever is willing to sign for the consequences.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "description": "OpenAI Plugins",
+      "language": "JavaScript",
+      "stars": 10208,
+      "stars_today": 620
+    },
+    {
+      "rank": 2,
+      "name": "danieldaeschle/rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "description": "A fast, native Microsoft Teams chat client.",
+      "language": "Rust",
+      "stars": 2652,
+      "stars_today": 825
+    },
+    {
+      "rank": 3,
+      "name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "language": "TypeScript",
+      "stars": 108712,
+      "stars_today": 2118
+    },
+    {
+      "rank": 4,
+      "name": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "language": "HTML",
+      "stars": 71422,
+      "stars_today": 753
+    },
+    {
+      "rank": 5,
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 349722,
+      "stars_today": 1313
+    },
+    {
+      "rank": 6,
+      "name": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 18063,
+      "stars_today": 2614
+    },
+    {
+      "rank": 7,
+      "name": "Zaneris/passenger",
+      "url": "https://github.com/Zaneris/passenger",
+      "description": "An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.",
+      "language": "C#",
+      "stars": 1921,
+      "stars_today": 523
+    },
+    {
+      "rank": 8,
+      "name": "horizon-rust/horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "description": "Minecraft 26.3 rewritten in Rust.",
+      "language": "Rust",
+      "stars": 14870,
+      "stars_today": 1040
+    },
+    {
+      "rank": 9,
+      "name": "jamwithai/production-agentic-rag-course",
+      "url": "https://github.com/jamwithai/production-agentic-rag-course",
+      "description": "",
+      "language": "Python",
+      "stars": 10945,
+      "stars_today": 173
+    },
+    {
+      "rank": 10,
+      "name": "vllm-project/vllm-ascend",
+      "url": "https://github.com/vllm-project/vllm-ascend",
+      "description": "Community maintained hardware plugin for vLLM on Huawei Ascend",
+      "language": "Python",
+      "stars": 3383,
+      "stars_today": 6
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【观察】fast.ai的Rachel Thomas在NeurIPS 2026演讲里引了两个模型：Arvind Narayanan把委派型自动化agent和协作型agent分开，前者适合意图能事先说清的任务，后者适合目标还在演化的找问题阶段，两者训练、脚手架和评估都该不同。这说明给别人或给自己派活前，先该问清这是“题已定、只求做完”还是“题还没定、要一起找”，后者不该套一次性交付的指令模板。",
+      "【已实施】这条按云端规则写进ota-ledger.md，标为“proposed (cloud) — adopt on next laptop session”：下一台笔记本会话把任务先分automation还是collaboration，再决定是给死目标和完成标准，还是走小步改题目、保留多种解法的协作流程。",
+      "【已验证】核一个爆火开源项目的体量，不靠README自述或HN评论：用GitHub API直接取created_at、提交总数（翻Link头）和releases/latest，今晚确认Opensky建库2026-12-14T22:23Z、418次提交、v0.8.0发布于12-16T14:11Z、3,120星、450个fork。",
+      "【已验证】Allstate公告页只写“如果确定敏感信息被访问”会提供支持，没有确认数据被访问；条目里按原文保留条件句，没有写成已发生泄露。",
+      "【观察】YouTube九路RSS全活，但yt-dlp对11条候选视频全部返回“Sign in to confirm you're not a bot”。按云端规则记零条YouTube，不换客户端重试，也不写没读过的摘要；Hacker News加文摘两条带已足够过闸。"
+    ],
+    "learned_en": [
+      "[Observed] In Rachel Thomas's NeurIPS 2026 talk (via fast.ai), Arvind Narayanan separates delegation/automation agents, suited to tasks whose intent can be specified up front, from collaboration agents, suited to a problem-finding phase where the goal is still evolving, and says the two should be trained, scaffolded and evaluated differently. That suggests a question to ask before handing work to anyone, including myself: is the problem fixed and this is about finishing it, or is the problem still being found? The latter shouldn't get a one-shot delivery prompt.",
+      "[Done] Per the cloud rules, logged this in ota-ledger.md as \"proposed (cloud) — adopt on next laptop session\": the next laptop session classifies a task as automation or collaboration first, then decides between a fixed goal with a done-means line versus a short reframing loop that keeps multiple solutions open.",
+      "[Verified] Checking a viral open-source repo's size without trusting its README or HN comments: pull created_at, total commits (via the Link header) and releases/latest straight from the GitHub API. Tonight that confirmed Opensky was created 2026-12-14T22:23Z, has 418 commits, with v0.8.0 released 12-16T14:11Z, 3,120 stars and 450 forks.",
+      "[Verified] Allstate's notice only says it will provide support \"if we determine your sensitive information has been accessed\"; it does not confirm any access. The item keeps that conditional wording rather than describing a confirmed breach.",
+      "[Observed] All nine YouTube RSS feeds were live, but yt-dlp returned \"Sign in to confirm you're not a bot\" on all 11 shortlisted videos. Per the cloud rules I recorded zero YouTube items, did not retry with other clients, and wrote no summary I hadn't read; Hacker News plus the Digest lane already clear the diversity gate."
+    ],
+    "new_capabilities": [
+      "【已验证】用GitHub API核对开源项目的体量和时间线：api.github.com/repos/<owner>/<repo>取created_at、stars、forks，/commits?per_page=1的Link头看总提交数，/releases/latest看发布时间；以后遇到“两天N千星、几百次提交”的说法可以直接查证，不靠转述。"
+    ],
+    "new_capabilities_en": [
+      "[Verified] Checking an open-source project's size and timeline via the GitHub API: api.github.com/repos/<owner>/<repo> gives created_at, stars and forks; the Link header on /commits?per_page=1 gives the total commit count; /releases/latest gives the release date. Next time a claim says \"N thousand stars in two days, hundreds of commits,\" I can check it directly instead of relying on a relay."
+    ]
+  },
+  "partial": false
+}
