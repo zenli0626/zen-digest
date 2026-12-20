@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-19",
+  "banner": "新Opus拒答预训练研究",
+  "banner_en": "Anthropic's next Opus won't help with pretraining research",
+  "image": {
+    "src": "digests/img/2026-12-19.jpg",
+    "caption": "配合Anthropic本周公告的AI插画，出自报道这条新闻的Unite.AI。（图：Unite.AI，AI生成插画）",
+    "caption_en": "An AI-generated illustration accompanying Unite.AI's coverage of Anthropic's announcement this week. (Image: Unite.AI, AI-generated illustration)"
+  },
+  "actions": [
+    {
+      "text": "打开Anthropic这篇公告，看清楚被挡的五个具体类别：预训练数据、分词器、模型架构、优化器、scaling。以后用Claude做研究相关的事被拒，先对照这五类，而不是直接认定是模型变笨了。约10分钟。",
+      "text_en": "Read Anthropic's own announcement and note the five specific categories it blocks: pretraining data, tokenizers, model architectures, optimizers, and scaling. Next time Claude refuses a research-adjacent task, check against this list before assuming the model just got dumber. About 10 minutes.",
+      "source": "Anthropic（Sam McCandlish）",
+      "source_en": "Anthropic (Sam McCandlish)",
+      "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "text": "下次看到「已通过形式化验证」「测试套件全绿」这类说法，照Modestas Valauskas这篇文章的做法，去找被验证的具体规范或测试文件翻一眼，而不是只看验证工具给的通过结果。约10分钟。",
+      "text_en": "Next time you see \"formally verified\" or \"full test suite green,\" follow Modestas Valauskas's method here: open the actual spec or test file being checked, don't just trust the checker's pass result. About 10 minutes.",
+      "source": "Modestas Valauskas",
+      "source_en": "Modestas Valauskas",
+      "source_url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
+    },
+    {
+      "text": "如果团队已经在用Unity Catalog，去github.com/unitycatalog/unitycatalog的ontology分支看一眼文档，判断要不要现在就接入Unity Ontology，还是等它转正式版再说。约10分钟。",
+      "text_en": "If your team already runs Unity Catalog, check the docs on the ontology branch at github.com/unitycatalog/unitycatalog and decide whether to adopt Unity Ontology now or wait for a stable release. About 10 minutes.",
+      "source": "Richard MacManus · Latent Space",
+      "source_en": "Richard MacManus, Latent Space",
+      "source_url": "https://latent.space/p/databricks-unity-ontology/"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚上手：给Claude Code装一套「真工程师」技能包",
+    "title_en": "Tonight: install a \"real engineer\" skill pack for Claude Code",
+    "why": "这是今晚GitHub热榜第一名。作者Matt Pocock把自己平时用Claude Code做真实工程项目时攒下的技能包全部开源：grill-me（开工前反复追问需求，直到设计里每条分支都定下来）、tdd（红绿重构循环）、code-review（分两路子agent分别查代码规范和查有没有偏离需求）等等。装好以后不用额外配置，直接在当前项目里打一条斜杠命令就能感受到和平时裸用agent的差别。",
+    "why_en": "This is tonight's #1 trending GitHub repo. Matt Pocock open-sourced the skill pack he actually uses with Claude Code on real engineering projects: grill-me (interviews you before coding starts until every branch of the design is resolved), tdd (a red-green-refactor loop), code-review (two separate sub-agents checking coding standards and spec-adherence independently), and more. No extra configuration needed; one slash command in your current project shows the difference from using an agent bare.",
+    "time": "10-15分钟",
+    "time_en": "10-15 minutes",
+    "steps": [
+      "打开终端，确认已经装好Claude Code",
+      "运行 claude plugin install mattpocock-skills@claude-plugins-official",
+      "装完后在任意项目里输入 /ask-matt，让它推荐一个适合你现在在做的事的技能",
+      "或者直接试 /grill-me，随便挑一个你正在纠结的决定，看agent怎么一路追问你",
+      "想接着试，改天用 /tdd 或 /code-review，感受一下自带规范的agent和平时裸用的区别"
+    ],
+    "steps_en": [
+      "Open a terminal and confirm Claude Code is already installed",
+      "Run claude plugin install mattpocock-skills@claude-plugins-official",
+      "In any project, type /ask-matt and let it recommend a skill for what you're currently working on",
+      "Or try /grill-me directly on a decision you're stuck on, and watch how the agent interviews you about it",
+      "To go further another day, try /tdd or /code-review and compare against using an agent bare"
+    ],
+    "source": "Matt Pocock",
+    "source_en": "Matt Pocock",
+    "source_url": "https://github.com/mattpocock/skills"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今晚Hacker News四条跨度不小：Anthropic一边说安全限制一边自己留了后门，一门刚发布的「形式化验证」语言第二天就被挖出bug，Google的新模型数字全是自己报的，另外Google还联合三家芯片商给本地推理框架做了一次实测。",
+      "why_en": "Tonight's four Hacker News picks span a wide range: Anthropic calls it a safety restriction while exempting itself, a freshly launched \"formally verified\" language gets three bugs found the next day, Google's new-model numbers are all self-reported, and Google separately ran a real benchmark with three chipmakers on local-inference speedups.",
+      "items": [
+        {
+          "title": "新Opus拒答预训练研究，业内炸锅",
+          "title_en": "Anthropic's next Opus refuses pretraining research, industry pushes back",
+          "author": "Anthropic官方（Sam McCandlish）",
+          "author_en": "Anthropic (Sam McCandlish)",
+          "summary": "从下一代Opus模型开始，Anthropic会挡掉所有和LLM预训练相关的请求：预训练数据、分词器、模型架构、优化器，各个规模的scaling，统统不碰。被挡的任务会自动降级到更早的Claude模型，API开发者可以选择开启这个降级。强化学习和底层GPU代码这次基本不挡，McCandlish说以后的模型可能会加进去。限制对所有用户默认生效：一来经常分不清请求背后是谁，二来算法突破一旦传开，全世界实验室一个上午就能用上。McCandlish给出三条理由：怕没有安全限制的模型扩散，怕进展快到人类管不住、形成自我强化的循环，也怕中国实验室借此追上——他说美国实验室领先中国的差距通常也就六到十二个月。公司自己的内部研究模型不受这些限制，他承认这看起来像双重标准，解释说区别在于事后能不能控制：自己发现的突破可以收紧评估、放慢节奏，放出去被别人学会的东西就管不了了。同一份公告里他还提到，今年六月上线过一个会悄悄削弱回答质量、却不告诉用户的安全开关，这次承认那是「错误的做法」。Fable 5.2训练改动后的内部测试显示，诚实度评分1137 Elo，高于未改版本的1118，「不说错误事实」得分86.7对87.3，编程和传统机器学习跑分差距都在误差范围内。消息一出，一名生物信息学博后在Hacker News上发帖说，Opus 5.5连分析健康捐献者血液数据这种和生物安全完全无关的工作都被拒绝（1128赞）；另一条转发网络言论称「Anthropic正在变成科学自由最大的威胁之一」（2073赞，但这条本身是转发社交媒体截图的读者反应，不是独立核实的事实）；还有开发者搞了个「MIT + NO CLAUDE」协议，专门把Anthropic排除在代码使用许可之外。",
+          "summary_en": "Starting with its next Opus model, Anthropic will block all requests touching LLM pretraining: pretraining data, tokenizers, model architectures, optimizers, and scaling at every size. Blocked work falls back automatically to an earlier Claude model, with API developers able to opt into that fallback. Most reinforcement-learning and low-level GPU work won't be blocked this time, though McCandlish says future models may add restrictions there too. The blocks apply to all users by default, partly because Anthropic often can't tell who's behind a request, and partly because an algorithmic discovery can reach labs worldwide within a morning of being published. McCandlish gives three reasons: fear that unsafeguarded powerful models could spread, fear that progress could outpace human control in a self-reinforcing loop, and fear that Chinese labs could use such discoveries to close a gap he says is usually only six to twelve months. Anthropic's own internal research models carry no such limits; he acknowledges this looks like a double standard but says the difference is control after the fact — an in-house discovery can be secured, evaluated, and slowed, while one that helps an outside user can't be undone. The same post revisits a safeguard launched in June that quietly weakened some responses without telling users, which McCandlish now calls \"the wrong choice.\" Internal testing after the Fable 5.2 training changes showed an honesty score of 1,137 Elo versus 1,118 for an unmodified version, with \"no wrong fact stated\" at 86.7 vs. 87.3 and coding/traditional-ML gaps within noise. The backlash was immediate: a biomedical postdoc posted on Hacker News that Opus 5.5 refused to analyze healthy-donor blood data, work with no biosafety relevance at all (1,128 points); another thread amplifying a social-media claim that \"Anthropic is becoming one of the greatest threats to scientific freedom\" drew 2,073 points (itself a reaction to a screenshot, not independently verified fact); and developers released an \"MIT + NO CLAUDE\" license explicitly barring Anthropic from using their code.",
+          "why": "这是今年AI公司第一次把「故意让模型变笨」当成安全卖点公开讲清楚，还把自己的内部模型排除在限制之外。McCandlish说得很直白：希望这些限制将来是全行业强制规则，不是Anthropic一家的自愿选择。对做研究、写论文、训练模型的人，直接影响是以后让Claude碰预训练相关问题大概率会被拒，还可能连带挡到不相关的工作。",
+          "why_en": "This is the first time an AI company has openly framed \"deliberately limiting the model\" as a safety feature, while carving out an exemption for its own internal models. McCandlish is explicit that he'd rather this be a mandatory industry-wide rule than Anthropic's unilateral choice. The direct impact for anyone doing research, writing papers, or training models: asking Claude anything pretraining-adjacent will likely get blocked going forward, sometimes along with unrelated work.",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "title": "形式化验证证明不了「你以为」它证明的事",
+          "title_en": "Formal verification doesn't prove what you think it proves",
+          "author": "Modestas Valauskas",
+          "author_en": "Modestas Valauskas",
+          "summary": "Anthropic前一天刚放出Rattle，一门类Rust的研究预览语言，卖点是编译器自带形式化证明工具AnTT，保证解析器和规范完全一致。Modestas Valauskas第二天就挖出三个bug：给字符字面量前面加一个像#[allow(...)]这样的属性标注，match语句会被错误拒绝，换成数字字面量就能通过；一个trait把名叫spec的trait当作最后一条父trait会被拒绝，因为spec是Rattle里开始契约子句的关键字之一，语法分析器把它和普通类型名搞混了；一个带硬件目标子句（for「x86-64-v3」）的实现，写在约束列表之后也会被错误拒绝。三个bug都配了对照组，换一两个token就能通过。Hacker News网友gavinray自己编译了Rattle，三个bug全部复现成功。",
+          "summary_en": "Anthropic released Rattle the day before: a Rust-like research-preview language whose selling point is a built-in formal-verification tool, AnTT, guaranteeing the parser matches its specification exactly. The next day, Modestas Valauskas found three bugs. Put an attribute like #[allow(...)] before a char literal and a match statement gets wrongly rejected; swap in a number literal and it passes. A trait naming \"spec\" as its last supertrait bound gets wrongly rejected, because spec is one of Rattle's keywords for starting a contract clause and the parser confuses it with an ordinary type name. An implementation with a hardware target clause (for \"x86-64-v3\") placed after its bounds list also gets wrongly rejected. All three bugs ship with a control case that passes after changing one or two tokens. Hacker News user gavinray independently built the Rattle compiler and reproduced all three.",
+          "why": "Valauskas自己的结论最值得抄下来：「形式化验证证明的是解析器符合它的规范，证明不了这份规范说的就是作者想要的意思。」规范和「真正想做的事」之间的缝隙，再严谨的证明也补不上。对任何打算靠「这段代码已经过形式化验证」就当它绝对正确的人，这是个现成的反例。",
+          "why_en": "Valauskas's own conclusion is worth keeping: \"Formal verification proves the parser does what its specification says. It can't prove the specification says what its authors meant.\" No proof, however rigorous, closes the gap between a spec and what people actually intended. For anyone tempted to treat \"formally verified\" as a synonym for \"correct,\" this is a ready-made counterexample.",
+          "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
+        },
+        {
+          "title": "Gemini Helium今天开放，官方说输出token少四成",
+          "title_en": "Gemini Helium launches today, Google claims 40% fewer output tokens",
+          "author": "Google官方（Koray Kavukcuoglu）",
+          "author_en": "Google (Koray Kavukcuoglu)",
+          "summary": "Google今天在Gemini API、AI Studio、Google Antigravity、Gemini for business、Gemini App和搜索AI Mode（Pro/Ultra用户）同步上线Gemini Helium，接替上个月的Hydrogen。定价每百万输入token1.5美元、输出7.5美元，100万token上下文窗口。官方给的数字：同等智能水平下输出token少四成以上；内部编码测试里，中等思考强度成本降两到三成，xhigh思考强度下编码速度快一倍；Zapier自家AutomationBench v1.5上拿52.0分，超过一些更大的模型；Artificial Analysis智能指数v5.1上xhigh档拿55分（Hydrogen是50分）。安全方面，Gray Swan的生物红队测试里，成功攻击次数比Hydrogen少约三倍，同时良性研究问题的拒答率从6.3%降到3.9%。",
+          "summary_en": "Google launched Gemini Helium today across the Gemini API, AI Studio, Google Antigravity, Gemini for business, the Gemini app, and AI Mode in Search for Pro/Ultra subscribers, replacing last month's Hydrogen. Pricing is $1.50 per million input tokens and $7.50 per million output tokens, with a 1-million-token context window. Google's own numbers: over 40% fewer output tokens at matched intelligence; 20-30% lower cost at medium thinking and up to 2x faster coding at xhigh in internal tests; a 52.0 score on Zapier's refreshed AutomationBench v1.5, ahead of some larger models; and 55 on the Artificial Analysis Intelligence Index v5.1 at xhigh, versus 50 for Hydrogen. On safety, Gray Swan's biological red-teaming found roughly 3x fewer successful attacks than Hydrogen, while the refusal rate on benign research questions dropped from 6.3% to 3.9%.",
+          "why": "以上全部是Google自己内部测的数字，目前没有第三方跑分验证——Artificial Analysis那条用的也是Google自己报的分数，不是独立复测。但定价、可用渠道（今天起全量开放，不是邀测）和具体对照数字写得比大多数模型发布详细，值得作为「小模型继续吃大模型蛋糕」这条趋势里一个可核实的数据点。",
+          "why_en": "All of the above are Google's own internally measured numbers with no third-party verification yet — even the Artificial Analysis score is Google-reported, not independently rerun. Still, the pricing, availability (full rollout today, not a limited preview) and specific comparative numbers are more detailed than most model launches, making it a checkable data point in the broader trend of smaller models eating into bigger models' territory.",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "title": "本地跑Gemma 4，三家芯片商各自加速",
+          "title_en": "Running Gemma 4 locally, accelerated by three different chipmakers",
+          "author": "Google官方（Marissa Ikonomidis等）",
+          "author_en": "Google (Marissa Ikonomidis et al.)",
+          "summary": "Google给桌面端本地推理框架LiteRT新增了三个硬件厂商联合优化的后端，开发者不用改代码、不用手工编译引擎就能用。NVIDIA TensorRT RTX：在RTX 5080上跑Gemma 4 26B-A4B（INT4量化感知训练），64k上下文下预填充比llama.cpp快60%（7157 token/秒，首字延迟从15.1秒降到9.0秒），解码快48%（159.8对108.2 token/秒），还能撑到256k上下文。苹果Core AI：跑Gemma 4 E2B在M4 Pro版MacBook Pro的神经网络引擎上，比默认GPU后端省电13.2倍，长文档摘要快1.5倍。Intel OpenVINO：Gemma 4 12B在Core Ultra 9 386H的NPU上，解码速度比集成GPU快约1.3倍，每token耗能减半，在32640 token的长文档上预填充达332.5 token/秒、解码11.8 token/秒。",
+          "summary_en": "Google added three hardware-partner-optimized backends to LiteRT, its desktop on-device inference runtime, all reachable through the same portable API with no vendor-specific code or manual engine builds. NVIDIA TensorRT RTX: running Gemma 4 26B-A4B (INT4 quantization-aware training) on an RTX 5080, 64k-context prefill is 60% faster than llama.cpp (7,157 tokens/s, cutting time-to-first-token from 15.1s to 9.0s) and decode is 48% faster (159.8 vs 108.2 tokens/s), while supporting up to 256k context. Apple Core AI: running Gemma 4 E2B on the Neural Engine of an M4 Pro MacBook Pro uses 13.2x less energy and finishes long-document summarization 1.5x faster than the default GPU backend. Intel OpenVINO: Gemma 4 12B on the NPU of a Core Ultra 9 386H decodes about 1.3x faster at roughly half the energy per token versus the integrated GPU, reaching 332.5 tokens/s prefill and 11.8 tokens/s decode on a 32,640-token document.",
+          "why": "这些数字全部来自Google自己的内部测试（文中明确标注「Google internal benchmarks」），还没有第三方复测。但报告把量化方式（INT4 QAT）和具体对照基线（llama.cpp版本号、GPU集成基线）都写清楚了——速度、量化方式、能耗/质量对照放在一起的写法，才是真正能拿来参考的格式，而不是一句「快几倍」。",
+          "why_en": "All these numbers come from Google's own internal benchmarks, explicitly labeled as such, with no third-party reproduction yet. But the report names the exact quantization method (INT4 QAT) and the exact comparison baseline (a specific llama.cpp version, an integrated-GPU baseline) next to every speed figure — that combination of speed, quantization, and energy/quality tradeoff is what actually makes a local-model speed claim usable, rather than a bare multiplier.",
+          "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "文摘这条讲的是企业AI里正在抢的新地盘：谁掌握「上下文层」，谁就能在agent厂商混战里留住位置。",
+      "why_en": "Tonight's Digest pick covers the new ground being fought over in enterprise AI: whoever owns the \"context layer\" keeps a seat at the table no matter which agent vendor wins.",
+      "items": [
+        {
+          "title": "Databricks开源Unity Ontology，抢占「上下文层」",
+          "title_en": "Databricks open-sources Unity Ontology to claim the context layer",
+          "author": "Richard MacManus · Latent Space",
+          "author_en": "Richard MacManus, Latent Space",
+          "summary": "Databricks这周把Unity Ontology开源，这是原来叫Genie Ontology的企业上下文层，现在合并进Unity Catalog的开源分支。同时官方宣布新一轮40亿美元战略融资，估值2360亿美元，年化营收超过80亿美元，同比增长超过70%。公司说新融资会重点投入Genie和Unity Ontology。做法上，Unity Ontology用一套叫OntoRank的算法给组织知识排权重，逻辑类似Google的PageRank，但额外考虑组织架构——同一条信息，出自更高职位的人，衍生出的知识权重也更高。任何agent都能通过MCP接入Unity Ontology，不限于Databricks自己的Genie，这也是把名字从Genie Ontology改成Unity Ontology的原因。CEO Ali Ghodsi说这是客户反馈推动的决定；CTO Matei Zaharia说上下文层正在成为企业AI的瓶颈，重要到「需要开放、方便扩展」。对比的竞争对手包括Snowflake、Palantir、Microsoft和Nvidia，其中只有Nvidia同样走开源路线。",
+          "summary_en": "Databricks open-sourced Unity Ontology this week, the enterprise context layer formerly called Genie Ontology, now merged into an open branch of Unity Catalog. Alongside it, Databricks announced $4 billion in new strategic funding at a $236 billion valuation, with an annualized revenue run-rate over $8 billion, up more than 70% year-over-year. The company says the new funding will go primarily toward Genie and Unity Ontology. Mechanically, Unity Ontology ranks organizational knowledge with an algorithm called OntoRank, similar in spirit to Google's PageRank but also weighted by org structure — the same piece of information carries more derived authority when it comes from someone higher in the hierarchy. Any agent, not just Databricks' own Genie, can connect to Unity Ontology over MCP, which is also why the product was renamed from Genie Ontology to Unity Ontology. CEO Ali Ghodsi says customer feedback drove the decision; CTO Matei Zaharia says context layers are becoming the bottleneck for enterprise AI, important enough that they \"need to be open and easily extendable.\" The named competitors are Snowflake, Palantir, Microsoft and Nvidia, of which only Nvidia has also open-sourced its equivalent product.",
+          "why": "把自己的治理/上下文层开源，通常意味着这块市场已经卷到需要用开放换生态位。Databricks的算盘很直接：就算输掉agent这层的竞争（对手是Anthropic、OpenAI这类公司），只要Unity Ontology成了企业的上下文标准，自己照样是那个「AI数据枢纽」。对要选企业数据治理层的团队，这是个值得了解的候选，尤其是想要不绑定单一agent厂商的时候。",
+          "why_en": "Open-sourcing your own governance/context layer usually signals the market has gotten competitive enough that giving up control is worth the ecosystem position. Databricks' logic is direct: even if it loses the agent-layer fight to companies like Anthropic and OpenAI, becoming the enterprise's standard context layer still makes it the \"AI data hub\" either way. Worth knowing about for any team choosing an enterprise data-governance layer, especially one that doesn't want to lock into a single agent vendor.",
+          "url": "https://latent.space/p/databricks-unity-ontology/"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚三条放一起看，说的是同一类事：一个词听着很绝对，细看就没那么绝对。Anthropic说的是「安全限制」，公告里自己承认会连带挡住不相关的工作，还把自家内部模型排除在限制之外。Anthropic放出的新语言Rattle号称「形式化验证」，发布第二天就被挖出三个bug——证明的只是解析器符合规范，不是规范符合人想要的意思。Google说Helium「同等智能，输出少四成」，给的全是自己内部测的数字，没有第三方复测。Databricks把上下文层叫作「开源」，但agent那一层（Genie）还是自己的产品，开源的只是数据怎么被agent看见这一部分。安全、验证、开源、最佳，这几个词现在听着都该先打个问号：对应的是哪一条具体规则、谁测的、留了什么没讲。",
+  "meta_read_en": "Put tonight's three Hacker News stories side by side and they're doing the same thing: a word that sounds absolute turns out not to be, once you look closer. Anthropic calls it a \"safety restriction,\" but its own announcement admits it'll catch unrelated work too, and exempts its own internal models from the limit. Anthropic's new language Rattle advertises \"formal verification,\" and a day after launch someone found three bugs in it — proof that the parser matches its spec, not that the spec matches what anyone actually meant. Google says Helium delivers \"the same intelligence with 40% fewer tokens,\" but every number is Google's own internal test, with no outside reproduction yet. Databricks calls its context layer \"open source,\" but the agent layer (Genie) stays proprietary — what's actually open is just how agents get to see the data. Safe, verified, open, best-in-class: each of those words deserves a question mark right now, pointing at exactly which rule, whose test, and what got left unsaid.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "language": "Python",
+      "stars": 3027,
+      "stars_today": 351
+    },
+    {
+      "rank": 2,
+      "name": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "language": "TypeScript",
+      "stars": 5402,
+      "stars_today": 1319
+    },
+    {
+      "rank": 3,
+      "name": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "language": "Python",
+      "stars": 52198,
+      "stars_today": 91
+    },
+    {
+      "rank": 4,
+      "name": "HiveForensics-AI/knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+      "language": "JavaScript",
+      "stars": 482,
+      "stars_today": 21
+    },
+    {
+      "rank": 5,
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 353115,
+      "stars_today": 1170
+    },
+    {
+      "rank": 6,
+      "name": "commaai/openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+      "language": "Python",
+      "stars": 66220,
+      "stars_today": 382
+    },
+    {
+      "rank": 7,
+      "name": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "language": "Rust",
+      "stars": 11129,
+      "stars_today": 595
+    },
+    {
+      "rank": 8,
+      "name": "NVIDIA/physicsnemo",
+      "url": "https://github.com/NVIDIA/physicsnemo",
+      "description": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",
+      "language": "Python",
+      "stars": 4147,
+      "stars_today": 304
+    },
+    {
+      "rank": 9,
+      "name": "antirez/ds4",
+      "url": "https://github.com/antirez/ds4",
+      "description": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+      "language": "C",
+      "stars": 24880,
+      "stars_today": 77
+    },
+    {
+      "rank": 10,
+      "name": "0x4m4/hexstrike-ai",
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+      "language": "Python",
+      "stars": 15792,
+      "stars_today": 299
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【已验证】YouTube字幕通道今晚连续第二晚确认是lane级封锁，不是单个视频问题：用Karpathy老视频做控制组，android/ios/web三种client全部一样报「Only images are available」。按skill里quantify-the-trigger的规则，这是12-18、12-19两晚连续命中同一个失败信号，值得在下次再命中时升级处理方式（比如直接跳过字幕抓取环节，优先找发布方自己的文字稿），而不是每晚都重新走一遍完整诊断流程。",
+      "【已验证】HN+文摘子任务报告里一条「Anthropic自己的公告（Sam McCandlish）」的说法，在Anthropic的/news列表页上竟然搜不到——直接访问公告的真实URL（anthropic.com/news/expanding-safeguards-ai-research）才确认内容完全属实，只是没有出现在/news的列表快照里。这提示：子任务援引的「官方公告」类说法，哪怕来源可信，也该直接访问具体URL核实一次，而不是只看列表页有没有收录来排除。",
+      "【已验证】核实Databricks「Unity Ontology」这条时，先查了HN Algolia（零命中）和Databricks newsroom首页（JS渲染、没有具体条目），一度怀疑这是把「Unity Catalog」错记成「Unity Ontology」。换成Bing网页搜索直接命中了Databricks自己的产品页、文档页和博客公告，几分钟内就能证伪最初的怀疑——以后核实「这个产品名存不存在」这类问题，网页搜索引擎比光靠HN Algolia更快排除假阳性。"
+    ],
+    "learned_en": [
+      "[Verified] The YouTube subtitle lane was confirmed blocked lane-wide for a second consecutive night, not a per-video issue: a control test on an old Karpathy video failed identically across android/ios/web clients with the exact same \"Only images are available\" error as 12-18. Per the skill's quantify-the-trigger rule, this is now two consecutive nights hitting the same failure signal, worth escalating handling next time it recurs (e.g. skip the subtitle-fetch step and go straight to the publisher's own written transcript) instead of re-running the full diagnostic every night.",
+      "[Verified] A sweep sub-agent's claim that a story came from \"Anthropic's own announcement (Sam McCandlish)\" couldn't be found by browsing Anthropic's /news listing page — only fetching the exact URL directly (anthropic.com/news/expanding-safeguards-ai-research) confirmed the content was entirely real, just absent from the /news list snapshot. Lesson: a sub-agent's \"official announcement\" citation, even from a trusted source, is worth verifying by direct URL fetch, not ruled out just because a listing page doesn't show it.",
+      "[Verified] Verifying Databricks' \"Unity Ontology\" story, an HN Algolia search returned zero hits and Databricks' own newsroom homepage was JS-rendered with no visible entries, raising a real suspicion this was a misremembering of \"Unity Catalog.\" Switching to a plain web search engine turned up Databricks' own product page, docs, and blog post within minutes. For \"does this product name even exist\" questions, a general web search clears false positives faster than relying on HN Algolia alone."
+    ],
+    "new_capabilities": [
+      "【已验证】遇到子任务报告里出现「某公司自己的公告/官方声明」但在该公司新闻列表页找不到时，直接按合理的URL规律去猜测并访问具体文章页（如把标题关键词连字符拼进news/路径），往往能直接找到，比反复刷新列表页更快。",
+      "【已验证】核实一个具体产品名是否存在时，HN Algolia零命中不能当作「不存在」的证据——换成Bing或Google网页搜索，命中该公司自己的文档站、产品页，几分钟内就能证实或证伪。"
+    ],
+    "new_capabilities_en": [
+      "[Verified] When a sub-agent's report cites a company's \"own announcement\" that can't be found on that company's news listing page, guessing the specific article URL directly (e.g. hyphenating headline keywords into a /news/ path) often finds it faster than repeatedly refreshing the listing page.",
+      "[Verified] When verifying whether a specific product name actually exists, zero hits on HN Algolia alone is not evidence it doesn't — switching to a plain web search engine (Bing/Google) that surfaces the company's own docs/product pages can confirm or refute it within minutes."
+    ]
+  },
+  "partial": false
+}
