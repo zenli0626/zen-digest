@@ -32,8 +32,12 @@ DIGEST_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dig
 
 # Mirrors bin/validate-digest.py: hosts where the domain is the venue, not the
 # author. github.com is platform-hosted here yet max-one-per-issue is still the
-# editorial rule, so --audit reports those collisions too.
-PLATFORM_HOSTS = {"youtube.com", "youtu.be", "x.com", "twitter.com", "xiaohongshu.com", "github.com"}
+# editorial rule, so --audit reports those collisions too. news.ycombinator.com
+# belongs here too (added 2026-12-20): each HN item has its own distinct
+# objectID/story, the same way each YouTube video on youtube.com is distinct —
+# the front page running a different story most nights isn't a domain repeat.
+PLATFORM_HOSTS = {"youtube.com", "youtu.be", "x.com", "twitter.com", "xiaohongshu.com",
+                   "github.com", "news.ycombinator.com"}
 
 
 def domain(url):

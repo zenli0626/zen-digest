@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-20",
+  "banner": "Opus一碰生物就拒绝",
+  "banner_en": "Claude Opus 5.5 blocks any biology-adjacent code",
+  "image": {
+    "src": "digests/img/2026-12-20.jpg",
+    "caption": "Anthropic官网首页配图，与今晚具体事件无直接关联，仅作示意。（图：Anthropic官网）",
+    "caption_en": "A stock image from Anthropic's own homepage, used here only as an illustrative stand-in, not a literal depiction of tonight's story. (Image: Anthropic)"
+  },
+  "actions": [
+    {
+      "text": "打开Paul Koeck这篇复盘，记下具体出错的模式：一个「按owner限定范围」的字段，默认值写成了公开。回头检查自己维护的产品里（后台任务状态页、聊天类UI、任何带实时推送的功能），是不是也有类似字段默认值搞反的情况。约15分钟。",
+      "text_en": "Read Paul Koeck's write-up and note the exact failure pattern: a field meant to scope data by owner defaulted to public instead. Check any product you maintain (a background-job status page, a chat UI, anything with real-time push) for a similar default-scope mistake. About 15 minutes.",
+      "source": "Paul Koeck",
+      "source_en": "Paul Koeck",
+      "source_url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+    },
+    {
+      "text": "读完Cegłowski这篇，挑一个你自己工作里还在默认「写出来的东西=花了功夫/真实发生」的环节（比如招人时的求职信、给客户的书面报告），想清楚接下来打算靠什么验证，而不是继续默认成立。约15分钟。",
+      "text_en": "After reading Cegłowski's essay, pick one process in your own work that still defaults to \"written = effortful or real\" (a cover letter when hiring, a written report handed to a client) and think through what should verify it going forward, instead of assuming the old default still holds. About 15 minutes.",
+      "source": "Maciej Cegłowski",
+      "source_en": "Maciej Cegłowski",
+      "source_url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm"
+    },
+    {
+      "text": "下次团队犹豫要不要上线一个边际功能，先按Lenny's Podcast这条短视频提的问题问自己一遍：这是真觉得有用，还是单纯想要「上线」这个动作带来的满足感。约5分钟，想清楚就行。",
+      "text_en": "Next time your team is debating whether to ship a marginal feature, ask the question this Lenny's Podcast clip poses first: is this because it's genuinely useful, or just for the satisfaction of shipping something. About 5 minutes, just enough to think it through.",
+      "source": "Lenny's Podcast",
+      "source_en": "Lenny's Podcast",
+      "source_url": "https://www.youtube.com/shorts/9eHF1QqbN1A"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚上手：看OpenAI的Codex「持续模式」demo，想想能不能用",
+    "title_en": "Tonight: watch OpenAI's Codex persistent-mode demo and see if it's usable yet",
+    "why": "今晚YouTube这边最实打实的视频就是这个。「持续模式」这功能目前主要面向开发者，是否已经开放到你的套餐还不确定（视频里提到Plus/Pro/Business用量提到三倍，但没细说持续模式本身的开放范围），先去看看视频里的demo和OpenAI自己的开发者文档，再决定要不要找个不重要的小仓库试一把，而不是假设自己现在就能用。",
+    "why_en": "This is tonight's most substantial video on the YouTube side. \"Persistent mode\" is developer-facing, and it isn't clear yet whether it's live on your specific plan (the video mentions 3x usage limits on Plus/Pro/Business but doesn't spell out persistent mode's own availability). Watch the demo and check OpenAI's own developer page first, then decide whether to try it on a small, non-critical repo, rather than assuming it's already available to you.",
+    "time": "20分钟",
+    "time_en": "20 minutes",
+    "steps": [
+      "打开视频（8分钟），重点看「持续模式」那段演示，注意Astra自己去找航拍照片和潮汐数据那个细节",
+      "打开OpenAI的Codex/开发者页面，确认「持续模式」是否已经开放到你用的套餐",
+      "如果开放了，挑一个不重要的小仓库，给Codex一个有明确停止条件的目标任务（比如「把这个目录里的死代码清干净，改完给我看diff」）",
+      "挂几个小时后回来看进度，而不是像平时一样全程盯着",
+      "记下和平时手动盯着用agent相比，这次有什么不一样，方便下次评估要不要常态化用"
+    ],
+    "steps_en": [
+      "Watch the 8-minute video, focusing on the persistent-mode demo, noting the detail where Astra fetches its own aerial photos and tide data",
+      "Open OpenAI's Codex/developer page and confirm whether persistent mode is live on your specific plan",
+      "If it is, pick a small, non-critical repo and give Codex a goal with a clear stopping condition (e.g. \"clean up dead code in this directory and show me the diff when done\")",
+      "Check back after a few hours instead of watching the whole time, the way you normally would",
+      "Note what's actually different from babysitting an agent manually, so you can decide later whether to make this a regular habit"
+    ],
+    "source": "OpenAI",
+    "source_en": "OpenAI",
+    "source_url": "https://www.youtube.com/watch?v=rULRmRt6UT0"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今晚Hacker News三条：Anthropic自己说的安全限制，实际挡住了完全无关的生物信息学工作；Google一个内部权限标记写反，所有人的Gemini聊天标题被实时广播出去；还有一篇重新想「写东西证明你花过功夫」这件事还成不成立。",
+      "why_en": "Tonight's three Hacker News picks: Anthropic's own safety restriction is blocking completely unrelated bioinformatics work in practice; a single flipped internal permission flag broadcast every Gemini user's live chat titles; and an essay rethinking whether \"writing something\" still proves you did the work.",
+      "items": [
+        {
+          "title": "生物信息学博后发帖：Opus 5.5见「生物」就拒",
+          "title_en": "Biomedical postdoc: Opus 5.5 refuses anything tagged \"biology\"",
+          "author": "f6v · Hacker News Tell HN",
+          "author_en": "f6v, Hacker News Tell HN",
+          "summary": "一位生物医学博士后在Hacker News发帖：他们组做人血细胞数据的计算分析，一直在用Claude for Science的100美元专业版折扣套餐，用了大概两个月都挺好。最近几天Opus 5.5开始拒绝碰他的代码，只回一句提示：安全机制标记了session，Details: [bio]。他分析的只是健康捐献者的常规数据，跟生物安全完全不沾边。他还试过让Opus 5.5帮忙写一份申请计算资源的基金提案，同样被拒。帖子里特别提到，同一时间Fable 5.2照样正常工作。帖子发出后迅速冲上1800多赞，评论区有人直接说「Opus 5.5现在除了写网页基本什么代码都不干了」。另一条引用社交媒体截图的帖子说Anthropic正在变成科学自由最大的威胁之一，拿到两千多赞，但这条本身只是转发网友的情绪化评论，不是独立核实的事实。这件事紧接在Anthropic昨天自己公布的安全限制公告后面：公告里列出的被挡类别是预训练数据、分词器、模型架构、优化器和scaling，唯独没提普通的生物信息学分析。",
+          "summary_en": "A biomedical postdoc posted on Hacker News: their group does computational analysis of human blood-cell data, and had been running fine for about two months on a discounted $100 \"Claude for Science\" pro subscription. In the last few days, Opus 5.5 started refusing to touch their code, returning only a one-line message that a safeguard flagged the session, with \"Details: [bio]\". The work in question is routine analysis of healthy-donor data, with no biosafety angle at all. They also had Opus 5.5 refuse to help draft a grant proposal requesting compute resources for a generic bioinformatics tool. The post notes Fable 5.2 keeps working fine on the same tasks. It shot past 1,800 points, with a top comment saying \"Opus 5.5 won't touch any code besides webapps now.\" A separate thread quoting a viral social-media screenshot, \"Anthropic is becoming one of the greatest threats to scientific freedom,\" drew over 2,000 points, though that's amplified reader reaction, not independently verified fact. This lands one day after Anthropic's own safety announcement, which named five blocked categories: pretraining data, tokenizers, model architectures, optimizers, and scaling at any size, ordinary bioinformatics work wasn't on that list.",
+          "why": "昨天Anthropic自己列了五类被挡的东西，今天就冒出一个跟这五类毫不沾边的真实案例。说明安全限制实际触发的范围，比官方公告写的宽得多，而且公告里也没说普通用户被误伤了该怎么申诉。正在用Claude做研究或工程工作的人，这是个该留意的信号：被拒不一定是规则写明的那五类，提示词里有没有「生物」「血液」这类词，可能才是真正触发的条件。",
+          "why_en": "Yesterday Anthropic listed five specific categories its safeguard blocks. Today a real case surfaces that has nothing to do with any of them. The safeguard is triggering on a far wider scope than the announcement described, and there's still no stated appeal path for a user caught by it unfairly. Worth noting for anyone using Claude for research or engineering work: a refusal may not map to the five named categories at all, the word \"biology\" or \"blood\" in your prompt might be the real trigger.",
+          "url": "https://news.ycombinator.com/item?id=50968353"
+        },
+        {
+          "title": "Google的内部消息系统一个字段写反，所有人Gemini聊天标题实时外泄",
+          "title_en": "A flipped field in Google's internal pub/sub exposed every Gemini chat title live",
+          "author": "Paul Koeck",
+          "author_en": "Paul Koeck",
+          "summary": "安全研究者Paul Koeck写了篇技术复盘：Google内部有个叫Punctual的推送系统，每个用户的任务更新流都带一个owner字段，用来限定谁能看到。Gemini给每个用户推送的聊天更新流本该按owner限定范围，结果被错误标成is_public，变成任何人不用登录、不用token、不用猜用户ID就能实时收听全站所有人的聊天更新。聊天标题是根据用户输入的提示词生成的，会在任务完成前就跟着这条更新流一起广播出去，等于别人提问的内容标题被陌生人实时看到。Google确认后给了31337美元漏洞赏金（刻意选的数字，黑客圈里31337是leet的谐音），但从报告到修复花了一个多月。",
+          "summary_en": "Security researcher Paul Koeck published a technical write-up: Google runs an internal push system called Punctual, where every user's task-update stream carries an owner field scoping who can see it. Gemini's per-user chat-update stream should have been scoped the same way, but was mistagged is_public instead, letting anyone listen live to every user's chat updates across the entire service with no login, no token, and no need to guess a user ID. Chat titles, generated from whatever the user typed, rode along inside that same update stream before the chat even finished, meaning a stranger could watch other people's prompt titles appear in real time. Google confirmed the bug and paid a $31,337 bounty (the number is a deliberate leetspeak reference), but it took over a month from report to fix.",
+          "why": "这不是模型安全问题，是普通的后端scope-by-default做错了方向：内部系统的一个标签字段默认值设反，就能让整站用户的隐私数据公开暴露，而且攻击门槛是零。对自己维护类似实时推送/异步任务更新功能的产品（聊天界面、后台任务状态页）来说，这是个具体可查的bug模式：检查自己系统里任何「按owner限定范围」的字段，默认值到底是限定还是公开。",
+          "why_en": "This isn't a model-safety issue, it's an ordinary backend default-scope mistake: a single mistagged field on an internal system exposed every user's private data site-wide, with zero barrier to exploit. For anyone running a similar real-time push or async task-update feature (a chat UI, a background job status page), this is a concrete, checkable bug pattern: go check whether any field in your own system that's supposed to scope by owner actually defaults to scoped, not public.",
+          "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+        },
+        {
+          "title": "AI正在拆掉「写东西证明你花了功夫」这件事",
+          "title_en": "AI is dismantling \"writing something\" as proof you did the work",
+          "author": "Maciej Cegłowski",
+          "author_en": "Maciej Cegłowski",
+          "summary": "Pinboard创始人、随笔作者Maciej Cegłowski把一次会议演讲整理成文章，提出AI短期内最大的两个影响，都跟「证明」有关。第一个是「写作证明努力」这件事彻底失效：以前一封信、一份申请、一篇论文，只要写得像样，就默认说明有人真花了时间和心思，现在这个默认不成立了。第二个是「眼见为实」失效：文字、照片、视频本来是现实的凭证，现在真假做到以假乱真，靠内容本身已经分不出来。他认为招聘、法律、教育这些本来靠文件本身说话的流程，接下来会越来越依赖「谁为谁背书」这种人际链条，而不是文件本身。",
+          "summary_en": "Pinboard founder and essayist Maciej Cegłowski turned a conference talk into an essay arguing AI's two biggest near-term effects both concern proof. First, \"writing as proof of effort\" is collapsing: a well-written letter, application, or paper used to be a reliable signal that someone spent real time and thought on it; that assumption no longer holds. Second, \"seeing is believing\" is collapsing too: text, photos, and video used to be evidence of reality, and now fakes are indistinguishable from the real thing by content alone. He argues hiring, law, and education, processes that used to let a document speak for itself, will increasingly depend on chains of personal vouching between people instead.",
+          "why": "这篇讲的是一个具体可用的判断框架，不是泛泛的「AI很厉害」。对任何流程里现在还默认「写出来的东西=花了功夫/真实发生」的环节（招人时的求职信、合同往来、给客户的报告），这篇提示该提前想清楚：接下来靠什么验证，而不是等出问题才补。",
+          "why_en": "This gives an actually usable framework, not a general \"AI is powerful\" take. For any process that still defaults to \"written = effortful/real\" (a cover letter when hiring, back-and-forth on a contract, a report handed to a client), this is worth reading now, to decide what replaces that assumption before something breaks because of it.",
+          "url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm"
+        }
+      ]
+    },
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今晚YouTube频道大多安静，只有OpenAI自己发了一条实打实的产品视频（放进了今晚上手），Lenny's Podcast剪了两条短视频，各讲一个很具体的产品心理学/方法论机制。",
+      "why_en": "YouTube channels were mostly quiet tonight. OpenAI posted one substantial product video (used as tonight's hands-on), and Lenny's Podcast cut two short clips, each naming one specific product-psychology or methodology mechanism.",
+      "items": [
+        {
+          "title": "为什么团队停不下来发「AI废料」功能",
+          "title_en": "Why teams can't stop shipping \"AI slop\" features",
+          "author": "Lenny's Podcast",
+          "author_en": "Lenny's Podcast",
+          "summary": "Lenny's Podcast剪了一段不到一分半的短视频，用斯金纳那个著名的鸽子实验解释一个现象：鸽子按杆这个动作本身，只要偶尔能换来食物，就会一直按下去，不管大多数时候按了也没用。团队做功能发布也是同一套机制：让人上瘾的是「尝试、上线」这个动作本身带来的那点成就感，不是功能真的有没有用。这解释了为什么明明大部分小功能都不怎么影响核心指标，团队还是停不下来一直发。",
+          "summary_en": "Lenny's Podcast cut an under-90-second clip using B.F. Skinner's famous pigeon experiment to explain a pattern: a pigeon keeps pressing a lever as long as it occasionally pays off in food, regardless of how often pressing does nothing. Shipping features runs on the same mechanism: the hit comes from the act of trying and shipping itself, not from whether the feature actually moves anything. That's the explanation for why teams keep shipping a stream of minor features even when most of them don't move the core metrics at all.",
+          "why": "这条短，但点出一个具体机制，而不是泛泛说「少做无用功能」。下次团队要不要上线某个边际功能犹豫不决时，可以先问一句：这个决定是真觉得它有用，还是单纯想要「上线」这个动作带来的那点满足感。",
+          "why_en": "It's short, but it names an actual mechanism instead of just saying \"ship fewer useless features.\" Next time a team is debating whether to ship a marginal feature, worth asking directly: is this because it's genuinely believed to help, or just for the satisfaction of shipping something.",
+          "url": "https://www.youtube.com/shorts/9eHF1QqbN1A"
+        },
+        {
+          "title": "Google怎么把「设计品味」喂给模型",
+          "title_en": "How Google feeds \"design taste\" into its models",
+          "author": "Lenny's Podcast",
+          "author_en": "Lenny's Podcast",
+          "summary": "另一条Lenny's Podcast的短视频提到一个具体做法：Google内部真有设计师专门对着模型反复改提示词，往「极致」方向试，然后人工挑出最好和最差的几个结果。这些被标注过的输出不只是用来改一次，而是直接变成微调数据和奖励模型的训练信号：好的设计选择被奖励，差的（比如「整个界面全是米色」「一股荧光绿」「死气沉沉的黑」）被惩罚。换句话说，设计品味不是靠写一条规则教给模型，而是把「挑选」这个动作本身变成训练数据。",
+          "summary_en": "Another Lenny's Podcast short names a specific technique: Google has in-house designers prompt-iterate against a model toward extremes, then manually pick the best and worst outputs. Those labeled outputs don't just fix one response, they become fine-tuning data and reward-model signal directly: good design choices get rewarded, bad ones (like an interface that's \"all beige,\" \"all neon,\" or \"flat, lifeless black\") get penalized. In other words, design taste isn't taught to the model by writing a rule, it's taught by turning the act of picking itself into training data.",
+          "why": "这条短但给了一个能直接抄的具体方法：与其写一长串「请用好看的配色」这类提示词，不如把「挑出最好/最差的几个版本」这个动作本身当成反馈机制的一部分，反复用在自己产品的审核流程里。",
+          "why_en": "Short, but it hands over a method worth copying directly: instead of writing a long prompt asking for \"nice-looking colors,\" turn the act of picking the best and worst outputs into part of your own review loop's feedback mechanism, repeated over time.",
+          "url": "https://www.youtube.com/shorts/x8KhPIN4RrA"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚这三条放在一起看，其实是同一件事在不同层发生：原来默认「成立」的边界，现在都得重新核实。Anthropic公告里写的是五类被挡的事，实际触发范围显然比那五类宽得多；Google内部那套「按owner限定范围」的系统，默认值写反就能让全站数据公开；而Cegłowski说的更根本：连「写出一段像样的文字」本身能不能证明背后有人花了功夫，现在也靠不住了。三件事的共同点是，原来靠「规则写了什么」「默认值该是什么」「写得出来就算数」这几件事本身去验证，现在都得往下一层查实际发生了什么。开发者George Hotz对Anthropic这次限制的说法比较刺耳，他认为这更像是一次「炒作式营销」，而不是真的技术性安全措施，不一定对，但提醒了一件事：面对任何一家公司自己定义的「安全」「限定范围」「验证通过」，先假设说的和做的之间有缝，再去查缝在哪，比直接采信更稳妥。",
+  "meta_read_en": "Put tonight's three stories side by side and they're the same failure happening at different layers: boundaries that used to just be assumed now all need checking. Anthropic's announcement named five blocked categories, but the real trigger scope is clearly wider than that list. Google's internal owner-scoping system exposed site-wide data the moment one default value got flipped. And Cegłowski's point runs deeper still: even \"a well-written piece of text\" no longer reliably proves a person put in the effort behind it. What connects all three is that something used to be verified by just checking what the rule said, what the default should be, or whether the writing looked competent, now each one needs checking against what actually happened underneath. Developer George Hotz's take on Anthropic's restriction is blunter than most, calling it closer to outrage marketing than a real technical safety measure. He may not be right, but the instinct is useful: whenever a company defines its own \"safe,\" \"scoped,\" or \"verified,\" assume there's a gap between what it says and what it does, and go check where the gap is, rather than taking the label at face value.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "language": "Python",
+      "stars": 4361,
+      "stars_today": 1240
+    },
+    {
+      "rank": 2,
+      "name": "HiveForensics-AI/knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+      "language": "JavaScript",
+      "stars": 858,
+      "stars_today": 327
+    },
+    {
+      "rank": 3,
+      "name": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "language": "TypeScript",
+      "stars": 7011,
+      "stars_today": 1369
+    },
+    {
+      "rank": 4,
+      "name": "ag-ui-protocol/ag-ui",
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+      "language": "TypeScript",
+      "stars": 23384,
+      "stars_today": 57
+    },
+    {
+      "rank": 5,
+      "name": "1jehuang/jcode",
+      "url": "https://github.com/1jehuang/jcode",
+      "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+      "language": "Rust",
+      "stars": 23092,
+      "stars_today": 180
+    },
+    {
+      "rank": 6,
+      "name": "antirez/ds4",
+      "url": "https://github.com/antirez/ds4",
+      "description": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+      "language": "C",
+      "stars": 25069,
+      "stars_today": 202
+    },
+    {
+      "rank": 7,
+      "name": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "language": "Python",
+      "stars": 52831,
+      "stars_today": 613
+    },
+    {
+      "rank": 8,
+      "name": "google-research/harness2",
+      "url": "https://github.com/google-research/harness2",
+      "description": "",
+      "language": "Python",
+      "stars": 30990,
+      "stars_today": 352
+    },
+    {
+      "rank": 9,
+      "name": "SnailSploit/Claude-Red",
+      "url": "https://github.com/SnailSploit/Claude-Red",
+      "description": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface, from SQLi to shellcode, EDR evasion to exploit development.",
+      "language": "Python",
+      "stars": 13005,
+      "stars_today": 188
+    },
+    {
+      "rank": 10,
+      "name": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "language": "Rust",
+      "stars": 11833,
+      "stars_today": 533
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【已实现】连续两晚（12-18、12-19）看起来像lane级字幕封锁的现象，今晚找到并验证了真正的根因：`--skip-download`配合强制`-f 18`在视频格式因缺PO token解析不了时会抛**致命**错误而不是警告，导致整个流程在字幕写入之前就中断，哪怕从来不下载视频本身。加一个`--ignore-no-formats-error`参数，就能把这个错误降级成非致命警告，字幕照常下载。用老视频做控制组独立复现验证过（Karpathy「How I use LLMs」，完整下载1.23MB/约11万词字幕），同晚6个候选视频也全部成功。已把这个发现写进daily-digest SKILL.md，建议作为默认调用方式，观察几晚后再考虑精简掉原来的五信号排查文字。",
+      "【已实现】`bin/check-domain-reuse.py`之前没把news.ycombinator.com列为platform host（和youtube.com/x.com/github.com不同），导致每晚HN条目哪怕是完全不同的故事也会被当成「域名重复」误报。已加入PLATFORM_HOSTS列表，逻辑和其他平台host一致：HN每条都有独立objectID，就像YouTube每个视频都是独立内容。",
+      "【已验证】今晚YouTube 9个频道里只有3个在48小时窗口内发过东西，且多数是几十秒的Shorts预告片，不是完整节目——核对了全部9个频道的RSS原始dump，确认是真安静而不是抓取失败。"
+    ],
+    "learned_en": [
+      "[Implemented] The apparent lane-wide subtitle block seen two nights running (12-18, 12-19) had a real root cause found and fixed tonight: combining `--skip-download` with a forced `-f 18` throws a FATAL error (not a warning) when the video format can't resolve without a GVS PO token, aborting the whole run before subtitles are written, even though the video format never matters since nothing is ever downloaded. Adding `--ignore-no-formats-error` downgrades that to a non-fatal warning and subtitles download normally. Independently verified with the old-video control (Karpathy's \"How I use LLMs,\" a full 1.23MB/~110k-word VTT) plus 6 same-night candidates. Written into daily-digest SKILL.md as the new default invocation; plan to retire the old five-signal escalation prose once a few more nights confirm it holds.",
+      "[Implemented] `bin/check-domain-reuse.py` didn't list news.ycombinator.com as a platform host (unlike youtube.com/x.com/github.com), so a genuinely different HN story every night was being flagged as a false-positive \"domain repeat.\" Added it to PLATFORM_HOSTS on the same logic as the other platform hosts: each HN item has its own distinct objectID, the same way each YouTube video is distinct content.",
+      "[Verified] Only 3 of tonight's 9 YouTube roster channels posted anything inside the 48h window, and most of it was short, teaser-length Shorts rather than full episodes. Confirmed by reading the full RSS dump for all 9 channels, not just the filtered cut, so this is a genuinely quiet roster night, not a fetch failure."
+    ],
+    "new_capabilities": [
+      "【已验证】遇到「-f 18导致Only images are available / Requested format is not available」这种格式协商报错时，先确认是不是报错本身是fatal级别（会中断整个yt-dlp流程），再决定要不要加`--ignore-no-formats-error`——这个参数和`-f 18`/`en-orig`可以一起用，不冲突。",
+      "【已验证】核实一个「某平台连续多天封锁」的说法时，不要只信子任务报告——自己单独跑一次同样的命令、同样的控制组视频，复现成功再写进技能文件。今晚这样做抓出了子任务报告和实际根因之间的关键差异（是致命错误中断，不是真的平台级封锁）。"
+    ],
+    "new_capabilities_en": [
+      "[Verified] When hitting a \"-f 18 causes Only images are available / Requested format is not available\" format-negotiation error, first check whether the error itself is fatal-level (aborts the whole yt-dlp run) before deciding whether `--ignore-no-formats-error` is the fix — it combines cleanly with `-f 18`/`en-orig`, no conflict.",
+      "[Verified] When verifying a claim that \"a platform has been blocked for several days running,\" don't just trust a sub-agent's report, independently rerun the same command against the same control video and confirm the reproduction before writing it into a skill file. Doing that tonight caught the real gap between the sub-agent's report and the actual root cause (a fatal-error abort, not a true platform-wide block)."
+    ]
+  },
+  "partial": false
+}
