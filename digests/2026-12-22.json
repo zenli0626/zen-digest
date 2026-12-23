@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-22",
+  "banner": "英伟达卖芯片改成租芯片",
+  "banner_en": "Nvidia stops selling chips, starts leasing them",
+  "image": {
+    "src": "digests/img/2026-12-22.jpg",
+    "caption": "黄仁勋接受No Priors播客年度专访，图为该期节目封面。（图：No Priors Podcast）",
+    "caption_en": "Jensen Huang's annual No Priors podcast interview; the image is the episode's own cover art. (Image: No Priors Podcast)"
+  },
+  "actions": [
+    {
+      "text": "如果你或你的agent是通过自助API账户（没有客户经理对接）在调用Claude Opus 5.6，去Anthropic的changelog页确认一下：现在默认留存数据30天，想要零留存（ZDR）得走Verification Portal单独申请。如果是通过OpenRouter路由模型调用，直接在隐私设置里打开「仅Verified ZDR」，相当于多一层第三方审计背书，不用等Anthropic那边批。约10分钟。",
+      "text_en": "If you or your agents call Claude Opus 5.6 through a self-serve API account (no account team), check Anthropic's changelog page: data now defaults to 30-day retention, and Zero Data Retention needs a separate application through the Verification Portal. If you route model calls through OpenRouter instead, just turn on \"Verified ZDR only\" in privacy settings, a third-party-audited guarantee with no need to wait on Anthropic's approval. About 10 minutes.",
+      "source": "Anthropic / OpenRouter",
+      "source_en": "Anthropic / OpenRouter",
+      "source_url": "https://openrouter.ai/blog/announcements/verified-zdr/"
+    },
+    {
+      "text": "按Suno产品负责人Jack的说法套一下自己：如果某个agent现在能把一个人的产出放大5倍，盯着它产出、把关质量的人力大概率也该跟着往上调，而不是想着「agent来了可以少配人」。挑一个你现在已经在用agent代工的环节，算一下实际的「人力：agent产出」比例，想清楚是不是该加派复核的人手。约15分钟。",
+      "text_en": "Apply Suno's product chief Jack's logic to your own setup: if an agent now multiplies one person's output 5x, the headcount reviewing and quality-checking that output probably needs to scale up too, not shrink. Pick one place where you're already letting an agent do the work, work out the real people-to-agent-output ratio, and decide whether it needs more review capacity. About 15 minutes.",
+      "source": "Lenny's Podcast",
+      "source_en": "Lenny's Podcast",
+      "source_url": "https://www.youtube.com/watch?v=jYb8SDka3aw"
+    },
+    {
+      "text": "如果你在经营个人或BY的某个社交账号，照Zara Zhang的方法复盘一次：导出过去一年所有帖子的数据（浏览量、新增关注者），按涨粉效果排序，大概率会发现少数几条贡献了大部分增长。找出这几条的共同点，下周按这个模式多发几条，别再平均用力。约20分钟。",
+      "text_en": "If you run a personal or BY social account, do Zara Zhang's audit once: export every post from the past year (views, new followers), sort by actual follower growth, and you'll likely find a handful of posts drove most of it. Find what those posts have in common, and post more like them next week instead of spreading effort evenly. About 20 minutes.",
+      "source": "Zara Zhang",
+      "source_en": "Zara Zhang",
+      "source_url": "https://www.youtube.com/watch?v=-KTIBg9DDKI"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚上手：把一个网站的请求录成能直接调用的API客户端",
+    "title_en": "Tonight: turn a website's traffic into a working API client",
+    "why": "今晚GitHub trending第四名就是这个工具：装好以后给它一个网站和一个目标（比如「抓这个招聘页所有职位」），它打开浏览器录下网络请求，自动生成一份能跑的Python/TS客户端代码，不用再手动开DevTools、抄cURL命令。装进Claude Code之后，以后碰到没有公开API的网站，直接让agent去生成一个客户端就行。",
+    "why_en": "Tonight's #4 trending repo on GitHub does exactly this: give it a website and a goal (\"fetch every job on this careers page\"), it drives a browser, records the network traffic, and writes back a working Python/TS client, no manual DevTools or cURL copying needed. Install the matching skill into Claude Code and any future no-public-API site becomes a one-line ask instead of a scraping project.",
+    "time": "20分钟",
+    "time_en": "20 minutes",
+    "steps": [
+      "装CLI：uv tool install reverse-api-engineer（没装uv就用 pip install reverse-api-engineer）",
+      "可选但推荐：给Claude Code装上配套技能 npx skills add kalil0321/reverse-api-engineer，让agent知道怎么调这个工具",
+      "跑 reverse-api-engineer，输入一个目标，比如「fetch all jobs from <某招聘页URL>」",
+      "浏览器会打开，按提示操作或者让agent自己点，关掉浏览器后它会在 ./scripts/ 下生成客户端代码",
+      "跑一下生成的 example_usage.py，确认真能拿到数据，再决定要不要把这个客户端用进自己的项目"
+    ],
+    "steps_en": [
+      "Install: uv tool install reverse-api-engineer (or pip install reverse-api-engineer if you don't have uv)",
+      "Optional but worth it: npx skills add kalil0321/reverse-api-engineer so Claude Code knows how to drive the tool",
+      "Run reverse-api-engineer and give it a goal, e.g. \"fetch all jobs from <some careers page URL>\"",
+      "A browser opens; navigate yourself or let the agent drive, then close it, the client lands under ./scripts/",
+      "Run the generated example_usage.py to confirm it actually pulls real data before deciding whether to use it for real"
+    ],
+    "source": "kalil0321",
+    "source_en": "kalil0321",
+    "source_url": "https://github.com/kalil0321/reverse-api-engineer"
+  },
+  "sources": [
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今晚YouTube三条都挺实打实：黄仁勋自己上节目认错，顺带公布英伟达一个大的商业模式转向；Suno产品负责人讲了个具体的PM配比心法；还有个涨粉博主把自己一年700条推文拆解成了可复制的打法。",
+      "why_en": "Tonight's three YouTube picks all have real substance: Jensen Huang went on a podcast to own up to a personal mistake and, in the same breath, announced a major business-model shift at Nvidia; Suno's product chief named a concrete PM-staffing rule; and a growth-focused creator broke down a year of 700 tweets into a repeatable playbook.",
+      "items": [
+        {
+          "title": "黄仁勋认错复出，英伟达芯片改租不卖",
+          "title_en": "Jensen Huang returns after a personal scandal, Nvidia pivots from selling chips to leasing them",
+          "author": "No Priors Podcast",
+          "author_en": "No Priors Podcast",
+          "summary": "No Priors年度专访一开场，主持人问黄仁勋这一个月发生了什么，他直接说：「我犯过很深的个人错误，对妻子不忠，这让我羞愧。」他说这件事因为英伟达的地位没能留在私人范围，伤害了公司、员工和信任他的人，现在要把这段教训用在做更好的父亲、丈夫和领导者上。访谈随后转向实打实的业务内容：英伟达正把芯片卖断的模式改成贯穿整条供应链持续持有所有权的租赁模式，官方说法是配合出口管制合规，但黄仁勋也直言这会是公司「最大的经常性收入业务之一」。同时公司新设了直接向董事会汇报的首席合规官，第一次从情报界招了人，网络安全团队也在扩编。关于接班人，他说英伟达刻意不设「钦定继承人」这种单一人选，理由是容易引发内斗，转而在搭建一个由多名专家组成、能各自补位的「临时首席运营团队」式接班体系。",
+          "summary_en": "Opening No Priors' annual Jensen Huang interview, the hosts asked what the past month has been like. Huang answered directly: \"I've made deep personal mistakes... I was unfaithful to my wife,\" saying he's ashamed, and that because of who Nvidia is, his personal mistakes didn't stay personal, hurting the company, employees, and people who count on him. He said he's channeling the lesson into being a better father, husband, and leader. The interview then turned to business substance: Nvidia is shifting from selling chips outright to a leasing model that keeps it holding ownership through the entire supply chain, officially framed as export-control compliance, though Huang called it directly one of the company's \"largest recurring revenue businesses.\" The company also created a new Chief Compliance Officer reporting straight to the board, made its first hires from the intelligence community, and is expanding its cybersecurity team. On succession, Huang said Nvidia deliberately avoids naming a single heir apparent since that invites infighting, building instead toward an \"interim chief operating team\" model with several experts who can cover for each other.",
+          "why": "访谈本身是他自己的话，不是转述，这点值得先说清楚。真正跟GTM相关的是后半段：把硬件从「卖断」改成「持续持有所有权的租赁」，本质是把一次性交易变成经常性收入，这个思路不只适用于芯片，任何重资产、高价值的To B产品都能参考这套「合规是外壳，订阅制是里子」的打法。",
+          "why_en": "The interview is in his own words, not a paraphrase, worth noting upfront. The GTM-relevant part is the second half: converting hardware from a one-time sale to leasing with retained ownership turns a transaction into recurring revenue. That playbook, compliance as the stated reason, subscription economics as the real one, generalizes beyond chips to any heavy, high-value B2B product.",
+          "url": "https://www.youtube.com/watch?v=RW2ExRs1U3o"
+        },
+        {
+          "title": "Suno产品负责人：模型越强，越需要更多PM",
+          "title_en": "Suno's product chief: the stronger the model, the more PMs you need",
+          "author": "Lenny's Podcast",
+          "author_en": "Lenny's Podcast",
+          "summary": "Suno产品负责人Jack在Lenny's Podcast上说了两件反直觉的事。第一，Suno先跟华纳、BMG、Believe三大版权方合作，用新模型重新训练，换来的是跟艺人分成版税。华纳CEO Robert Kinsel在财报电话会上把这称为「分水岭时刻」：第一家真金白银给艺人付版税的AI公司。第二，关于PM这个岗位，Jack说自己一开始以为AI会让团队整体精简，PM也不例外，结果发现正好相反：过去十年，一个PM平均带8到10个工程师，但PM管的其实不是人，是这些人产出的那条roadmap。现在这8到10个工程师靠AI杠杆，产出能顶过去50个工程师，roadmap的体量跟着涨了5倍，要维持同样的把关密度，PM跟工程师的配比反而要往上调，不是往下砍（他也补了一句，不是真按5倍去加PM，这里有规模效应）。",
+          "summary_en": "Suno product chief Jack made two counterintuitive points on Lenny's Podcast. First, Suno partnered with Warner, BMG, and Believe, retrained its models with them, and in exchange started revenue-sharing royalties with artists. Warner CEO Robert Kinsel called this a \"watershed moment\" on an earnings call: the first AI company to actually pay artist royalties. Second, on the PM role: Jack said he initially assumed AI would shrink every team including PMs, and found the opposite. The old industry ratio was one PM per 8-10 engineers, but a PM was never managing the people, they were managing the roadmap those people produced. Now that the same 8-10 engineers can do the work of 50 with AI leverage, the roadmap's scope grew roughly 5x, so keeping the same level of oversight needs a higher PM-to-engineer ratio, not a lower one (he added this isn't literally hiring 5x more PMs, there are economies of scale).",
+          "why": "这是他自己对公司内部招聘趋势的解读，不是独立核实的行业数据，但给了一个具体可检验的框架：评估AI对某个岗位的冲击，不能只看「这个人现在做的事AI能不能做」，还要看AI把产出放大之后，把关这些产出需要多少人力。",
+          "why_en": "This is his own read of internal hiring trends, not independently verified industry data, but it offers a concrete, testable framework: judging AI's impact on a role isn't just about whether AI can do what that person does today, it's also about how much oversight capacity the amplified output now needs.",
+          "flag": "PM配比该涨的论证来自Suno内部管理层自己的观察，没有外部数据印证，当作一个值得检验的框架读，不是已证实的行业趋势。",
+          "flag_en": "The PM-ratio argument is Suno management's own internal read, not externally verified data, treat it as a testable framework, not a confirmed industry trend.",
+          "url": "https://www.youtube.com/watch?v=jYb8SDka3aw"
+        },
+        {
+          "title": "一年700条推文，61%的新粉丝来自其中34条",
+          "title_en": "700 tweets in a year, 61% of new followers came from just 34 of them",
+          "author": "Zara Zhang",
+          "author_en": "Zara Zhang",
+          "summary": "AI内容策展人Zara Zhang拆解了自己一年涨7万粉的具体打法：发了将近700条推文，用自己在做的分析工具Pomelo跑了一遍数据后发现，61%的新增关注者只来自其中34条。她总结出的具体做法包括：盯着自己的推荐流调整口味、像人一样认真回复评论、一天发三次、对热点快速反应而不是憋大招、用随意口语化的语气写、把「显而易见」的话也发出来、露脸出镜。她把这套复盘流程也做进了Pomelo：把自己的历史数据喂进去，让工具自动生成一份带具体结论的分析页。",
+          "summary_en": "AI content curator Zara Zhang broke down the specific playbook behind growing 70k followers in a year: close to 700 posts, and after running the numbers through Pomelo (an analytics tool she's building), she found 61% of new followers came from just 34 of those posts. Her playbook includes tuning your own feed, replying to comments like a real person, posting three times a day, reacting fast to what's current instead of saving up for a big reveal, writing in a casual spoken tone, posting things that feel \"too obvious,\" and showing your face. She built this same audit into Pomelo itself: feed it your own historical data and it generates an analysis page with concrete conclusions.",
+          "why": "跟「该发什么」比起来，更有用的是这套复盘方法本身：把自己过去发的内容按涨粉效果排序，而不是凭感觉判断哪条「写得好」。这个动作谁都能照搬，不需要她的工具也能手动做一遍。",
+          "why_en": "More useful than the specific content tips is the audit method itself: rank your own past posts by actual follower growth, instead of judging by gut feel which ones \"read well.\" Anyone can copy this move by hand, no need for her specific tool.",
+          "url": "https://www.youtube.com/watch?v=-KTIBg9DDKI"
+        }
+      ]
+    },
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今晚Hacker News上最大的事还是Anthropic：上周五公布的「不许用Claude做预训练研究」政策这几天持续发酵（Mistral CEO、Musk、LeCun都下场批评），刚好赶上Opus/Sonnet 5.6在周一发布，而发布的同一天，Anthropic另外收紧了一项更具体的东西：自助API客户的默认数据留存政策。",
+      "why_en": "Tonight's biggest Hacker News thread is still Anthropic: last Friday's \"no outside pretraining research on Claude\" policy kept escalating this week (Mistral's CEO, Musk, and LeCun all weighed in), right as Opus and Sonnet 5.6 launched on Monday, the same day Anthropic tightened something more specific: the default data-retention policy for self-serve API customers.",
+      "items": [
+        {
+          "title": "Opus 5.6自助API客户，默认留存数据30天",
+          "title_en": "Opus 5.6 defaults self-serve API customers to 30-day data retention",
+          "author": "Anthropic 官方",
+          "author_en": "Anthropic",
+          "summary": "Anthropic在12月21日的changelog里说清楚：Free、Pro、Max、Ultra这些消费端套餐（包括Claude Code）留存政策不变。真正变的是企业和自助API客户。有专属客户经理对接的企业客户，Opus 5.6依然能申请零数据留存（ZDR），推荐做法是走一套叫Enterprise Frontier Safeguards的方案，自己加密存储数据，Anthropic的系统只负责自动监控滥用。但对没有客户经理的自助API客户来说，Opus 5.6现在默认就留存数据，由Anthropic或云平台存30天再删除（部分情形除外）。想要零留存，得去一个叫Verification Portal的页面单独申请。这条changelog自己也挂着一条625赞的Hacker News讨论串，评论区不少开发者对「默认留存」这个新默认值不满。这条变化跟上周五公布的「不让Claude碰外部预训练研究」是两件独立的事，但赶在一起发生：一个收紧了Claude能帮你做什么，一个收紧了你的数据会被存多久，背后的反弹这几天还在涨，连Mistral CEO Arthur Mensch都在X上公开引用自己参与的Chinchilla论文说「这不是报答前人的方式」，Musk和LeCun也都公开站在批评一边，一份抵制用的MITNC-1.0协议（MIT协议+专门禁止Anthropic使用）这几天被几千个GitHub仓库采用。",
+          "summary_en": "Anthropic's December 21 changelog spells it out: consumer plans (Free, Pro, Max, Ultra, including Claude Code) see no change. What actually changed is enterprise and self-serve API customers. Enterprise customers with an account team can still get Zero Data Retention on Opus 5.6, recommended via something called Enterprise Frontier Safeguards, where the customer encrypts and stores their own data and Anthropic's systems only monitor for abuse automatically. But self-serve API customers without an account team now default to data retention: Anthropic or the cloud provider stores it for 30 days before deleting (with limited exceptions). Getting zero retention requires a separate application through something called the Verification Portal. The changelog page itself carries a 625-point Hacker News discussion, with plenty of developers unhappy about the new default. This is a separate policy from last Friday's block on Claude helping with outside pretraining research, but the two landed in the same week: one narrows what Claude will help you do, the other narrows how long your data sits around. The backlash against the pretraining block kept growing this week: Mistral CEO Arthur Mensch publicly cited his own Chinchilla scaling-law paper on X to say \"not a great way of paying back what you learned from others,\" with Musk and LeCun both publicly siding with the critics, and a protest license (MITNC-1.0, MIT plus a clause specifically barring Anthropic) has been adopted by several thousand GitHub repos this week.",
+          "why": "如果你或你的agent是通过自助API账户在用Claude（不是企业客户经理那种），这条政策变化会直接影响到你，不是旁观新闻。顺手确认一下自己是不是受影响，比看完就划走更值。",
+          "why_en": "If you or your agents use Claude through a self-serve API account rather than an enterprise relationship, this policy change directly affects you, it isn't background noise. Worth a two-minute check on whether you're affected, more useful than just reading past it.",
+          "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "今晚文摘这边最值得看的是OpenAI新开的一个邀请制项目：挑几家公司尝鲜还没公开的最强模型，换来的是一批相当具体的性能数字。",
+      "why_en": "Tonight's most worthwhile 文摘 pick is a new invite-only program from OpenAI: a handful of companies get early access to its most capable not-yet-public model, in exchange for some genuinely concrete performance numbers.",
+      "items": [
+        {
+          "title": "OpenAI挑人尝鲜GPT-Ada，一个案例把芯片设计基准分数翻倍",
+          "title_en": "OpenAI hand-picks early GPT-Ada users; one case doubles a chip-design benchmark score",
+          "author": "OpenAI 官方",
+          "author_en": "OpenAI",
+          "summary": "OpenAI上线了一个叫Voyager的新项目：挑一小批公司和研究机构，让他们在模型还没公开发布之前就用上，目前拿到名额的包括AMD、Shopify、Higgsfield、Epic Games和Diode Computers，想加入目前只能填表申请，不是谁都能用。第一个放进Voyager的模型叫GPT-Ada。官方给出的几个具体数字：在SemiAnalysis做的芯片设计基准GDPx上，GPT-Ada拿到37.1分，是Claude Fable 5.2（15.6分）的两倍多；在给自己推理服务做内核优化这件事上，官方说经SemiAnalysis验证过，GPT-Ada写的代码能把一笔假设的1亿美元硬件账单压到2800万美元；一名工程师用GPT-Ada在两天内带着约70个agent、花费三千多个agent小时，从零写出了一个定制JavaScript引擎，整个过程工程师自己只打了约四千字的提示词。能不能用上GPT-Ada不取决于你愿不愿意付钱，取决于OpenAI选不选你。",
+          "summary_en": "OpenAI launched a new program called Voyager: a small group of companies and research organizations get access to not-yet-public models. Current partners include AMD, Shopify, Higgsfield, Epic Games, and Diode Computers; anyone else can only apply and wait. The first model in Voyager is GPT-Ada. OpenAI's own concrete numbers: on GDPx, a chip-design benchmark built by SemiAnalysis, GPT-Ada scored 37.1, more than double Claude Fable 5.2's 15.6; on optimizing the kernels behind its own inference service, OpenAI says SemiAnalysis validated that GPT-Ada's code could cut a hypothetical $100 million hardware bill to as little as $28 million; and one engineer used GPT-Ada to orchestrate roughly 70 agents over 3,000 cumulative agent-hours across two days to build a custom JavaScript engine from scratch, writing only about 4,000 words of prompts themselves. Whether you get to use GPT-Ada isn't about whether you're willing to pay, it's about whether OpenAI picks you.",
+          "why": "这不是一次公开发布，是邀请制内测，普通开发者现在用不上。真正该记的是那几个数字背后的信号：芯片设计和基础设施优化这类曾经需要几十上百个专家团队的事，现在一个模型加几十个agent就能摸到。如果你的工作跟基础设施、硬件、底层性能优化沾边，这是个该盯着后续开放节奏的项目。",
+          "why_en": "This isn't a public launch, it's invite-only early access, an ordinary developer can't use it today. What's worth remembering is the signal behind those numbers: chip design and infrastructure optimization, work that used to need teams of dozens of specialists, is now within reach of one model plus a few dozen agents. If your work touches infrastructure, hardware, or low-level performance tuning, this is a program worth tracking as it opens up further.",
+          "url": "https://openai.com/index/voyager/"
+        }
+      ]
+    }
+  ],
+  "meta_read": "把今晚这几条摆在一起看，有个共同的动作：几家公司都在把原来一次性、默认开放的关系，换成分层、要申请的关系。英伟达把芯片从卖断改成租赁，本质是把一锤子买卖换成持续绑定的客户关系；Anthropic把「谁能用Claude做什么研究」「你的数据留多久」都从默认开放改成默认收紧、特殊情况才能申请放开；OpenAI最强的模型直接跳过公开发布，先挑几家公司试。连Suno的版税分成也是同一个逻辑的另一面：以前模型训练直接拿别人的东西不用谈，现在换成了谈好的、对方同意的那种关系。这些公司嘴上说的理由各不相同（合规、安全、商业化节奏），但做的事情都是同一件：把原来不用问就能用的东西，变成要先申请、被挑中才能用的东西。值得留意谁在做申请方，谁在做被挑方，这个位置以后大概率会越来越重要。",
+  "meta_read_en": "Put tonight's stories side by side and there's a common move: several companies are converting what used to be one-time, default-open relationships into tiered, apply-first ones. Nvidia is turning chips from an outright sale into a leasing relationship that keeps the customer bound in. Anthropic is turning both what you can research with Claude and how long your data sits around from default-open to default-restricted, with an application required to get the old freedom back. OpenAI's strongest model skips public release entirely and goes to a hand-picked few companies first. Suno's artist royalty-sharing is the flip side of the same logic: training used to just take what it needed without asking, now it's an agreed, opted-in relationship instead. The stated reasons differ (compliance, safety, pacing a rollout), but the underlying move is the same: things that used to be available without asking are becoming things you apply for and might get picked for. Worth watching which side of that, applicant or picker, you and the tools you depend on end up on.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "language": "Python",
+      "stars": 8942,
+      "stars_today": 2518
+    },
+    {
+      "rank": 2,
+      "name": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "language": "Python",
+      "stars": 8277,
+      "stars_today": 2312
+    },
+    {
+      "rank": 3,
+      "name": "deepseek-ai/3FS",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+      "language": "C++",
+      "stars": 12167,
+      "stars_today": 568
+    },
+    {
+      "rank": 4,
+      "name": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "language": "Python",
+      "stars": 7952,
+      "stars_today": 324
+    },
+    {
+      "rank": 5,
+      "name": "google/skills",
+      "url": "https://github.com/google/skills",
+      "description": "Agent Skills for Google products and technologies",
+      "language": "Python",
+      "stars": 26761,
+      "stars_today": 117
+    },
+    {
+      "rank": 6,
+      "name": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "description": "3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "language": "Python",
+      "stars": 54232,
+      "stars_today": 828
+    },
+    {
+      "rank": 7,
+      "name": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "description": "Vibe-Trading: Your Personal Trading Agent",
+      "language": "Python",
+      "stars": 42470,
+      "stars_today": 838
+    },
+    {
+      "rank": 8,
+      "name": "NVIDIA/garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "description": "the LLM vulnerability scanner",
+      "language": "Python",
+      "stars": 12552,
+      "stars_today": 1025
+    },
+    {
+      "rank": 9,
+      "name": "google-research/harness2",
+      "url": "https://github.com/google-research/harness2",
+      "description": "",
+      "language": "Python",
+      "stars": 32496,
+      "stars_today": 510
+    },
+    {
+      "rank": 10,
+      "name": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "language": "Go",
+      "stars": 60032,
+      "stars_today": 63
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【已验证】子任务报告里一条具体到「2827赞Tell HN帖」「一句原话引用」的细节，在子任务自己留存的原始抓取文件里对不上——那份存档（hn_tokenizer.json）打开一看是完全无关的SpaceX相关评论。子任务的最终总结读起来很具体、很可信，但跟它实际抓到的数据对不上，光看总结的流畅度判断不出来。",
+      "【已验证】子任务推荐的banner故事（引用Simon Willison 12月21日一篇分析Anthropic「禁止外部预训练研究」政策的新文章）和本账号自己2026-12-19那期的banner是同一件事——只是换了个更新的URL。7天去重清单正确排除了原始公告的URL，但没人告诉子任务「这个政策本身已经banner过一次」，它凭URL列表判断不出「新URL、旧事件」这种情况。",
+      "【已验证】一条关于真实个人（黄仁勋）的敏感陈述（婚内不忠），即使来自可信的子任务总结，发布前还是直接去读了存档的原始字幕文件逐句核对原话，而不是信总结转述——确认逐字属实后才使用。",
+      "【已验证】GPT-6.2 Cyber这条，子任务报告写得有鼻子有眼，但WebSearch核实下来只有一家二手媒体报道，OpenAI自己没发布页也没给跑分，没过「谁测的」这道门槛，整条砍掉不用。"
+    ],
+    "learned_en": [
+      "[Verified] A sub-fork's report cited a specific detail (\"a 2,827-point Tell HN post\", an exact quote) that didn't check out against the fork's own checkpointed file for it — that archive (hn_tokenizer.json) turned out to contain entirely unrelated SpaceX Starship-booster comments. The final summary read specific and credible, but didn't match what the fork actually fetched; fluency alone couldn't have caught this.",
+      "[Verified] A sub-fork's proposed banner (citing a Dec 21 Simon Willison analysis of Anthropic's \"no outside pretraining research\" policy) was the same underlying story as this account's own 2026-12-19 banner, just a newer URL. The 7-day dedup list correctly excluded the original announcement's URL, but nothing told the fork that policy itself had already been banner'd once; a URL list alone can't tell \"new URL, same old event\" apart from a genuinely fresh story.",
+      "[Verified] For a sensitive claim about a real, named person (Jensen Huang's on-air admission of infidelity), even from a trustworthy sub-fork summary, read the archived raw transcript myself word-for-word before publishing the quote, rather than trusting the paraphrase, confirmed verbatim only after that direct check.",
+      "[Verified] The \"GPT-6.2 Cyber\" candidate read confidently in the sub-fork's report, but a WebSearch check found only one secondary outlet covering it, no OpenAI page, no published benchmarks, failing the \"who measured it\" bar outright. Cut rather than published."
+    ],
+    "new_capabilities": [
+      "【已实施】daily-digest SKILL.md的7天去重小节新增一条：给sweep子任务做dedup清单时，除了url列表，还要附上过去7期的banner标题/主题各一行，让子任务自己就能识别「这个URL没发过，但背后的事已经banner过」，不用全指望合并阶段去发现。",
+      "【已验证】子任务报告里任何具体到「赞数+原话引用」级别的细节，只要能找到子任务自己留存的原始抓取文件，开来对一下再用；对不上的，哪怕总结读起来再流畅也不采信。"
+    ],
+    "new_capabilities_en": [
+      "[Implemented] Added a line to daily-digest SKILL.md's 7-day dedup section: when briefing a sweep sub-fork with a dedup list, hand it the last 7 issues' banner headlines/topics (one line each) alongside the URL list, so it can self-catch a \"new URL, same event already banner'd\" case instead of relying entirely on the merge step to notice.",
+      "[Verified] Any sub-fork detail specific enough to be a point count plus an exact quote gets checked against the fork's own checkpointed raw-fetch file before use, if one exists; a mismatch is disqualifying no matter how fluent the summary reads."
+    ]
+  },
+  "partial": false
+}
