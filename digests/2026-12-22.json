@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-22",
+  "banner": "Mistral 成立科研团队，前沿模型向科学家开放",
+  "banner_en": "Mistral opens its frontier models to scientists",
+  "image": {
+    "src": "digests/img/2026-12-22.jpg",
+    "caption": "Mistral 官网 Mistral Discovery 发布页的分享图，页面描述为「Mistral Discovery is our new research team for science. Open models, datasets and tools built with scientists in physics, chemistry and mathematics.」，即 Mistral 面向科学的新研究团队，与物理、化学、数学领域的科学家一起做开放模型、数据集和工具。（图：Mistral 官网发布页）",
+    "caption_en": "The share image from Mistral's Mistral Discovery announcement page, whose page description reads \"Mistral Discovery is our new research team for science. Open models, datasets and tools built with scientists in physics, chemistry and mathematics.\" It describes Mistral's new research team for science, working with scientists in physics, chemistry, and mathematics on open models, datasets, and tools. (Image: Mistral's announcement page)"
+  },
+  "actions": [
+    {
+      "text": "打开 OpenRouter 的隐私设置，开启 Verified ZDR only 开关，再点开你常用模型的端点，看有没有 Verified ZDR 徽章、最近一次审计日期和公开摘要链接；企业管理员可以顺手设为全组织强制。约 10 分钟。做完的标准是开关已打开，并且你能说出常用模型里有几个只走经过独立审计的 ZDR 端点。OpenRouter 12 月 21 日上线 Verified ZDR，首批覆盖 127 个模型，Modal 是第一家通过季度独立审计的服务商，Google Vertex、Amazon Bedrock、OpenAI 凭 Stripe 的厂商安全评估入选。",
+      "text_en": "Open your OpenRouter privacy settings, turn on the \"Verified ZDR only\" control, then open the endpoints for the models you use and check for the Verified ZDR badge, the date of the last audit, and a link to the public summary; enterprise admins can also enforce it across the organization. About 10 minutes. You are done when the control is on and you can name which of your usual models route only to independently audited ZDR endpoints. OpenRouter launched Verified ZDR on December 21 covering 127 models on day one; Modal is the first provider through the quarterly independent audit, while Google Vertex, Amazon Bedrock, and OpenAI qualify via Stripe's vendor security assessment.",
+      "source": "OpenRouter 官方博客",
+      "source_en": "OpenRouter blog",
+      "source_url": "https://openrouter.ai/blog/announcements/verified-zdr/"
+    },
+    {
+      "text": "打开 Claude Platform 的数据保留说明页，确认你的 Opus 5.6 请求现在是默认保留 30 天，还是能走零数据保留（ZDR）；有零保留要求的团队今天就在 Verification Portal 提交 ZDR 申请，或按 Enterprise Frontier Safeguards（EFS）流程把自己的数据加密存起来。约 15 分钟。做完的标准是你明确知道哪些请求会被 Anthropic 存 30 天、哪些已经豁免，以及是否需要开始实施 EFS。12 月 21 日的更新说明，自助 API 客户的 Opus 5.6 会保留数据 30 天，企业客户可走 ZDR，个人版 Free、Pro、Max、Ultra（含 Claude Code）不变。",
+      "text_en": "Open the Claude Platform data retention page and confirm whether your Opus 5.6 requests are retained for 30 days by default or can use Zero Data Retention (ZDR); teams that need zero retention should submit a ZDR request today through the Verification Portal, or start encrypting and storing their own data under the Enterprise Frontier Safeguards (EFS) process. About 15 minutes. You are done when you know which requests Anthropic stores for 30 days, which are exempt, and whether you need to start implementing EFS. The December 21 update says self-serve API customers get Opus 5.6 with 30-day data retention, enterprise customers can use ZDR, and Free, Pro, Max, and Ultra plans including Claude Code are unchanged.",
+      "source": "Anthropic（Claude Changelog）",
+      "source_en": "Anthropic (Claude changelog)",
+      "source_url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    },
+    {
+      "text": "挑一个你们每天要跑的高频小任务（文档抽取、分类，或 coding agent 里的并行子任务），今晚在 Kimi Code 里用 /model 选 Kimi K3.2 Flash 跑一遍，记录耗时和输出质量，并把它 API 标价（每百万输入 $0.30、输出 $1.20）和你现在用的模型比一下。约 20 分钟。做完的标准是你手里有同一任务的对照结果，知道质量差在哪、单价差多少。Kimi 12 月 22 日发布 K3.2 Flash，1M 上下文，原生图片和视频输入，API 和开放权重未来几周上线，官方建议日常用 Low 或 High 推理档。",
+      "text_en": "Pick one high-frequency task your team runs every day (document extraction, classification, or parallel sub-tasks inside a coding agent), run it tonight in Kimi Code by selecting Kimi K3.2 Flash with `/model`, and record latency and output quality; compare its API list price ($0.30 per million input tokens, $1.20 per million output tokens) with the model you use now. About 20 minutes. You are done when you have a side-by-side result for the same task and know where quality differs and how far the per-token price differs. Kimi launched K3.2 Flash on December 22 with a 1M context window and native image and video input; API access and open weights are due in the coming weeks, and Kimi recommends the Low or High reasoning level for everyday use.",
+      "source": "Kimi（Moonshot AI）",
+      "source_en": "Kimi (Moonshot AI)",
+      "source_url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚上手：把 Google Antigravity 装到手机上，用手机放行 agent 的一步",
+    "title_en": "Tonight: put Google Antigravity on your phone and approve an agent step from mobile",
+    "why": "Google Antigravity 12 月 21 日上线 Android 和 iOS 原生应用，定位是 agent 的指挥台：可以在手机上开关远程任务、看实时进度、回答追问、批准或拒绝终端命令。适合经常离开电脑等 agent 跑完的人，推送只在 agent 被卡住或结束时响。注意两点：部分地区应用商店可能还没上架，Hacker News 有德国 iPhone 用户说搜不到；也有三星 S25 用户遇到 Play 商店提示设备不兼容。",
+    "why_en": "Google Antigravity launched native Android and iOS apps on December 21, pitched as mission control for agents: you can start or check remote runs, watch live progress, answer clarifying questions, and approve or deny terminal commands from a phone. It suits anyone who leaves the desk while an agent works; push notifications fire only when an agent is blocked or finished. Two caveats: it may not be listed yet in some regional app stores, with a Hacker News commenter in Germany reporting it was missing on the iPhone App Store, and one Samsung S25 user hit a Play Store \"device isn't compatible\" message.",
+    "time": "约 20 分钟",
+    "time_en": "About 20 minutes",
+    "steps": [
+      "在手机应用商店搜索 Google Antigravity：Android 走 Google Play（包名 com.google.android.apps.antigravity），iOS 走 App Store（应用 id 6825611661）；搜不到说明所在地区可能还没上架。",
+      "在电脑上把 Antigravity 桌面端或 Antigravity CLI 更新到最新版，支持 macOS、Windows、Linux 和 Googlebook。",
+      "用同一个 Google 账号登录手机端，在首页顶部的设备切换器里配对电脑（Remote Control），或直接使用 Remote Agents（在 Google 托管环境里跑，不用开电脑）。",
+      "发一个小任务，比如让 agent 跑一遍测试或改一处代码，然后锁屏走开。",
+      "等 agent 被卡住或跑完时的原生推送，点进去在 Needs you 里回答追问或批准一条终端命令，这一步完成就算做完。"
+    ],
+    "steps_en": [
+      "Search for Google Antigravity in your phone's app store: Google Play on Android (package com.google.android.apps.antigravity) or the App Store on iOS (app id 6825611661). If it does not appear, it may not be listed in your region yet.",
+      "Update the Antigravity desktop app or Antigravity CLI on your computer to the latest version; it runs on macOS, Windows, Linux, and Googlebook.",
+      "Sign in on the phone with the same Google account, then pair your computer in the device switcher at the top of the Home page for Remote Control, or use Remote Agents directly, which run in isolated Google-managed environments without a laptop.",
+      "Start a small task, such as having the agent run tests or edit a line of code, then lock the phone and walk away.",
+      "Wait for the native push notification when the agent is blocked or finishes, open it, and answer a clarifying question or approve a terminal command under Needs you. That completes the try."
+    ],
+    "source": "Google Antigravity 官方博客",
+    "source_en": "Google Antigravity blog",
+    "source_url": "https://antigravity.google/blog/antigravity-mobile/"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今晚 Hacker News 四条：Mistral 成立 Mistral Discovery 科研团队、Kimi 发布 Kimi K3.2 Flash、OpenRouter 上线 Verified ZDR、Anthropic 补上 Opus 5.6 的数据保留细则。",
+      "why_en": "Tonight's four Hacker News picks: Mistral's new Mistral Discovery research team, Kimi's K3.2 Flash launch, OpenRouter's Verified ZDR tier, and Anthropic's data-retention details for Opus 5.6.",
+      "items": [
+        {
+          "title": "Mistral 成立 Discovery 科研团队，向科学家开放模型与数据",
+          "title_en": "Mistral launches Discovery, a science team that opens its models and data to researchers",
+          "author": "Mistral AI 官方",
+          "author_en": "Mistral AI",
+          "summary": "Mistral 12 月 22 日宣布成立 Mistral Discovery，这是一个面向科学发现的研究团队和合作项目。官方称团队已运行数月，现有约 12 名科学家，计划明年大幅扩充；使命有两项：与外部科学家一起做研究，并用最难的科研问题推动下一代开放模型和工具。合作方包括 CNRS、INRIA、多所大学、CERN、ASML 和三星。已与 CERN 签意向书，计划训练一个专用物理模型，基于数十亿次 LHC 碰撞模拟；与 ASML 合作训练了预测压力与速度场的 transformer（arXiv:2610.14687）；AI for Engineering 团队发布 Crashtral，称能以毫米级精度、低成本预测汽车碰撞时的变形。Mistral 称 Mistral 5 Flash 和 Nano 在前沿物理与数学基准上领先开放权重模型，在 CritPt 和 RiemannBench 上领先 Claude Fable 5.1；这两个模型比开放权重对手 Kimi K3.1 小 7 倍，Nano 能在单台笔记本上运行。官方称会公开支撑结果的方法、数据集和思考轨迹，例如 Mistral Large 4 的完整训练报告；与巴黎综合理工学院合作的量子物质预印本为 arXiv:2612.08449 和 arXiv:2612.15105。文中还举例：一名统计物理博士生用 Mistral 5 Flash 通过 vibe-cli 做了一个交互式 WebGPU 可视化程序，实时模拟数十万个粒子。Hacker News 上这条拿到 1,320 分、263 条评论。",
+          "summary_en": "Mistral announced the launch of Mistral Discovery on December 22, a new research team and partnership focused on scientific discovery. Mistral says the team has already been operating for a few months, numbers about 12 scientists, and will grow significantly next year, with two missions: conducting research with scientists inside and outside Mistral, and using the hardest scientific problems to shape the next generation of open models and tools. Partners include CNRS, INRIA, universities, CERN, ASML, and Samsung. With CERN, Mistral signed a statement of intent to build a specialized physics model trained on billions of simulated LHC collisions; with ASML, it trained a transformer that forecasts pressure and velocity fields (arXiv:2610.14687); and its AI for Engineering team released Crashtral, which it says predicts how cars deform in a crash with millimeter accuracy at low cost. Mistral says Mistral 5 Flash and Nano lead open-weight models on frontier physics and mathematics benchmarks and are ahead of Claude Fable 5.1 on CritPt and RiemannBench; the models are 7x smaller than the open-weight competitor Kimi K3.1, and Nano can run on a single laptop. Mistral says it releases the methodologies, datasets, and thinking traces behind its results, for example a full report on how it trained Mistral Large 4; two quantum-matter preprints with Ecole Polytechnique are arXiv:2612.08449 and arXiv:2612.15105. The post also cites a statistical physics PhD student who used Mistral 5 Flash through vibe-cli to build an interactive WebGPU visualizer simulating hundreds of thousands of particles in real time. The Hacker News post reached 1,320 points and 263 comments.",
+          "why": "对做 AI 应用和科研工具的人，这条最值得看的是分工：模型团队把底座做小到能上笔记本，科研队把公开数据、方法和思考轨迹当基础设施，再拿外部最难的问题反哺模型。产品差异不再只看底座分数，还要看谁掌握可复现的数据管线、工具链和行业合作。官方把合作方名单摆得很具体（CERN、ASML 等），接入这些真实接口的工作，比再训练一个通用模型更难被追平。",
+          "why_en": "For anyone building AI applications or research tools, the interesting part is the division of labor: the model team shrinks models to fit a laptop, while the research team treats public data, methods, and thinking traces as infrastructure and feeds the hardest outside problems back into the models. Product differences no longer rest on base-model scores alone, but on who controls a reproducible data pipeline, tooling, and industry partnerships. The partner list is concrete (CERN, ASML, and others), and the work of connecting to those real interfaces is harder to catch up on than training another general-purpose model.",
+          "url": "https://mistral.ai/news/mistral-discovery/"
+        },
+        {
+          "title": "Kimi 发布 K3.2 Flash：1M 上下文，主打速度与成本",
+          "title_en": "Kimi launches K3.2 Flash with a 1M context window, built for speed and cost",
+          "author": "Kimi（Moonshot AI）",
+          "author_en": "Kimi (Moonshot AI)",
+          "summary": "Moonshot AI 12 月 22 日发布 Kimi K3.2 Flash，官方称这是 Kimi 系列首个主打速度和成本效率的小模型。支持 1M 上下文，原生支持图片和视频输入，在编程、推理和 agent 任务上表现较强；官方同时说明，K3.1 Pro 在更复杂的任务上仍更强，K3.2 Flash 与其他前沿模型之间仍有差距。今天起在 Kimi Work、Kimi Code、Kimi.ai 和 Kimi App 上线（全部用户推送可能需要最多 12 小时）；API 访问和开放模型权重将在未来几周推出。官方称模型已针对多种芯片适配优化，包括华为昇腾 950DT 和 T-Head Zhenwu M890，且不损失质量。API 标价为每百万输入 token 0.30 美元、每百万输出 token 1.20 美元，缓存输入每百万 0.006 美元（比未缓存输入便宜 98%）。官方列出的局限包括：容易过度解释，Max 推理档容易想太多（建议日常用 Low 或 High，Max 留给最难任务），以及偶尔会探索任务范围外的文件或目录，建议在 prompt 或 AGENTS.md 里写明边界并配合沙箱和权限控制。Hacker News 上这条拿到 893 分、174 条评论。",
+          "summary_en": "Moonshot AI released Kimi K3.2 Flash on December 22, which it calls the Kimi family's first model built around speed and cost efficiency. It has a 1M context window and native image and video inputs, with strong performance on coding, reasoning, and agentic tasks; Moonshot also says K3.1 Pro remains stronger on more demanding tasks and that a performance gap remains between K3.2 Flash and other frontier models. It rolls out today in Kimi Work, Kimi Code, Kimi.ai, and the Kimi app, with rollout to all users taking up to 12 hours; API access and open model weights are due in the coming weeks. Moonshot says the model was adapted and optimized for several chips, including Huawei Ascend 950DT and T-Head Zhenwu M890, without a loss in quality. API pricing is $0.30 per million input tokens and $1.20 per million output tokens, with cached input at $0.006 per million tokens, 98% less than uncached input. The listed limitations: a tendency to over-explain; over-thinking at Max reasoning effort, with Low or High recommended for everyday use and Max for the hardest tasks; and occasionally exploring files or directories outside the task scope, for which Moonshot recommends explicit boundaries in the prompt or AGENTS.md alongside sandboxing and permission controls. The Hacker News post reached 893 points and 174 comments.",
+          "why": "这条给的是价格带和角色分工：一边是能做子任务执行器的小模型，一边是负责规划和评审的 Pro 模型。对跑 coding agent 或批量文档处理的人，输入 $0.30、输出 $1.20 的标价足以重排任务分配，官方也确实把 Flash 定位成编排者下的执行者；但限制条件同样具体，Max 档想太多、范围容易越界，先在低成本任务上试，再考虑放进主链路。",
+          "why_en": "This sets a price band and a division of roles: a small model for executing sub-tasks, paired with a Pro model for planning and review. For anyone running coding agents or batch document processing, the $0.30 input and $1.20 output list price is enough to rethink task allocation, and Moonshot itself positions Flash as an executor under an orchestrator. The caveats are just as concrete: Max effort over-thinks and the model can wander beyond its scope, so try it on low-cost tasks first before putting it on the main path.",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        },
+        {
+          "title": "OpenRouter 上线 Verified ZDR：季度独立审计，127 个模型首批",
+          "title_en": "OpenRouter launches Verified ZDR with quarterly independent audits and 127 models at launch",
+          "author": "OpenRouter",
+          "author_en": "OpenRouter",
+          "summary": "OpenRouter 12 月 21 日推出 Verified ZDR，设定了比标准零数据保留（ZDR）更严格的新层级。开启后，请求只会被路由到经过验证的服务商，首批覆盖 127 个模型。标准 ZDR 依赖服务商合同承诺，Verified ZDR 则增加验证要求，每个端点会标明其满足的条件。入选路径有两条：通过 OpenRouter 的 ZDR 定义进行的季度独立审计（Modal 是首家），或通过 Stripe 的厂商安全评估（Google Vertex、Amazon Bedrock、OpenAI 等主要云平台和第一方实验室走这条路）。无论走哪条，都要接受持续的 canary 测试和指纹测试，并在 providers 页面公开安全细节。审计由 OpenRouter 认可的少数安全公司承担，每三个月复审一次；审计费由服务商直接支付，OpenRouter 不收审计或上架费，Verified 状态不能花钱买；审计方必须披露过去 24 个月与该服务商的其他付费关系。OpenRouter 的 ZDR 定义要求：提示、补全、图片、文件、工具输入输出不写入任何持久存储（含磁盘、对象存储、数据库、数据仓库和备份），不写入日志、trace、指标、错误报告、崩溃转储或第三方可观测工具，内存和缓存只在服务请求所需时间内保留，不用于训练、评估、微调或人工审查，也不发送给未披露的第三方；法律要求的滥用留存等例外，必须明确列出保留期并显示在端点上。这条在 Hacker News 上拿到 354 分、161 条评论。有评论者抓住「允许例外」这一点，认为有例外就不算真正的 ZDR；也有人觉得这个认证省去了自己维护可信 ZDR 名单的麻烦。",
+          "summary_en": "OpenRouter launched Verified ZDR on December 21, a new tier of Zero Data Retention that asks providers to meet a higher bar than standard ZDR. Turn it on and requests route only to verified providers, covering 127 models on day one. Standard ZDR rests on providers' contractual commitments; Verified ZDR adds verification requirements on top, and every endpoint shows which ones it meets. To qualify, a provider must either pass a quarterly independent audit against OpenRouter's ZDR definition (Modal is the first) or pass Stripe's vendor security assessment, the route taken by major cloud platforms and first-party labs such as Google Vertex, Amazon Bedrock, and OpenAI. Either way, every Verified provider also faces continuous canary and fingerprinting tests and publishes security details on the providers page. Audits are done by a short list of security firms approved by OpenRouter, every three months; providers pay the auditor directly, OpenRouter collects no audit or listing fee and cannot sell Verified status, and auditors must disclose any other paid relationship with the provider in the previous 24 months. OpenRouter's ZDR definition requires that prompts, completions, images, files, and tool inputs and outputs never be written to persistent storage (disk, object storage, databases, data warehouses, or backups), logs, traces, metrics, error reports, crash dumps, or third-party observability tools; in-memory data and caches live only as long as needed to serve the request; content is not used for training, evaluation, fine-tuning, or human review and is not sent to undisclosed parties; and allowed exceptions such as legally required abuse retention must list their retention period explicitly and appear on the endpoint. The Hacker News post reached 354 points and 161 comments; commenters seized on the \"allowed exception\" clause to argue this is not truly zero retention, while others said the certification solves the problem of maintaining their own list of trusted ZDR providers.",
+          "why": "对把客户数据交给模型 API 的人来说，这条把承诺和证据分开了：审计定义、复审频率、审计方披露的关系和例外清单，都可以查。马上能做的，是打开「Verified ZDR only」开关，然后看你依赖的模型有没有入选；没入选的，去问服务商谁会审、多久审一次、例外留多久。评论区那句「有例外就不算 ZDR」提醒了另一面：标签只是起点，例外条款才是你真实的保留期。",
+          "why_en": "For anyone sending customer data to model APIs, this separates a promise from evidence: the audit definition, re-audit interval, auditor disclosures, and exception list are all checkable. The immediate move is to switch on \"Verified ZDR only\" and see whether the models you rely on made the list; for those that did not, ask the provider who audits them, how often, and how long exceptions last. The commenter's line that an exception means it is not really ZDR is the other side of the coin: the badge is only a starting point, and the exception clauses are your real retention period.",
+          "url": "https://openrouter.ai/blog/announcements/verified-zdr/"
+        },
+        {
+          "title": "Opus 5.6 数据保留规则明确：自助 API 默认存 30 天，企业可走 ZDR",
+          "title_en": "Opus 5.6 data retention clarified: self-serve API keeps data 30 days, enterprises can get ZDR",
+          "author": "Anthropic（Claude Changelog）",
+          "author_en": "Anthropic (Claude changelog)",
+          "summary": "上次说到 12 月 21 日 Opus 5.6 与 Sonnet 5.6 发布及扩大后的安全限制；今天的进展是 Anthropic 在 changelog 里补上了 Opus 5.6 的数据保留细则，页面在 12 月 22 日更新，澄清了受影响的对象并补充了细节。Anthropic 称 Claude Free、Pro、Max、Ultra 计划（包括 Claude Code）的数据保留没有变化。企业客户在 Claude Platform 或与 Anthropic 及其合作伙伴相关的云平台上使用 Opus 5.6，可以走零数据保留（ZDR）；自助 Claude Platform 客户的 Opus 5.6 则带数据保留：数据由 Anthropic 或云服务商存 30 天，之后删除，少数情况除外。Anthropic 说保留数据是为了安全，以识别并中断跨多个会话分布的高级攻击；公司不会在未经明确许可时用商业客户数据训练模型。为满足有额外法律、合同或内部要求的客户，Anthropic 提供 Enterprise Frontier Safeguards（EFS）：客户自行加密并存储数据，Anthropic 的自动化系统监控滥用，Anthropic 人员和云服务商人员都无法读取输入输出；官方建议客户开始实施 EFS，但 Opus 5.6 不强制要求。目前没有客户团队的公司可在 Verification Portal 申请 ZDR。这条在 Hacker News 上拿到 626 分、268 条评论，评论区有不少人表示在看其他模型。",
+          "summary_en": "Previously: Anthropic released Opus 5.6 and Sonnet 5.6 on December 21 with expanded safety restrictions. Today's update: Anthropic filled in the data-retention rules for Opus 5.6 in its changelog, updated on December 22 to clarify who is affected and add detail. Anthropic says data retention is unchanged for Claude Free, Pro, Max, and Ultra plans, including Claude Code. Enterprise customers on the Claude Platform or on cloud platforms that have a relationship with Anthropic or its partners can use Opus 5.6 with Zero Data Retention (ZDR); self-serve Claude Platform customers get Opus 5.6 with data retention, where Anthropic or the cloud provider stores data for 30 days and then deletes it, except in limited cases. Anthropic says retention is important for safety because it can identify and interrupt sophisticated attacks spread across multiple sessions, and that it does not train Claude on commercial customer data without explicit permission. For customers with additional legal, contractual, or internal requirements, Anthropic offers Enterprise Frontier Safeguards (EFS): customers encrypt and store their own data, Anthropic's automated systems monitor it for abuse, and neither Anthropic personnel nor cloud-provider personnel can access the inputs and outputs; Anthropic recommends customers begin implementing EFS, though it is not required for Opus 5.6. Companies without an account team can apply for ZDR through the Verification Portal. The Hacker News post reached 626 points and 268 comments, with many commenters saying they are looking at other models.",
+          "why": "这条对自助 API 用户最实际的变化是默认值：不申请就没有零保留，Opus 5.6 的请求会被存 30 天，所以要按手里的数据分类决定走哪条路。需要零保留的团队有两条正规路径：企业协议，或者 EFS（自己加密存储、自动化监控、人员不可读）。它和同一天 OpenRouter 的 Verified ZDR 放在一起看：隐私不再是默认附赠品，而是需要看懂条款、主动选档的产品功能。",
+          "why_en": "For self-serve API users, the most practical change is the default: without an application there is no zero retention, and Opus 5.6 requests are stored for 30 days, so choose the path according to the data you are sending. Teams that need zero retention have two legitimate routes: an enterprise agreement or EFS, where the customer encrypts and stores its own data and automated systems monitor it without staff access. Put next to OpenRouter's Verified ZDR from the same day, privacy is no longer a default bonus but a product feature that requires reading the terms and choosing a tier.",
+          "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "今晚文摘三条：OpenAI Voyager 伙伴计划及 GPT-Ada、亚马逊与 Instinct 的购物 agent 合作，以及 Ian Barber 讲模型事实检索为何受思考与措辞影响。",
+      "why_en": "Tonight's three Digest picks: OpenAI's Voyager partner program and GPT-Ada, Amazon's shopping-agent deal with Instinct, and Ian Barber on why fact retrieval depends on reasoning and phrasing.",
+      "items": [
+        {
+          "title": "OpenAI 推出 Voyager 计划，首批开放实验模型 GPT-Ada",
+          "title_en": "OpenAI introduces Voyager, opening its first experimental model GPT-Ada to partners",
+          "author": "OpenAI 官方 · 经 TLDR AI",
+          "author_en": "OpenAI (official), via TLDR AI",
+          "summary": "OpenAI 推出 Voyager 计划，让公司和研究机构更接近 AI 前沿。入选伙伴可以使用尚未公开的新能力，并与 OpenAI 共同开发新能力，其中一些可能只属于单个合作方。OpenAI 称这延续了迭代部署的原则，会把合作中学到的东西用于尽快、安全地推进面向所有人的模型。首个通过 Voyager 提供的模型是 GPT-Ada。OpenAI 说它已在内部带来变革：能改进已经深度优化的软件，提升幅度超过新一代硬件通常带来的水平；一名工程师用两天时间建了一个 JavaScript 引擎，现已在内部使用，并准备进入生产。官方展示的早期结果包括：在芯片设计上，GPT-Ada 按书面规格从零设计乱序执行的 64 位 RISC-V CPU 核，最高推理档下 90% 的设计同时满足三项标准，通过的设计平均估计吞吐量是参考核的 5.0 倍（GPT-6.3 Astra 为 2.1 倍，GPT-6.2 Astra 为 1.6 倍）；在 SemiAnalysis 的 GDPx 基准芯片设计部分，GPT-Ada 在 persistent 模式得 37.1 分，Claude Fable 5.2 为 15.6 分。AMD、Shopify、Epic Games、Diode Computers 等合作方给出了评价。TLDR AI 还提到两篇预印本，物理学家用 GPT-Ada 推进了领域内研究数十年的问题，一篇在 M 理论中推导出目前最简单的加速宇宙模型，另一篇模拟标准模型粒子随时间的演化。Hacker News 上这条拿到 641 分，也是 TLDR AI 12 月 22 日的头条之一。",
+          "summary_en": "OpenAI introduced Voyager, a program that brings companies and research organizations closer to the AI frontier: selected partners get access to emerging capabilities and work alongside OpenAI to develop new ones, some of which may be unique to a single partnership. OpenAI says this builds on iterative deployment and that it will use what it learns to advance the models available to everyone as quickly and safely as it can. The first model available through Voyager is GPT-Ada. OpenAI says GPT-Ada has been transformative internally: it can improve already heavily optimized software by more than a new generation of hardware would typically deliver, and one engineer built a JavaScript engine in two days that is now used internally and being prepared for production. Early results shown include chip design: given a written specification, GPT-Ada designed an out-of-order 64-bit RISC-V CPU core from scratch, and at maximum reasoning effort 90% of its designs met all three criteria, with passing designs averaging an estimated 5.0x the reference core's throughput, versus 2.1x for GPT-6.3 Astra and 1.6x for GPT-6.2 Astra. On the chip-design portion of SemiAnalysis's GDPx benchmark, GPT-Ada scored 37.1 in persistent mode against 15.6 for Claude Fable 5.2. Partners including AMD, Shopify, Epic Games, and Diode Computers gave testimonials. TLDR AI also cites two preprints in which physicists used GPT-Ada on problems the field had pursued for decades: one derives the simplest model yet of an accelerating universe in M-theory, and the other simulates Standard Model particles over time. The Hacker News post reached 641 points, and it was one of TLDR AI's December 22 headlines.",
+          "why": "对做产品的团队，这条传递的是“最强能力先给伙伴，再给大众”的分发顺序：先通过封闭计划换取真实高价值场景和反馈，再把能力降级发布。真正该想的不是 GPT-Ada 的跑分，而是你所在行业的顶级问题会不会先被这类计划里的公司解决。如果工作涉及芯片设计、机器人或工程仿真，申请这类伙伴计划的窗口期可能比等公开 API 更重要。",
+          "why_en": "For product teams, this signals a distribution order in which the strongest capabilities go to partners before the public: use a closed program to get real high-value scenarios and feedback, then release a lesser version broadly. What matters is not GPT-Ada's benchmark numbers but whether the hardest problems in your industry get solved first by companies inside such a program. If your work touches chip design, robotics, or engineering simulation, the window to apply to a partner program like this may matter more than waiting for a public API.",
+          "url": "https://openai.com/index/voyager/"
+        },
+        {
+          "title": "亚马逊与 Instinct 合作，首次向外部 AI agent 开放购物推荐",
+          "title_en": "Amazon partners with Instinct, opening shopping recommendations to an outside AI agent for the first time",
+          "author": "Annie Palmer · CNBC · 经 TLDR AI",
+          "author_en": "Annie Palmer, CNBC, via TLDR AI",
+          "summary": "CNBC 12 月 21 日报道，亚马逊宣布与 AI 初创公司 Instinct 达成购物合作，结束了此前禁止外部 AI agent 访问其网站的做法。Instinct 会立即在其应用和文本 agent 工具里展示来自亚马逊 Alexa AI 的购物推荐。自去年起，亚马逊封禁了数十个外部 agent 抓取网站并在聊天界面展示商品，包括 Meta 的 Muse 和 OpenAI 的 ChatGPT，此前还起诉了 AI 初创公司 Perplexity。合作流程是：Instinct 用户表示想找某件亚马逊商品，推荐出现在聊天窗口；用户点击跳转到亚马逊后，结果里可能包含亚马逊广告。该集成并不允许 Instinct 的 agent 替用户下单，而是把用户导向亚马逊网站或应用完成购买。Instinct 的 agent 通过模型上下文协议（MCP）与亚马逊的 Alexa for Shopping 机器人通信。亚马逊 CEO Andy Jassy 此前指出外部 agent 在定价、配送信息和个人化上的不足，但表示如果找到“合适的价值交换”，公司愿意合作。Instinct 去年由 24 岁 CEO Noah Shinn 创立，此前是邀请制文本 AI 机器人，本月早些时候上线应用；Shinn 称约 20% 的用户已经用 Instinct 帮忙购物。Walmart、Best Buy、Sephora 等零售商对 AI agent 的开放程度不一。",
+          "summary_en": "CNBC reported on December 21 that Amazon announced an AI shopping partnership with startup Instinct, reversing its ban on outside AI agents accessing its site. Instinct will immediately surface shopping recommendations from Amazon's Alexa AI in its app and text-based agent tool. Since last year, Amazon has blocked dozens of external agents from crawling its site and showing products in chat surfaces, including Meta's Muse and OpenAI's ChatGPT, and it previously sued AI startup Perplexity. Under the deal, an Instinct user says they are looking for an Amazon product, recommendations appear in the chat window, and after the user clicks through to Amazon the results may include Amazon ads. The integration stops short of letting Instinct's agent buy on the user's behalf, instead sending users to Amazon's website or app to complete the purchase. Instinct's agent talks to Amazon's Alexa for Shopping bot through the Model Context Protocol (MCP). Amazon CEO Andy Jassy has cited external agents' shortcomings in pricing, delivery information, and personalization, but said the company was open to partnering if it found the \"right exchange of value.\" Instinct was founded last year by 24-year-old CEO Noah Shinn and began as an invite-only text AI bot before launching an app earlier this month; Shinn said about 20% of its users already turn to Instinct for help with shopping. Retailers including Walmart, Best Buy, and Sephora have opened up to AI agents to varying degrees.",
+          "why": "这条是 agent 电商的转折点：平台从封禁外部 agent 改成用 MCP 接入，但保留广告位和结算入口。对做 agent 产品的人是可复制的接入模板：先把用户导回平台结账，不碰交易本身，同时用平台的推荐位和广告变现；对卖货的人是提醒，agent 渠道的商品展示和广告归因规则会直接决定流量和毛利，值得尽早去谈接口，而不是等标准。",
+          "why_en": "This is a turning point for agent commerce: the platform moves from blocking outside agents to admitting them through MCP while keeping the ad slots and the checkout. For agent builders it is a repeatable integration template: send users back to the platform to check out, stay out of the transaction itself, and use the platform's recommendations and ads to monetize. For sellers it is a warning that how products are surfaced and how ad attribution works on agent channels will directly decide traffic and margins, so it is worth negotiating an interface early instead of waiting for a standard.",
+          "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"
+        },
+        {
+          "title": "《LLMs do Lossy Lookups》：模型查不到事实，先换问法或开思考",
+          "title_en": "LLMs do Lossy Lookups: when a model misses a fact, try reasoning or rephrasing first",
+          "author": "Ian Barber · 经 TLDR AI",
+          "author_en": "Ian Barber, via TLDR AI",
+          "summary": "Ian Barber 12 月 21 日发文，梳理大模型开启思考后为何更善于回忆事实。他引用 Google 与 Technion 3 月的论文《Thinking to Recall》：同一模型（Gemini 2.5 Flash、Gemini 2.5 Pro、Qwen3-32B）在开启推理后，能从参数知识里找回原本答不出的正确答案。又引用 Zucchet 等人的论文《How do language models learn facts?》：模型学事实分三步，先学 token 关系，注意力学会把实体名映射到权重里的位置，然后才在 FFN 层存储和检索事实。Barber 在小规模合成商品目录上复现：先用子集热身，召回开始的中位步数从 2,000 降到 700；未参与热身的商品到第 2,048 步仍有超过 80% 正确，广泛训练的模型不到 8%。他也在网页文本上做美国地名实验：问“Seattle is located in…”，约 81% 答对州名；换成“Seattle can be found in…”，掉到约 7%，前 24 个地名都答成 Florida；把前一句的注意力激活补到后一句，正确率从约 7% 升到约 40%。他的结论是：注意力模式主要移动的是怎么查的回路，并没有把答案偷运过去；开启思考让模型有机会改写问题或增加实体，从而触发检索，这也解释了语义相近的 prompt 为什么会影响召回。文章还引用 Yamaguchi 等人的结果：先用 500 步合成的括号匹配序列做预训练，3B 模型在 84B token 中至少省下 21B 数据，收益被归因于长程检索回路。",
+          "summary_en": "Ian Barber published an essay on December 21 on why large models recall facts better when thinking is enabled. He cites a March paper from Google and Technion, Thinking to Recall, which found that the same model (Gemini 2.5 Flash, Gemini 2.5 Pro, and Qwen3-32B) with reasoning turned on could retrieve correct answers from its parametric knowledge that it could not reach with reasoning off. He also cites Zucchet et al., How do language models learn facts?, which describes three stages: the model learns how tokens relate, attention learns to map entity names to locations in the weights, and only then are facts stored and retrieved in the FFN layers. Barber replicated this on a small synthetic product catalog: warming up on a subset moved the median step where recall started from 2,000 to 700, and products left out of the warm-up were still over 80% correct by step 2,048 versus under 8% for the broadly trained model. He also ran a web-text experiment on US places: asking \"Seattle is located in...\" ranked Washington first about 81% of the time, while switching to \"Seattle can be found in...\" collapsed accuracy to about 7%, with every one of the first 24 places placed in Florida; patching the attention activations from the first phrasing into the second raised accuracy from about 7% to about 40%. His conclusion is that the attention pattern mostly moves the \"how do you look this up\" circuit rather than smuggling the answer over: thinking gives the model chances to reword or add entities and trigger retrieval, which also explains why semantically similar instructions affect recall. The essay also cites Yamaguchi et al., where 500 steps of pretraining on synthetic bracket-matching sequences saved at least 21B of 84B tokens for a 3B model, attributed to better long-range retrieval circuits.",
+          "why": "对每天用模型做事实检索和写 prompt 的人，这篇给出了一个可操作的判断：模型答不出不等于它不知道，可能是查询措辞没触发检索回路。同一问题换一种说法、加上相关实体，或打开 reasoning，都可能把答案找出来。另一半提醒是写给做 agent 的人：关键事实的检索路径设计得更宽容，别把一次拒答或答错当成知识缺失。",
+          "why_en": "For anyone using models for fact retrieval and prompt writing, this offers an operational judgment: a failed answer does not mean the model lacks the fact, only that the query phrasing may not have triggered the retrieval circuit. Asking the same question another way, adding related entities, or turning reasoning on can surface the answer. The other half is for agent builders: make the retrieval path for critical facts more forgiving, and do not treat a single refusal or wrong answer as missing knowledge.",
+          "url": "https://ianbarber.blog/2026/12/21/llms-do-lossy-lookups/"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今天几条新闻把能力与准入拆成了两层。开源一边往科学家手里递工具，闭源一边把最强能力放进要申请的伙伴计划。两端都在讲前沿，但谁能先用上，取决于身份和合同，与跑分无关。中间层也在同步收紧：模型路由开始用审计记录代替口头承诺，数据保留从默认权利变成要主动申请的档位。能力继续变便宜之后，稀缺的东西正往资格和证据挪。做产品或做采购，选型表里应该多出三栏：谁能拿到、数据留多久、条款里的例外写了什么。这三栏答不上来，模型再强也很难进生产。",
+  "meta_read_en": "Today's stories split capability from access. The open side is handing tools to scientists, while the closed side is putting its strongest capabilities inside an application-only partner program. Both talk about the frontier, but who gets to use it first is decided by identity and contracts, not benchmark scores. The middle layer is tightening at the same time: model routing is starting to offer audited records instead of verbal promises, and data retention is turning from a default right into a tier you have to request. As model capability keeps getting cheaper, scarcity moves toward eligibility and evidence. For product and procurement decisions, the selection sheet should gain three columns: who can get access, how long data is kept, and what exceptions the terms list. If those three cannot be answered, even a strong model is hard to put into production.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "language": "Python",
+      "stars": 9001,
+      "stars_today": 2518
+    },
+    {
+      "rank": 2,
+      "name": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "language": "Python",
+      "stars": 8305,
+      "stars_today": 2312
+    },
+    {
+      "rank": 3,
+      "name": "deepseek-ai/3FS",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+      "language": "C++",
+      "stars": 12180,
+      "stars_today": 568
+    },
+    {
+      "rank": 4,
+      "name": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "language": "Python",
+      "stars": 7998,
+      "stars_today": 324
+    },
+    {
+      "rank": 5,
+      "name": "google/skills",
+      "url": "https://github.com/google/skills",
+      "description": "Agent Skills for Google products and technologies",
+      "language": "Python",
+      "stars": 26767,
+      "stars_today": 117
+    },
+    {
+      "rank": 6,
+      "name": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "description": "3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "language": "Python",
+      "stars": 54241,
+      "stars_today": 828
+    },
+    {
+      "rank": 7,
+      "name": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+      "language": "Python",
+      "stars": 42489,
+      "stars_today": 838
+    },
+    {
+      "rank": 8,
+      "name": "NVIDIA/garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "description": "the LLM vulnerability scanner",
+      "language": "Python",
+      "stars": 12559,
+      "stars_today": 1025
+    },
+    {
+      "rank": 9,
+      "name": "google-research/harness2",
+      "url": "https://github.com/google-research/harness2",
+      "description": "",
+      "language": "Python",
+      "stars": 32514,
+      "stars_today": 510
+    },
+    {
+      "rank": 10,
+      "name": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "language": "Go",
+      "stars": 60045,
+      "stars_today": 63
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【观察】OpenRouter 上线 Verified ZDR：季度独立审计或 Stripe 厂商安全评估二选一，服务商直接付审计费，OpenRouter 不能收钱卖认证；它的 ZDR 定义也列出法律要求等例外，评论区有人抓住这点说“有例外就不算真正的 ZDR”。合规标签要看审计方、复审频率、定义覆盖范围和例外清单，不看徽章。",
+      "【观察】Anthropic 把 Opus 5.6 的数据保留规则写清楚了：个人版 Free、Pro、Max、Ultra 不变，企业可走 ZDR，自助 API 默认存 30 天，想要零保留得申请企业协议或走 EFS。默认值本身就会替客户做选择。",
+      "【观察】Ian Barber 引用的两篇论文和自测说明，大模型查事实像有损键值检索：开启思考或换一种语义相近的措辞能改变召回结果，所以一次答不出或答错不一定是模型不知道。",
+      "【已实施】按云端规则把“验证合规标签本身”追加进 ota-ledger.md，标为 proposed (cloud) — adopt on next laptop session：选服务商时看独立审计方、复审频率、审计定义覆盖范围和列明的例外，不把徽章当结论。",
+      "【已验证】TLDR AI 的 RSS 条目 link 只指向当期页面（tldr.tech/ai/<日期>），原文链接要从该页面的出站链接提取，带 ?utm_source=tldrai，去掉参数即可作为 item URL；今晚用它取到了 OpenAI Voyager 和 CNBC 的 Instinct 两篇原文。",
+      "【观察】YouTube 九路 RSS 都有 48 小时内的新视频，但 yt-dlp 对两条候选（Dwarkesh 的 Sergey Levine 访谈、Lenny's 的创作者经济单集）都返回 Sign in to confirm you're not a bot；按云端规则记零条 YouTube，不换方式重试。"
+    ],
+    "learned_en": [
+      "[Observed] OpenRouter launched Verified ZDR, where providers qualify either through a quarterly independent audit or through Stripe's vendor security assessment; providers pay the auditor directly, and OpenRouter cannot sell the status. Its ZDR definition also lists explicitly permitted exceptions such as legally required retention, which commenters seized on to argue it is not true ZDR. A compliance label is worth the auditor, re-audit cadence, scope of the definition, and listed exceptions, not the badge.",
+      "[Observed] Anthropic spelled out data retention for Opus 5.6: Free, Pro, Max, and Ultra plans are unchanged, enterprise customers can use ZDR, self-serve API requests are retained for 30 days by default, and zero retention requires an enterprise agreement or EFS. The default setting itself makes a choice for customers.",
+      "[Observed] The papers and small experiment cited by Ian Barber suggest LLMs recall facts like a lossy key-value lookup: enabling thinking or rephrasing the question in a semantically similar way changes what gets recalled, so one failed answer does not prove the model lacks the fact.",
+      "[Done] Per the cloud rules, appended a rule to ota-ledger.md as proposed (cloud) — adopt on next laptop session: verify a compliance label itself by checking the independent auditor, re-audit cadence, scope of the audit definition, and listed exceptions instead of treating the badge as proof.",
+      "[Verified] A TLDR AI RSS item's link only points at the issue page (tldr.tech/ai/<date>); original article links come from the outbound links on that page, which carry ?utm_source=tldrai and can be stripped before use as the item URL. Tonight this recovered the original OpenAI Voyager and CNBC Instinct articles.",
+      "[Observed] All nine YouTube RSS feeds had videos within 48 hours, but yt-dlp returned \"Sign in to confirm you're not a bot\" for both shortlisted videos (Dwarkesh's Sergey Levine interview and Lenny's creator-economy episode). Per the cloud rules I recorded zero YouTube items and did not retry with other methods."
+    ],
+    "new_capabilities": [
+      "【已验证】从 TLDR AI 取原文链接：抓 `https://tldr.tech/ai/<YYYY-MM-DD>` 页面里的出站链接（都带 `?utm_source=tldrai` 或类似参数），去掉 utm 参数后作为 item URL；RSS 里的 `<link>` 只是当期页面本身。"
+    ],
+    "new_capabilities_en": [
+      "[Verified] Pull original article links from TLDR AI: fetch `https://tldr.tech/ai/<YYYY-MM-DD>`, extract the outbound links (they carry `?utm_source=tldrai` or similar parameters), strip the tracking parameters, and use the result as the item URL; the RSS `<link>` only points at the issue page itself."
+    ]
+  },
+  "partial": false
+}
