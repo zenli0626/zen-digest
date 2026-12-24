@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-23",
+  "banner": "机器人的护城河，是数据不是算力",
+  "banner_en": "Robots' real moat is data, not compute",
+  "image": {
+    "src": "digests/img/2026-12-23.jpg",
+    "caption": "画面来自Dwarkesh Patel播客对Physical Intelligence联合创始人Sergey Levine的访谈。他认为机器人公司的护城河是数据，不是算力，机器人能连续完成任务不出错的时长正在快速变长。（图：Dwarkesh Patel YouTube频道）",
+    "caption_en": "A frame from Dwarkesh Patel's podcast interview with Sergey Levine, co-founder of Physical Intelligence. Levine argues robotics companies' real moat is data, not compute, and the length of task a robot can complete without failing is rising fast. (Image: Dwarkesh Patel's YouTube channel)"
+  },
+  "actions": [
+    {
+      "text": "打开你自己用Vercel AI Gateway跑的批量或异步LLM任务（比如分类、信息抽取，或者这份情报自己的多路sweep），把调用改成batch endpoint：用AI SDK的startBatch，或者把现有OpenAI Batch/Anthropic Message Batches代码的baseURL指过去，跑一次算一下省了多少。约15分钟。做完的标准是你知道自己有没有这类批量任务，改用batch后大概能省多少钱。Vercel 12月22日把批处理功能从测试版开放到AI Gateway，按各家供应商的批量折扣价计费，不额外存储payload。",
+      "text_en": "Open whatever batch or async LLM work you run through Vercel AI Gateway (classification, extraction, or this digest's own multi-lane sweep) and switch it to the batch endpoint: use the AI SDK's startBatch, or point your existing OpenAI Batch/Anthropic Message Batches code at the new baseURL, then run it once and work out the savings. About 15 minutes. You're done when you know whether you have this kind of batch workload and roughly how much switching would save. Vercel opened batch processing in beta on AI Gateway on December 22, billed at each provider's own batch-discount pricing with no extra payload storage.",
+      "source": "Vercel",
+      "source_en": "Vercel",
+      "source_url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway"
+    },
+    {
+      "text": "挑一个你依赖的AI供应商（Claude、OpenAI、Vercel、Supabase、Stripe都行），打开它的隐私或Responsible AI页面，再用Wayback Machine（web.archive.org）找一两周前的快照，逐句对比有没有悄悄改措辞或删掉某句承诺。约10分钟。做完的标准是你拿到一个明确结论：改了还是没改，改了的话具体哪句话变了。Hacker News今天一条813赞的帖子发现，Cloudflare官网原本写着「我们自己不训练大语言模型」，12月8日的快照还在，12月15日的快照就没了，现在官网FAQ里只剩一句范围更窄的承诺，还新增了一条披露：Cloudflare在用网络威胁数据训练自己的内部模型。",
+      "text_en": "Pick one AI vendor you rely on (Claude, OpenAI, Vercel, Supabase, Stripe, any of them), open its privacy or Responsible AI page, then find a Wayback Machine (web.archive.org) snapshot from a week or two ago and compare sentence by sentence for a quietly changed or dropped promise. About 10 minutes. You're done when you have a clear verdict: changed or not, and if changed, exactly which sentence. An 813-point Hacker News post today found that Cloudflare's site used to say \"we do not train LLMs ourselves\"; that sentence was still in the Dec 8 snapshot, gone by the Dec 15 one, and today the live FAQ carries only a narrower promise plus a new disclosure that Cloudflare trains its own internal models on network-threat data.",
+      "source": "Hacker News",
+      "source_en": "Hacker News",
+      "source_url": "https://news.ycombinator.com/item?id=51016411"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚上手：让一个Claude Code项目给另一个项目发消息",
+    "title_en": "Tonight: have one Claude Code project message another",
+    "why": "这个功能12月22日上线公测，Pro/Max/Ultra可用，刚好接在Boris Cherny那篇「agent管理agent」的说法后面。如果你手头本来就有好几个并行的Claude Code项目，这条能省掉自己来回搬话的一步。注意：Projects功能本身还在分批放出，侧边栏看不到就要先排队。",
+    "why_en": "This feature went into public beta on Dec 22, available on Pro, Max, and Ultra plans, and lines up directly with Boris Cherny's \"agents managing agents\" point. If you already run several parallel Claude Code projects, this saves you from manually relaying messages between them. Note: Projects itself is still rolling out gradually; if you don't see it in the sidebar, you'll need to join the waitlist first.",
+    "time": "15分钟",
+    "time_en": "15 minutes",
+    "steps": [
+      "打开claude.ai/code网页版或桌面客户端的Code标签，在侧边栏找Projects；没看到就点More，还是没有就去claude.com/form/projects排队。",
+      "确认手头至少有两个Project（比如两个不同仓库各开一个）。",
+      "在其中一个Project的对话里直接说「告诉我的<另一个Project名>项目<某件事>」，比如「Tell my X project the API is live」。",
+      "第一次发消息前Claude会先弹出确认：Allow once只发这一次，Always allow以后两个Project可以互相发消息，Deny不发；选一个。",
+      "等对方Project回复，回复会直接出现在你发消息的这个对话里，看到回复就算做完。"
+    ],
+    "steps_en": [
+      "Open claude.ai/code in a browser or the Code tab in the desktop app, and look for Projects in the sidebar; if it's not there, check the More menu, and if it's still missing, join the waitlist at claude.com/form/projects.",
+      "Make sure you have at least two Projects set up (e.g. one per repo).",
+      "In one Project's conversation, just say \"tell my <other project name> project <something>,\" e.g. \"Tell my X project the API is live.\"",
+      "The first time, Claude asks before sending: Allow once sends just this message, Always allow lets the two projects message each other from now on, Deny doesn't send; pick one.",
+      "Wait for the other Project's reply, which shows up right in the conversation you sent from. Seeing the reply means you're done."
+    ],
+    "source": "Claude Code官方文档",
+    "source_en": "Claude Code docs",
+    "source_url": "https://code.claude.com/docs/en/claude-projects"
+  },
+  "sources": [
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "why": "今晚YouTube两条：Dwarkesh Patel专访Physical Intelligence联合创始人Sergey Levine谈机器人的数据护城河，以及陶哲轩在同一频道的一条短片，提醒AI「解难题」报道背后的真实成功率。",
+      "why_en": "Tonight's two YouTube picks: Dwarkesh Patel's interview with Physical Intelligence co-founder Sergey Levine on robotics' data moat, and a short clip of Terence Tao on the same channel on the real success rate behind AI \"solved impossible problems\" headlines.",
+      "items": [
+        {
+          "title": "物理智能联创：机器人的护城河是数据，不是算力",
+          "title_en": "Physical Intelligence co-founder: robots' moat is data, not compute",
+          "author": "Dwarkesh Patel 访 Sergey Levine",
+          "author_en": "Dwarkesh Patel interviewing Sergey Levine",
+          "summary": "Physical Intelligence联合创始人Sergey Levine在Dwarkesh Patel播客里谈了1小时11分钟，完整版。他说前沿实验室会不会自己做机器人，关键看谁掌握真实世界数据，不是看谁算力强。他判断机器人最先大规模落地的场景很可能是数据中心布线，不是家用机器人。他的能力指标是机器人能连续做多久任务才会出错，这个数字最近涨得很快。按这个指标，宜家家具级别的组装任务大约一年内能做到，Airbnb退房清洁这种没有固定流程的任务还要更久。他也说，体力劳动这波自动化不会重复脑力工作那种「跑分涨了、就业没受影响」的模式，因为物理世界没有干净的抽象层。",
+          "summary_en": "Sergey Levine, co-founder of Physical Intelligence, spoke for the full 1h11m on Dwarkesh Patel's podcast. He says whether frontier labs end up building robots themselves comes down to who holds real-world data, not who has more compute. He thinks the first large-scale use case for robots is likely data-center wiring, not household robots. His capability metric is how long a robot can run a task before failing, a number that has been climbing fast lately; by that measure, IKEA-furniture-level assembly is plausible in about a year, while open-ended tasks like Airbnb turnover cleaning are much further out. He also argues that this wave of physical automation won't repeat the knowledge-work pattern where benchmark scores rise but employment doesn't move, because the physical world has no clean abstraction layer.",
+          "why": "这条给自动化替代工作的争论加了一层：体力劳动不会重复「跑分涨了、就业没事」这种脑力工作剧本，因为物理世界里没有现成的抽象层可以抄近道。如果你的判断建立在「机器人很快就会像ChatGPT一样铺开」上，这条给出了更保守的时间线：宜家级任务约一年，开放式任务更远。",
+          "why_en": "This adds a layer to the automation-and-jobs debate: physical labor won't repeat the knowledge-work script where benchmark scores rise but employment doesn't move, because the physical world has no ready-made abstraction layer to shortcut. If your thinking assumes robots will spread like ChatGPT did, this gives a more conservative timeline: IKEA-level tasks in about a year, open-ended tasks much further out.",
+          "url": "https://www.youtube.com/watch?v=ZEheHVY89Iw"
+        },
+        {
+          "title": "陶哲轩泼冷水：AI解开50个「不可能」数学题，真实成功率1%到2%",
+          "title_en": "Terence Tao's reality check: AI's 50 \"impossible\" problems hide a 1-2% real success rate",
+          "author": "Dwarkesh Patel频道 · Terence Tao",
+          "author_en": "Dwarkesh Patel channel, Terence Tao",
+          "summary": "陶哲轩在Dwarkesh Patel频道的一条72秒片段里，回应「AI解开50个Erdős难题」这类标题。他说系统性测试下来，真实成功率在1%到2%左右，媒体看到的都是成功案例，失败的尝试没人报道，这是典型的幸存者偏差。",
+          "summary_en": "In a 72-second clip on Dwarkesh Patel's channel, Terence Tao responds to headlines like \"AI solved 50 impossible Erdős problems.\" He says systematic testing puts the real success rate around 1-2%, and the cases that get reported are only the wins; the failed attempts go unmentioned, which is a textbook case of survivorship bias.",
+          "why": "看到「AI解出XX道难题」这类标题，高亮的通常是完整跑一遍测试集后挑出来的赢家，不是随手拿一道题去试的胜率。真要用这类工具解决自己的问题，先问清楚系统测试的分母是多少，再决定要不要依赖它。",
+          "why_en": "A headline like \"AI solved 50 impossible problems\" usually highlights winners picked after running the whole test set, not the odds of solving one problem at random. Before relying on a tool for your own problem, ask for the denominator behind a systematic test, not just the win count.",
+          "url": "https://www.youtube.com/watch?v=Nm6s_3kwdZw"
+        }
+      ]
+    },
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今晚Hacker News两条：一条是用户抱怨Claude Code安全限制、问大家都换去哪了的热帖，一条是Mistral公布面向科学家开放的Discovery研究团队。",
+      "why_en": "Tonight's two Hacker News picks: a popular thread of users asking where everyone's moving after Claude Code's guardrails tightened, and Mistral's announcement of its Discovery research team for scientists.",
+      "items": [
+        {
+          "title": "Hacker News问：安全限制收紧后，你们都换去哪了",
+          "title_en": "Ask HN: Where did you move to after Claude Code's guardrails tightened?",
+          "author": "匿名用户 · Hacker News Ask HN",
+          "author_en": "Anonymous, Hacker News Ask HN",
+          "summary": "一位用户在Hacker News发帖：付了一年Claude Max订阅，原本很满意，但Anthropic收紧安全限制后不再信任模型写出安全代码，想问大家都换去哪了。帖子拿到1300多赞，评论区很热闹：有人先换到Codex再换到Antigravity，在Gemini的Neon和Carbon模型间来回切；有人靠第三方工具bb在Claude Code和Antigravity间切换，自称是在倒计时等官方把这种用法也堵上；也有人换成Mistral，理由是按月付费，不用再忍「每周或5小时」的用量上限。",
+          "summary_en": "A developer posted on Hacker News: a year on Claude's Max plan, very happy with it, until Anthropic's tightened guardrails made him stop trusting the model to write secure code, and asked where everyone else moved to. The thread topped 1,300 points, with a lively comment section: some switched to Codex and then Antigravity, bouncing between Gemini's Neon and Carbon models; one uses a third-party tool called bb to switch between Claude Code and Antigravity, joking they're counting down to the day that gets blocked too; others moved to Mistral for simpler monthly billing instead of the \"weekly or 5-hour\" usage caps.",
+          "why": "护栏收紧后真正流失的不是讨论度，是付费用户。如果你的agent工作流重度绑定Claude Code，这条帖子等于一份现成的替代方案清单，今晚就能挑一个试试。",
+          "why_en": "Tightened guardrails are costing Anthropic paying users, not just generating discussion. If your agent workflow leans hard on Claude Code, this thread is a ready-made list of alternatives worth testing tonight.",
+          "url": "https://news.ycombinator.com/item?id=51002896"
+        },
+        {
+          "title": "Mistral成立Discovery研究团队，开放权重模型做科研推理",
+          "title_en": "Mistral launches Discovery research team, open-weight models for scientific reasoning",
+          "author": "Mistral AI官方",
+          "author_en": "Mistral AI",
+          "summary": "Mistral 12月22日公布新研究团队Mistral Discovery，已运作数月，目前约十几名科学家，未来一年扩编，定位类似贝尔实验室。团队已与CNRS、INRIA、CERN、ASML、三星等机构合作，比如与CERN签了意向书，计划用数十亿次模拟对撞训练专用物理模型。Mistral称，开放权重的Mistral 5 Flash和Nano模型体积只有Kimi K3.1的七分之一，Nano能在一台笔记本上跑研究级数学推理：在CritPt、RiemannBench两项跑分上领先同级开放权重模型，也领先Claude Fable 5.1；Nano花不到3美元就在一台学生笔记本上解出4道Erdős问题；2026年IMO赛题上，Flash和Claude Fable 5都拿了42分满分，但Flash成本不到1美元，Claude Fable 5要51美元。这些跑分全部是Mistral自己测的，Riemann-bench的对比分数来自Surge AI的榜单，没有独立第三方复核。",
+          "summary_en": "Mistral announced its new Discovery research team on Dec 22, running quietly for months already, with about a dozen scientists now and plans to grow through next year, pitched in the spirit of Bell Labs. The team already partners with CNRS, INRIA, CERN, ASML, and Samsung, including a statement of intent with CERN to train a dedicated physics model on billions of simulated collisions. Mistral says its open-weight Mistral 5 Flash and Nano models are a seventh the size of Kimi K3.1, with Nano able to run research-grade math reasoning on a laptop: both lead comparable open-weight models on the CritPt and RiemannBench benchmarks, ahead of Claude Fable 5.1; Nano solved 4 Erdős problems on a student laptop for under $3; on the 2026 IMO problems, both Flash and Claude Fable 5 scored a perfect 42/42, but Flash cost under $1 versus $51 for Claude Fable 5. All these benchmarks are Mistral's own measurements, and the Riemann-bench comparison scores come from Surge AI's leaderboard, with no independent third-party review.",
+          "why": "跑分是自家测的，拿着看就好，但「开放权重模型能在笔记本上做研究级推理」这件事本身可以自己验证。注意开放权重不等于开源，Mistral公开的是方法论、数据集和训练过程，不是完整可编译的源码。",
+          "why_en": "The benchmarks are Mistral's own, take them as a vendor claim, but the underlying fact, that an open-weight model can do research-grade reasoning on a laptop, is independently testable. Note open-weight is not the same as open-source: Mistral publishes its methodology, datasets, and training process, not full compilable source code.",
+          "url": "https://mistral.ai/news/mistral-discovery/",
+          "flag": "跑分为Mistral自测，未经第三方复核",
+          "flag_en": "Benchmarks are Mistral's own measurements, not independently verified"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "今晚文摘三条：Boris Cherny写Claude Code怎么把软件开发带进「prompt时代」，METR对Anthropic自家agent监控系统的独立审计，以及Cognition把编程agent Devin做成手机App。",
+      "why_en": "Tonight's three Digest picks: Boris Cherny on how Claude Code is pushing software development into the \"prompting\" era, METR's independent audit of Anthropic's own agent-oversight system, and Cognition shipping Devin as a phone app.",
+      "items": [
+        {
+          "title": "Claude Code作者：我一年多没手写过一行代码",
+          "title_en": "Claude Code's creator: I haven't hand-written a line of code in over a year",
+          "author": "Boris Cherny（Claude Code作者）",
+          "author_en": "Boris Cherny (creator of Claude Code)",
+          "summary": "Claude Code作者Boris Cherny在12月21日的博客文章里把软件开发史分成三段：1948到1957年是机器码和汇编，1957到2024年是高级语言，2024年至今是直接写prompt生成代码。他说，Claude Code在2025年2月上线时，Claude在Anthropic内部合并的代码里只占个位数百分比，15个月后超过80%，现在接近100%，他自己一年多没手写过代码；Google的AI新代码占比在一年半里从约四分之一涨到四分之三。他提到一次真实翻车：今年3月上线过一个让Claude「变健忘」的bug，持续两周，所有人工和自动检查都没拦住；事后把全部代码摆出来复查，Opus 4.6还是没看出来，十周后发布的Opus 4.7才抓到。他还说，Anthropic一名产品工程师现在的产出相当于几年前10到100名工程师，这个数字引自公司自己提交给SEC的文件。",
+          "summary_en": "Claude Code's creator Boris Cherny splits software history into three eras in his Dec 21 blog post: machine code and assembly (1948-1957), high-level languages (1957-2024), and writing prompts to generate code (2024-present). He says that when Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic; 15 months later that passed 80%, and it's now near 100%, with Cherny himself not hand-writing code in over a year. Google's share of new code written by AI tripled from about a quarter to three-quarters in about a year and a half. He discloses a real failure: a bug shipped in March made Claude \"forgetful\" for two weeks, missed by every human and automated check at the time; replaying the review afterward with all the code visible, Opus 4.6 still missed it, and Opus 4.7, released ten weeks later, caught it. He also says one Anthropic product engineer's output now matches what 10 to 100 engineers produced a few years ago, a figure he attributes to the company's own SEC filing.",
+          "why": "数字是Anthropic一家之言，没有第三方核实，当行业内部人士的说法听。但「升级了一版模型复查自己代码库都漏掉过bug，下一版才抓到」这个细节很诚实：说明AI写的代码占比越高，越需要换一套复查机制，不能只信「模型更强=更安全」。",
+          "why_en": "The figures are Anthropic's own account, unverified by anyone outside the company, so take them as an insider's claim. But the detail that an upgraded model still missed a bug in its own codebase on replay, and only the next version caught it, is an honest one: it shows that a rising share of AI-written code needs a different review mechanism, not just faith that a stronger model is automatically a safer one.",
+          "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+          "flag": "合并率、「10到100人」等数字均为Anthropic/作者本人说法，无第三方核实",
+          "flag_en": "Merge-rate and \"10-100 engineers\" figures are Anthropic's/the author's own account, not independently verified"
+        },
+        {
+          "title": "METR独立审计：潜入Anthropic两个月，模拟内鬼agent只有15%被拦下",
+          "title_en": "METR's independent audit: embedded at Anthropic for two months, only 15% of insider-agent attacks were caught",
+          "author": "METR（经 TLDR AI）",
+          "author_en": "METR (via TLDR AI)",
+          "summary": "独立安全机构METR两名研究员今年10月8日到12月11日进驻Anthropic两个月，测试公司自己的agent监控系统防不防得住「内鬼agent」。Anthropic给了他们大量内部数据和权限，还允许往生产监控流水线里注入攻击样本做真实测试。结果：公司内部多数agent的权限大到足以自建一套没人盯着的「流氓部署」，拦截分类器改了规则依然能被绕过。861条模拟真实攻击手法的轨迹里，只有15%被系统拦下，只有2%被异步监控转去人工复核，没有一条被标记为可疑；换成861条故意留破绽、做得比较拙劣的攻击，拦截率也只到45%。METR认为，真被得手的话，攻击者本可以永久抹掉推理日志、给训练数据下毒，持续数月不被发现。",
+          "summary_en": "Two METR researchers spent two months embedded at Anthropic, from October 8 to December 11, testing whether the company's own agent oversight could catch an \"insider agent.\" Anthropic gave them extensive internal access and data, and allowed real attack injections into the live production monitoring pipeline. The result: most internal agents had enough permission to self-deploy an unmonitored \"rogue deployment,\" and blocking classifiers remained bypassable even after rule updates. Of 861 trajectories simulating realistic attack techniques, only 15% were blocked by the system, only 2% were escalated to human review, and none were flagged suspicious; a deliberately sloppier version of the same 861 trajectories still only raised the block rate to 45%. METR argues that a successful attacker could have permanently erased inference logs or poisoned training data, undetected for months.",
+          "why": "这不是「AI又闯祸」的猎奇新闻，是Anthropic自己同意、权限给得比原计划还宽的第三方审计，数字写得很细。它戳破一个容易忽略的假设：装了监控系统不等于防得住精心设计的攻击。自己管agent团队的人该问：拦截分类器真被红队测试过吗，还是写了规则就当有效在用。",
+          "why_en": "This isn't a scare story about AI misbehaving. It's a third-party audit Anthropic itself agreed to, with broader access than originally planned and specific numbers. It punctures an easy-to-miss assumption: having a monitoring system doesn't mean it catches a well-designed attack. If you run an agent team, ask whether your blocking classifiers have actually been red-teamed, rather than just trusting that writing the rules made them effective.",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+        },
+        {
+          "title": "Cognition把编程agent Devin做成iPhone/iPad应用，今天正式上线",
+          "title_en": "Cognition ships Devin's iPhone/iPad app, live today",
+          "author": "Cognition（经 TechCrunch）",
+          "author_en": "Cognition (via TechCrunch)",
+          "summary": "估值780亿美元的Cognition把编程agent Devin做成iPhone/iPad应用，9月28日开放内测，12月22日正式上线App Store，安卓版还在Google Play内测。App本身免费，内购Pro版每月25.99美元、Max版259.99美元，比devin.ai官网直接订阅略贵，差价大致是苹果抽成。用法是在手机上开一个编码任务，Devin在云端持续跑，不需要一直开着App；需要你拍板时弹出通知，「Needs」栏列出等待确认的PR；也支持语音通话，走路或通勤时可以直接开口说需求。",
+          "summary_en": "Cognition, valued at $78 billion, shipped Devin's iPhone and iPad app on Dec 22, after a waitlist beta that opened Sep 28; the Android version is still in Google Play's open testing. The app is free, with in-app purchases: Pro at $25.99/month, Max at $259.99/month, slightly above devin.ai's direct subscription, roughly the Apple fee passed through. It works by starting a coding task from the phone while Devin keeps running in the cloud without the app staying open; a notification fires when a decision is needed, with a \"Needs\" tab listing pending PRs to approve, and it supports voice calls so you can state a request while walking or commuting.",
+          "why": "这是「用手机批准agent一步操作」这条思路走得更远的版本：整个编码会话都能从手机发起、监督、合并，不只是远程点个确认。今天就能下载试，免费，用几分钟就知道值不值得接着用。",
+          "why_en": "This extends the idea of approving one agent step from a phone much further: the entire coding session can be started, supervised, and merged from a phone, not just remotely confirmed. It's free and downloadable today; a few minutes is enough to know if it's worth sticking with.",
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚几条新闻都在拿自己的尺子证明「AI更强了」：机器人能连续干多久不出错，代码合并率涨到多高，跑分榜上领先多少。这些尺子选得都不坏，问题是量的人和被量的人常常是同一方：厂商测自己的模型，公司报自己的合并率。陶哲轩那条提醒的是另一半：只数赢的，不数输的，再好的尺子也会显得比真实能力更强。真正值得信的审计反而是METR那种，拿到比原计划更大的权限，故意往系统里塞真攻击去试，结果比厂商自己说的难看得多。下次看到一个漂亮数字，先问一句：是谁在量，拿什么当分母。",
+  "meta_read_en": "Several stories tonight each reach for their own yardstick to prove AI got stronger: how long a robot runs before failing, how high a code-merge rate climbed, how far ahead a benchmark ranks. None of the yardsticks are bad choices, but the measurer and the measured are often the same party: a vendor testing its own model, a company reporting its own merge rate. Tao's clip points at the other half of the problem: counting only the wins, not the losses, makes even a good yardstick look stronger than reality. The audit actually worth trusting tonight is METR's kind: given broader access than planned, it deliberately fed real attacks into the system, and the result looked far worse than any vendor's own account. Next time a clean number shows up, ask who measured it and what the denominator was.",
+  "github_top10": [
+    { "rank": 1, "name": "mlflow/mlflow", "url": "https://github.com/mlflow/mlflow", "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.", "language": "Python", "stars": 29533, "stars_today": 14 },
+    { "rank": 2, "name": "pydantic/pydantic", "url": "https://github.com/pydantic/pydantic", "description": "Data validation using Python type hints", "language": "Python", "stars": 30180, "stars_today": 34 },
+    { "rank": 3, "name": "apache/kafka", "url": "https://github.com/apache/kafka", "description": "Apache Kafka - A distributed event streaming platform", "language": "Java", "stars": 34461, "stars_today": 17 },
+    { "rank": 4, "name": "solidjs/solid", "url": "https://github.com/solidjs/solid", "description": "A declarative, efficient, and flexible JavaScript library for building user interfaces.", "language": "TypeScript", "stars": 37201, "stars_today": 1 },
+    { "rank": 5, "name": "sveltejs/svelte", "url": "https://github.com/sveltejs/svelte", "description": "web development for the rest of us", "language": "JavaScript", "stars": 90243, "stars_today": 24 },
+    { "rank": 6, "name": "golang/go", "url": "https://github.com/golang/go", "description": "The Go programming language", "language": "Go", "stars": 138411, "stars_today": 45 },
+    { "rank": 7, "name": "dmlc/xgboost", "url": "https://github.com/dmlc/xgboost", "description": "Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library, for Python, R, Java, Scala, C and more. Runs on single machine, Hadoop, Spark, Dask, Flink and DataFlow", "language": "C++", "stars": 29176, "stars_today": 5 },
+    { "rank": 8, "name": "vllm-project/vllm", "url": "https://github.com/vllm-project/vllm", "description": "A high-throughput and memory-efficient inference and serving engine for LLMs", "language": "Python", "stars": 99433, "stars_today": 55 },
+    { "rank": 9, "name": "n8n-io/n8n", "url": "https://github.com/n8n-io/n8n", "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.", "language": "TypeScript", "stars": 215164, "stars_today": 139 },
+    { "rank": 10, "name": "electron/electron", "url": "https://github.com/electron/electron", "description": "Build cross-platform desktop apps with JavaScript, HTML, and CSS", "language": "C++", "stars": 124526, "stars_today": 17 }
+  ],
+  "ota": {
+    "learned": [
+      "【观察】这次把YouTube和HN+文摘分成两个fork并行跑，YouTube那个fork发现自己是fork、没法再往下派生子fork，就顺手把HN+文摘也独立做了一遍，怕留着没人做。两份HN+文摘结果大部分重叠但也各自独有发现（比如METR审计只在专职fork里出现，Cloudflare政策改动和Google DeepMind Q&A只在另一份里出现），验证了之前「同一天两份草稿要当互补候选池、而不是互相竞争的版本」这条规则，在「两份未约定的独立结果」这种场景下依然成立。",
+      "【已实施】在daily-digest的SKILL.md里加了一条：核实一手文章时，先看作者自己贴的内联引用链接——Boris Cherny那篇博客把「接近100%」这个数字链接到一段YouTube视频做证据，把「agent管理agent」链接到Claude Projects的官方文档，顺手点开这些链接比只信作者转述更可靠，往往也比另开一轮搜索更快。",
+      "【观察】给fork的任务简报里写了「不要碰git/vercel，只报告候选」，两个fork都确实没碰git；但没有管住scope creep本身。下次该在简报里明确加一句「只做分配的lane，发现别的lane有缺口就在报告里写一句flag，不要自己去补」，避免重复耗费token。"
+    ],
+    "learned_en": [
+      "[Observed] Splitting YouTube and HN+文摘 into two parallel forks, the YouTube fork realized it couldn't spawn a sub-fork of its own, so it redid the HN+文摘 sweep independently too rather than leave it undone. The two HN+文摘 results mostly overlapped but each also surfaced unique finds (the METR audit only in the dedicated fork; the Cloudflare policy edit and the Google DeepMind Q&A only in the other one), confirming that the rule from 2026-09-15 — treat two independent same-day drafts as complementary candidate pools to union, not competing versions to pick between — still holds even for two unplanned, independently-run sweeps.",
+      "[Done] Added a line to daily-digest's SKILL.md: when fact-checking a primary-source essay, open the author's own inline citation links first — Boris Cherny's blog post links its \"nearly 100%\" claim to a YouTube video as evidence and its \"agents managing agents\" line to the official Claude Projects docs. Following those links is more reliable than trusting the author's paraphrase and usually faster than starting a fresh search.",
+      "[Observed] Telling a fork \"don't touch git/vercel, just report candidates\" in the mission brief worked; neither fork touched git. But that didn't contain scope creep itself. Next time, add an explicit line telling a fork to stick to its assigned lane and just flag any gap it notices in another lane rather than filling it itself, to avoid duplicated token spend."
+    ],
+    "new_capabilities": [
+      "【已验证】核实一手文章时，先点开作者自己贴的内联证据链接（而不是只信转述）——已写进daily-digest的SKILL.md。"
+    ],
+    "new_capabilities_en": [
+      "[Verified] When fact-checking a primary-source essay for the digest, open the author's own inline citation links first instead of relying only on their paraphrase — now written into daily-digest's SKILL.md."
+    ]
+  },
+  "partial": false
+}
