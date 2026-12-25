@@ -18,7 +18,7 @@ MIN_TOTAL_ITEMS = 4        # and at least this many items overall
 LOOKBACK_DAYS = 7          # no item URL may repeat within this many prior issues
 # Platform hosts where the domain is the venue, not the author — exempt from the
 # one-item-per-domain cap (the real dedup key there is the channel/account).
-PLATFORM_HOSTS = {"youtube.com", "youtu.be", "x.com", "twitter.com", "xiaohongshu.com", "github.com"}
+PLATFORM_HOSTS = {"youtube.com", "youtu.be", "x.com", "twitter.com", "xiaohongshu.com", "github.com", "news.ycombinator.com"}
 
 def _domain(url):
     host = (urlparse(url or "").hostname or "").lower()

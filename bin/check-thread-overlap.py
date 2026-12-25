@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 # Platform hosts where the domain is the venue, not the author (same list as
 # validate-digest.py's diversity check) — a shared domain here means nothing,
 # so only an exact URL match counts as overlap on these hosts.
-PLATFORM_HOSTS = {"youtube.com", "youtu.be", "x.com", "twitter.com", "xiaohongshu.com", "github.com"}
+PLATFORM_HOSTS = {"youtube.com", "youtu.be", "x.com", "twitter.com", "xiaohongshu.com", "github.com", "news.ycombinator.com"}
 
 def domain(url):
     host = (urlparse(url or "").hostname or "").lower()
