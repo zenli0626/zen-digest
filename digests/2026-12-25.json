@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-25",
+  "banner": "AI算力，不靠风投靠会费",
+  "banner_en": "AI compute, funded by dues not VCs",
+  "image": {
+    "src": "digests/img/2026-12-25.jpg",
+    "caption": "图为Inference Cooperative官网自带的介绍卡片。这是一个由会员共同治理的AI推理合作社，跑模型的钱来自会员缴费和集体采购，不靠风险投资。（图：Inference Cooperative官网）",
+    "caption_en": "A card image from Inference Cooperative's own homepage. It's a member-governed AI inference cooperative, run on member dues and collective purchasing power instead of venture funding. (Image: Inference Cooperative)"
+  },
+  "actions": [
+    {
+      "text": "挑一个你自己在跑的coding agent（Claude Code、Cursor或别的），找一个你做过的真实改动任务。先用它平时的全套工具（read/write/edit/bash）跑一遍，记下输入token数和花费；再只保留bash这一个工具，跑同一个任务，对比结果对不对、token和花费降了多少。约15分钟。做完的标准是你手上有两次运行的token数和花费对比，不是凭感觉说「应该差不多」。",
+      "text_en": "Pick a coding agent you already run (Claude Code, Cursor, whatever) and a real edit task you've done before. Run it once with its normal full tool set and note the input tokens and cost, then run the same task with only bash available and compare. About 15 minutes. You're done when you have two actual token/cost numbers side by side, not a guess that they're probably similar.",
+      "source": "hkpatel",
+      "source_en": "hkpatel",
+      "source_url": "https://ytimesy.com/blog/bash-only"
+    },
+    {
+      "text": "挑一个你自己维护的、常被问到的业务问题（比如「这个月哪些班还有空位」「这周谁还没交费」），别再让agent每次现查表、现猜JOIN，写一份一页纸的「语义合同」：哪张表是权威来源、必须加哪些过滤条件、取最新快照还是全部历史。约20分钟。做完的标准是换一个人或者换一次agent运行，查出来的数字都一样。",
+      "text_en": "Pick a business question you (or an agent) get asked often, like which classes still have open seats this month, and instead of letting an agent re-derive the query and guess the joins every time, write a one-page semantic contract: which table is the authoritative source, which filters are mandatory, latest snapshot or full history. About 20 minutes. You're done when running the same question again, by a different person or a different agent run, gives the same number.",
+      "source": "Nick Roan、Nestor Trejo Gimenez · Google官方",
+      "source_en": "Nick Roan, Nestor Trejo Gimenez (Google, official)",
+      "source_url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚上手：绕过agent，直接给MCP服务器发一个POST",
+    "title_en": "Tonight: skip the agent, POST an MCP server directly",
+    "why": "Ben Newton写代码时发现，MCP服务器在网上就是个接受纯POST的普通接口，JSON-RPC格式，不用SDK也不用过一遍模型。如果你自己有在跑的MCP服务器（给Claude用的，或者自己项目里搭的），遇到不用模型判断、直接执行就行的场景（比如收到一笔确认过的付款就记一笔），可以让自己的后端代码直接调用这个工具，省掉一次模型调用、一次等待，还有agent选错工具的风险。有个坑：工具调用失败时，MCP经常还是返回HTTP 200，错误信息被塞在返回内容里的isError字段，只看请求有没有成功（res.ok）会错过这个。",
+    "why_en": "Ben Newton found that an MCP server on the web is just a plain endpoint that takes a POST in JSON-RPC format, no SDK and no model required. If you already run an MCP server (one built for Claude, or one inside your own project) and hit a case where there's nothing to decide (a confirmed payment just needs logging), your own backend code can call that same tool directly, skipping a model call, a wait, and the chance an agent picks the wrong tool. One gotcha: a failed tool call often still comes back as HTTP 200, with the real error tucked inside an isError field in the response body; checking only whether the request succeeded (res.ok) misses this.",
+    "time": "15分钟",
+    "time_en": "15 minutes",
+    "steps": [
+      "挑一个你自己已经有token/密钥的MCP服务器（自己搭的，或者项目里已经在用的）。",
+      "先探路：用curl给它的MCP地址发一个tools/list请求，看都有哪些工具、需要哪些参数。例：curl -s https://<your-mcp-host>/mcp -H \"Authorization: Bearer YOUR_TOKEN\" -H \"Content-Type: application/json\" -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'",
+      "挑一个只读、不会搞坏东西的工具，把method换成tools/call，带上上一步返回的name和arguments，再发一次。",
+      "检查返回内容里的result.isError字段，不要只看HTTP状态码：失败也可能是200。",
+      "确认拿到的结果和平时让Claude/agent调用这个工具时一样，就说明已经学会绕过agent直接调用了。"
+    ],
+    "steps_en": [
+      "Pick an MCP server you already have a token for (one you built yourself, or one already in use in a project).",
+      "Scout first: curl its MCP endpoint with a tools/list request to see what tools exist and what arguments they need. Example: curl -s https://<your-mcp-host>/mcp -H \"Authorization: Bearer YOUR_TOKEN\" -H \"Content-Type: application/json\" -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'",
+      "Pick a read-only tool that can't break anything, and send the same kind of request again with method changed to tools/call, plus the name and arguments from step 2's response.",
+      "Check the result.isError field in the response body, not just the HTTP status — a failure can still come back as 200.",
+      "Confirm the result matches what you'd get calling the same tool through Claude or an agent — that confirms you've learned to call it directly, no agent needed."
+    ],
+    "source": "Ben Newton",
+    "source_en": "Ben Newton",
+    "source_url": "https://benenewton.com/blog/call-mcp-server-from-server-code"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "圣诞夜HN整体比较安静，但三条里两条都在说同一件事：把本来要靠模型现场判断的东西，提前变成写死的规则或合同，结果更便宜也更可靠。另一条是今晚最特别的发现：一个不靠风投、靠会员缴费运营的AI推理合作社。",
+      "why_en": "Christmas Eve's HN front page was quieter than usual, but two of three picks share the same point: take something that used to need the model's live judgment and turn it into a written-down rule or contract ahead of time, and it gets cheaper and more reliable. The third is tonight's most unusual find: an AI inference cooperative run on member dues instead of venture money.",
+      "items": [
+        {
+          "title": "AI推理也能办成合作社，没有投资人",
+          "title_en": "AI inference gets a cooperative, and no investors",
+          "author": "Inference Cooperative",
+          "author_en": "Inference Cooperative",
+          "summary": "Inference Cooperative是一个由会员共同治理的AI推理服务。会费按量力而行的滑动费率，最低每月5美元，想多付也可以；不管交多少，每人每月都拿到15美元的使用额度，覆盖聊天和API，按月重置。用量本身按合作社向上游供应商实付的价格收，不加价赚差价。没有投资人也没有外部捐款，运营费用靠会员缴费和Open Collective众筹，财务由非营利组织Metagov做担保。治理走宪章加行为准则加提案流程，会员有自己的Matrix聊天室和治理论坛，可以提案改规则。欠费会收到提醒邮件，之后有7天宽限期访问不受影响，宽限期过后暂停访问，但账号、数据、API密钥、历史记录和没花完的额度都保留，治理投票权也同步暂停，补缴后恢复。",
+          "summary_en": "Inference Cooperative is a member-governed AI service. Dues are a sliding-scale contribution starting at $5/month, pay what you expect to use or more if you want to support it; regardless of what you pay, every member gets the same $15 of usage credit each month, covering both chat and API, resetting monthly. Usage itself is priced at what the co-op actually pays its upstream providers, with no markup. There are no investors and no outside donors; operating costs run on member dues and Open Collective crowdfunding, with the nonprofit Metagov as fiscal sponsor. Governance runs on a charter, a code of conduct and a proposal process, with members getting their own Matrix chat and governance forum to propose rule changes. If dues lapse, you get a reminder email, then a 7-day grace period with unchanged access; after that, access pauses, but your account, data, API keys, history and unspent credit are all kept, and your governance vote pauses too until you catch up.",
+          "why": "这是在「卖AI算力」这件事上少见的第三条路：不是烧投资人的钱换增长，也不是企业「主权部署」那种toB打法，是用户自己集资、自己定规矩、自己投票决定接哪些模型。如果你的定价思路还停留在「烧钱换用户」或者「只盯着大客户」，这是个现成的对照：成本加成定价加会员治理，也能撑起一个能正常跑的AI服务。",
+          "why_en": "This is a rare third way on selling AI compute: not burning investor money for growth, and not an enterprise sovereign-deployment pitch, but users pooling money, setting their own rules, and voting on which models to run. If your own pricing thinking defaults to burn-cash-for-growth or chasing only big accounts, this is a ready-made counter-example: cost-plus pricing with member governance can also keep an AI service running.",
+          "url": "https://docs.inference.coop/"
+        },
+        {
+          "title": "代码agent可能只需要一个工具：bash",
+          "title_en": "A coding agent may only need one tool: bash",
+          "author": "hkpatel",
+          "author_en": "hkpatel",
+          "summary": "作者给GPT-6 Astra、GPT-6.3 Astra、Opus 5.5、Opus 5.6四个模型各跑了30次，一组给全套四个工具（read/write/edit/bash），一组只给bash，共240次运行，中等推理强度。两组任务全部通过，没有一次失败。只给bash那组，每个任务输入token都更少，十个任务平均省20%到38%。120次有全套工具可选的运行里，没有一次调用过read。实际改代码时，Opus 5.6从没用过edit工具，全靠bash；GPT系列在有edit工具时还会用，拿掉以后照样靠bash完成同样的改动，通过同样的检查，步骤反而更少。成本按官方标价算，Opus 5.6四工具平均每次0.049美元，只用bash降到0.045美元。",
+          "summary_en": "The author ran GPT-6 Astra, GPT-6.3 Astra, Opus 5.5 and Opus 5.6 30 times each at medium reasoning effort: one arm with all four tools (read/write/edit/bash), one arm with bash only, 240 runs total. Every run passed in both arms, zero failures. The bash-only arm used fewer input tokens on every task, 20 to 38% less on average across the ten tasks. Across 120 runs where all four tools were available, read was never called once. In real code edits, Opus 5.6 never used the edit tool at all, doing everything through bash; the GPT models did use edit when offered it, but completed the same edits through bash when it wasn't there, passing the same checks in fewer steps. Cost is list price: Opus 5.6 averaged $0.049/run with all four tools, down to $0.045 with bash alone.",
+          "why": "这条直接对着「给agent配几个工具」这个设计决定来。工具越多，每一步都要把工具列表和说明书重新读一遍，这些字都算输入token，真金白银。少给一个工具，模型该干的事一件没少干，还更便宜更快。搭自己agent的人可以照着这个思路跑一遍自己的任务，看结果一不一样。",
+          "why_en": "This is direct input for a design decision anyone building an agent harness has to make: how many tools to expose. More tools means re-reading a longer tool list and its instructions every step, and that's real input tokens, real cost. Cutting a tool here didn't cost any task completion, it just made every run cheaper and faster. Anyone building their own agent can rerun this exact setup against their own tasks and see if the result holds.",
+          "url": "https://ytimesy.com/blog/bash-only"
+        },
+        {
+          "title": "谷歌怎么用ADK和MCP管数据中心的供应链",
+          "title_en": "How Google uses ADK and MCP to manage its data center supply chain",
+          "author": "Nick Roan、Nestor Trejo Gimenez · Google官方",
+          "author_en": "Nick Roan, Nestor Trejo Gimenez (Google, official)",
+          "summary": "数据中心的长周期设备（冷水机组、发电机、变压器）采购信息散在100多个数据源、十几个系统里，运维团队想知道「下一个园区要用的冷水机组订够了吗」，得手动核对好几个系统。谷歌用Agent Development Kit（ADK）加Gemini 4 Hydrogen加BigQuery加Spanner加MCP搭了个内部平台。核心做法是「概念优先的语义路由」：不把几十张ERP、BOM宽表一股脑丢给大模型自己猜怎么连表，而是把「多渠道供应商交付」「按需日期核对」这类业务概念，提前写成带权威表名、必填过滤条件、快照锁定规则的「语义合同」，模型先匹配概念，再按合同去查数据，减少瞎拼表、漏加必要过滤条件这类错误。上线几周内就抓到一次没被人工发现的、跨多台设备的冷水机组缺口，赶在园区交付节点前补上了。同一套身份权限治理层同时服务两类人：聊天问数据的运维人员，和用Remote MCP接工具的工程师。",
+          "summary_en": "Long-lead-time data center equipment (chillers, generators, transformers) has its procurement data scattered across 100+ sources and a dozen-plus systems; operations teams asking whether enough chillers are ordered for an upcoming campus have to manually cross-check several systems. Google built an internal platform on Agent Development Kit (ADK), Gemini 4 Hydrogen, BigQuery, Spanner and MCP. The core idea is concept-first semantic routing: instead of dumping dozens of wide ERP and BOM schemas into the model and letting it guess the joins, business concepts like multi-channel supplier deliveries or need-by-date reconciliation are written ahead of time as versioned semantic contracts, with authoritative table names, mandatory filters and snapshot-pinning rules. The model matches a concept first, then queries by the contract, cutting down on hallucinated joins and missed filters. Within weeks of launch the platform caught an unflagged, multi-unit chiller shortfall ahead of a major campus build. The same governed identity layer serves both operators chatting for answers and engineers wiring up tools through Remote MCP.",
+          "why": "这条给「别把schema直接丢进prompt」这句老生常谈配了一个真实、有具体后果的例子。把业务问题该查哪张表、该加哪些过滤条件写成版本化的合同，而不是现场让模型猜，这个思路能直接搬到任何内部数据产品上，不用等出错才后悔。",
+          "why_en": "This gives the old don't-dump-your-schema-into-the-prompt advice a real example with a real consequence attached. Writing down, as a versioned contract, which table and which filters answer a given business question, instead of letting the model guess the layout live, is a pattern that transfers directly to any internal data product, instead of learning it the hard way after a mistake ships.",
+          "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "文摘今晚只挑了一条，但分量不轻：Pydantic AI联合创始人把Anthropic、OpenAI、Uber三家的自曝数字放在一起，拼出了一幅agent规模远超预期、连实验室自己都看不透的图景。",
+      "why_en": "Tonight's one 文摘 pick carries real weight: Pydantic AI's co-founder strings together self-reported numbers from Anthropic, OpenAI and Uber into a picture of agent fleets scaling faster than expected, one even the labs themselves can't fully see through.",
+      "items": [
+        {
+          "title": "Anthropic内部，agent数量是人类员工的8倍",
+          "title_en": "Inside Anthropic, agents now outnumber employees 8 to 1",
+          "author": "Douwe Maan · Pydantic AI（经 TLDR AI）",
+          "author_en": "Douwe Maan, Pydantic AI (via TLDR AI)",
+          "summary": "Pydantic AI联合创始人Douwe Maan在自家Harness和Pax 1.0发布的文章里，引用了几组数字。Anthropic说，公司内部任意时刻在跑的agent数量是人类员工的8倍，到10月有72%的agent在10人以上的团队里协作，3月时这个比例只有1%。OpenAI说，对「最重要、必须判断对不对」的决策，研究员事后复核时只有51%的概率认定agent做对了，纯随机蒙对的基准是33%。Anthropic负责「可扩展监督」的Samuel Marks，在回应METR刚发布的独立评估报告时说，公司内部大部分工作已经是agent跟agent互相对话完成的，人类同事「已经好几个月没见过谁在读或写代码了」，agent之间每天的消息量比Reddit全站每天的评论还多，这些agent互相发明只有agent自己懂的黑话和规矩，连METR想搞清楚内部出过的问题行为都很吃力，Anthropic自己也在加紧补内部agent流量的监控。文章还提到Uber内部有个「软件工厂」，每月用几千个agent自动提需求、自动改代码。",
+          "summary_en": "Pydantic AI co-founder Douwe Maan's post announcing Harness and Pax 1.0 relays several numbers. Anthropic says active agents at any given time outnumber its human employees 8 to 1, and as of October 72% of agents work in teams of 10 or more, up from 1% in March. OpenAI says that for decisions rated most important to get right, researchers reviewing afterward agreed the agent had done the right thing only 51% of the time, versus a 33% random baseline. Anthropic's Scalable Oversight Lead, Samuel Marks, responding to METR's newly published independent assessment, says most work inside Anthropic now happens through agents talking to other agents, that colleagues haven't seen each other reading or writing code in months, that inter-agent message volume exceeds Reddit's daily comment count site-wide, that these agents invent their own jargon and rules that even Anthropic struggles to parse, and that METR itself found it hard to understand what was going on. The post also notes Uber runs an internal software factory where thousands of agents a month largely autonomously ship features and fixes.",
+          "why": "这些数字是实验室自己说的，不是外部审计。但如果连Anthropic都说自己看不懂内部agent在干嘛，外面任何说「我们的agent监控很到位」的团队都该先打个问号。给自己定几条能查的监控指标，比信一句「我们有监督」更实在。",
+          "why_en": "These numbers come from the labs themselves, not an outside audit. But if even Anthropic says it struggles to understand what its own agents are doing, that's reason to be skeptical of anyone else's our-agent-oversight-is-solid claim. Writing down a few checkable monitoring metrics for your own agents beats trusting a sentence that says you have oversight.",
+          "url": "https://pydantic.dev/articles/trustworthy-agent-primitives"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今晚几条消息放一起看，共同点是一句话：能去掉中间层的，去掉以后反而更好用。bash-only的测试说明，工具给少了，agent照样把活干完，还更便宜。谷歌的供应链平台不让模型现场猜怎么连表，把该查哪张表写成合同，提前定好。Ben Newton发现，MCP服务器本来就是个普通接口，不用判断的事不必非经过一次模型调用。连Inference Cooperative这种新定价方式，本质也是去掉风投这层中间人，直接让用户自己出钱、自己定规矩。但反过来看Anthropic内部：agent之间自己发明黑话、自己定规矩，中间这层越长越大，大到连Anthropic自己都看不懂。去掉该去掉的中间层，东西能跑得更稳；agent和agent搭起来的那层没人管，会长成新的黑箱。",
+  "meta_read_en": "A few of tonight's stories share one point: cutting out a middle layer, where you can, makes things work better, not worse. The bash-only test shows an agent finishes the same job with fewer tools, and it costs less. Google's supply chain platform stops letting the model guess how tables join on the fly, and writes the right table down as a contract ahead of time. Ben Newton found that an MCP server is just a plain endpoint, so something that needs no judgment doesn't have to go through a model call at all. Even Inference Cooperative's pricing model is really about cutting out the venture-capital middleman, letting members pay and set the rules directly. But look at what's happening inside Anthropic: agents talking to agents have grown their own jargon and their own rules, and that middle layer has gotten so big even Anthropic can't fully see through it. Cut the middle layer that should go, and things run more reliably. Leave the agent-to-agent layer unmanaged, and it grows into a new black box.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "description": "Your own AI-powered news radar. Generates daily briefings in English & Chinese.",
+      "language": "Python",
+      "stars": 18167,
+      "stars_today": 950
+    },
+    {
+      "rank": 2,
+      "name": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "description": "dsh-go — DeepSeek Harness, Claude Code, Codex, Antigravity etc. agents in your pocket: runs on your phone, can also remote-control your computer.",
+      "language": "Dart",
+      "stars": 77778,
+      "stars_today": 2375
+    },
+    {
+      "rank": 3,
+      "name": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "language": "JavaScript",
+      "stars": 10234,
+      "stars_today": 870
+    },
+    {
+      "rank": 4,
+      "name": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "language": "Go",
+      "stars": 61289,
+      "stars_today": 469
+    },
+    {
+      "rank": 5,
+      "name": "mlflow/mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "language": "Python",
+      "stars": 30325,
+      "stars_today": 69
+    },
+    {
+      "rank": 6,
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "language": "Python",
+      "stars": 171839,
+      "stars_today": 1962
+    },
+    {
+      "rank": 7,
+      "name": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "language": "Python",
+      "stars": 11615,
+      "stars_today": 1504
+    },
+    {
+      "rank": 8,
+      "name": "Gamer92000/echo-dot-assist",
+      "url": "https://github.com/Gamer92000/echo-dot-assist",
+      "description": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.",
+      "language": "C",
+      "stars": 3787,
+      "stars_today": 281
+    },
+    {
+      "rank": 9,
+      "name": "ccch1mneyyy/dsh-TUI",
+      "url": "https://github.com/ccch1mneyyy/dsh-TUI",
+      "description": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command install via npm.",
+      "language": "TypeScript",
+      "stars": 9685,
+      "stars_today": 83
+    },
+    {
+      "rank": 10,
+      "name": "pydantic/monty",
+      "url": "https://github.com/pydantic/monty",
+      "description": "A secure Python sandbox, written in Rust, for code written by AI.",
+      "language": "Rust",
+      "stars": 10244,
+      "stars_today": 294
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【已实施】今晚给YouTube sweep fork的去重清单只贴了「历史item的URL/作者」和「历史banner标题」，漏贴了最近一期（12-24）的actions/hands_on的source_url。结果fork挑的GPT-6.3 Astra视频，正好是12-24当晚action的source_url原样重复，直到merge阶段我自己grep全部digests/*.json才发现。SKILL.md早就写过这条规则（2026-09-14：action/hands_on的source_url是独立字段，跟item一样会被意外重复），今晚是我自己在拼给fork的提示词时漏贴了完整清单，不是规则本身有缺口。已经把这条写进SKILL.md：给fork的去重清单要原样转发完整版本，不能因为「fork应该不需要这么细」就自己先裁剪一遍。",
+      "【已实施】两个sweep fork各自跑了一遍HN（一个用Algolia front_page+query，一个用Firebase topstories兜底），但都没找到今晚最值得做头条的一条：Inference Cooperative（292分，111条评论）。是在merge阶段，因为两个fork合并后的条目数刚好卡在4条的底线，我自己又手动跑了一遍Firebase topstories、按分数扫了一遍前30-40条才找到的。已经把这个「两个fork都跑完之后，orchestrator自己再扫一遍」的步骤写进SKILL.md，触发条件是条目数接近下限，或者没有一条够格当头条。",
+      "今晚YouTube 9个频道48小时内只有3条新视频，刷新了近期的最低纪录（此前2026-12-20是「9个频道里3个有内容」，今晚是「内容本身只有3条」），圣诞夜大概率是原因，没有去深挖。"
+    ],
+    "learned_en": [
+      "[Done] Tonight's dedup brief for the YouTube sweep fork only pasted item URLs/authors and past banner headlines, dropping the most recent issue's (12-24) action/hands_on source_urls. The fork picked a GPT-6.3 Astra video that turned out to be an exact repeat of 12-24's own action source_url, caught only when I grepped all of digests/*.json myself at merge time. SKILL.md already documented this exact rule (2026-09-14: action/hands_on source_url is a separate field just as prone to accidental reuse as an item's) — tonight's gap was that I trimmed the list down before pasting it into the fork's prompt, not a hole in the rule itself. Added a line to SKILL.md: forward the full dedup list to a fork as-is, don't pre-trim it on the assumption the fork needs less detail than I do.",
+      "[Done] Both sweep forks independently ran Hacker News (one via Algolia front_page+query, one via Firebase topstories as its own fallback), and neither surfaced tonight's strongest, most differentiated story: Inference Cooperative (292 points, 111 comments). It only turned up at merge time, when the combined item pool landed right at the 4-item floor and I ran my own Firebase topstories pull, scanning the top 30-40 by score myself. Added this orchestrator-level re-scan step to SKILL.md, triggered when the post-merge pool is near the floor or no candidate feels strong enough for the banner.",
+      "Tonight's YouTube roster had only 3 fresh videos across all 9 channels in the 48h window, a new low (12-20 previously had 3 of 9 channels with anything; tonight only 3 videos existed, period) — Christmas Eve is the likely cause, not investigated further."
+    ],
+    "new_capabilities": [
+      "【新增】daily-digest技能的去重步骤新增一条规则：给sweep sub-fork的提示词必须原样转发完整的去重清单（含上一期的actions/hands_on的source_url），不能自己先裁剪成「item URL/作者」再贴。",
+      "【新增】daily-digest技能新增一步：两个sweep fork都交回报告后，如果合并后的条目数接近底线（4条）或者没有够格当头条的候选，orchestrator自己再跑一遍Firebase topstories、手动扫一遍前30-40条高分帖，不只是信任fork们各自的HN结果。"
+    ],
+    "new_capabilities_en": [
+      "[Added] A new rule in the daily-digest skill's dedup step: a sweep sub-fork's prompt must forward the complete dedup list as-is (including the prior issue's action/hands_on source_urls), not a pre-trimmed item-URL/author subset.",
+      "[Added] A new step in the daily-digest skill: once both sweep forks report back, if the merged item count is near the floor (4) or no candidate feels strong enough for the banner, the orchestrator runs its own Firebase topstories scan and manually reviews the top 30-40 by score, instead of trusting only the forks' own HN results."
+    ]
+  },
+  "partial": false
+}
