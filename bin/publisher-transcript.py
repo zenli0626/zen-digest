@@ -38,11 +38,35 @@ TIMESTAMP_RE = re.compile(r"\b\d{1,2}:\d{2}(:\d{2})?\b")
 MIN_WORDS = 500
 MIN_TIMESTAMPS = 5
 
+# Some pages (confirmed on Latent Space, 2026-12-26) only show short show-notes
+# text themselves; the real full transcript is a VTT file hosted on beehiiv's
+# CDN and linked via a data-episode-transcript attribute, not inline HTML.
+BEEHIIV_VTT_RE = re.compile(
+    r"https://rss\.beehiiv\.com/podcasts/transcriptions/[^\s\"'<>]+\.vtt"
+)
+
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8", errors="replace")
+
+
+def strip_vtt(raw):
+    lines = [
+        l for l in raw.splitlines()
+        if l.strip()
+        and not l.startswith(("WEBVTT", "Kind:", "Language:"))
+        and "-->" not in l
+    ]
+    text = re.sub(r"<[^>]*>", "", "\n".join(lines))
+    seen = set()
+    out = []
+    for l in text.splitlines():
+        if l not in seen:
+            seen.add(l)
+            out.append(l)
+    return "\n".join(out)
 
 
 def strip_tags(raw):
@@ -70,6 +94,20 @@ def main(argv):
     timestamps = len(TIMESTAMP_RE.findall(text))
 
     if words < MIN_WORDS or timestamps < MIN_TIMESTAMPS:
+        vtt_match = BEEHIIV_VTT_RE.search(raw)
+        if vtt_match:
+            try:
+                vtt_raw = fetch(vtt_match.group(0))
+            except Exception as e:
+                print(f"found beehiiv VTT link but fetch failed: {e}", file=sys.stderr)
+                return 1
+            vtt_text = strip_vtt(vtt_raw)
+            vtt_words = len(vtt_text.split())
+            if vtt_words >= MIN_WORDS:
+                with open(out_path, "w", encoding="utf-8") as f:
+                    f.write(vtt_text)
+                print(f"wrote {out_path} from beehiiv VTT: {vtt_words} words")
+                return 0
         print(
             f"not a transcript page: {words} words, {timestamps} timestamp markers "
             f"(need >={MIN_WORDS} words and >={MIN_TIMESTAMPS} timestamps)",
