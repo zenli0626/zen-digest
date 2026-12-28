@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-27",
+  "banner": "前沿能力，约 11 个月后进笔记本",
+  "banner_en": "Frontier capability reaches laptops 11 months later",
+  "image": {
+    "src": "digests/img/2026-12-27.png",
+    "caption": "图为 Epoch AI 12 月 22 日数据洞察的配图。该文比较了能装进 48GB MacBook Pro 的开放权重模型与前沿模型在 Epoch Capabilities Index 上的差距，标题给出的平均追赶时间是 11.2 个月。（图：Epoch AI）",
+    "caption_en": "The chart from Epoch AI's December 22 data insight. The article compares open-weight models that fit on a 48GB MacBook Pro with frontier models on the Epoch Capabilities Index; its headline puts the average catch-up time at 11.2 months. (Image: Epoch AI)"
+  },
+  "actions": [
+    {
+      "text": "打开 Epoch 那篇数据洞察里的分数表，挑一个你熟悉的模型规模，记下最新开放权重模型和前沿模型的 ECI 分差，再决定手头有没有一个任务可以先用本地模型跑原型。花 10 分钟。做完的标准是写下了一个具体任务名和一个准备下载的模型，不是「以后再看看」。",
+      "text_en": "Open the score table in Epoch's data insight, pick a model size you know well, note the ECI gap between the newest open-weight model and the frontier, then decide whether one of your tasks could start as a prototype on a local model. Takes 10 minutes. You're done when you've written down one specific task and one model you plan to download, not 'I'll look into it later'.",
+      "source": "Avery Yen · Epoch AI",
+      "source_en": "Avery Yen, Epoch AI",
+      "source_url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    },
+    {
+      "text": "列出你产品里依赖闭源模型 API 的一两个关键功能，逐个检查它会不会撞上实验室的用途限制（代码安全、密码学、模型训练、代理访问），给每个功能标一条「换供应商或换开放权重模型」的退路。花 15 分钟。做完的标准是至少一个功能写出了可替换路径，而不是只列风险。",
+      "text_en": "List one or two key features in your product that depend on a closed-model API, and check each one against the kinds of use restrictions labs have been adding (code security, cryptography, model training, agent access). Give each feature a fallback: switch providers or switch to an open-weight model. Takes 15 minutes. You're done when at least one feature has a concrete replacement path, not just a list of risks.",
+      "source": "Josh Strange",
+      "source_en": "Josh Strange",
+      "source_url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/"
+    },
+    {
+      "text": "挑一个你每天让编程 agent 跑的仓库，掐表量一次从改完到本地测试或类型检查通过的真实耗时。如果超过 1 分钟，花 20 分钟处理最慢的一步：只跑相关测试、开增量缓存，或把检查并行分片。做完的标准是同一项检查的耗时降下来，并把这个数字写进仓库说明。",
+      "text_en": "Pick a repo you run coding agents against every day and time the real wait from an edit to local tests or type checks passing. If it's over a minute, spend 20 minutes on the slowest step: run only the relevant tests, turn on incremental caching, or split checks in parallel. You're done when that check is measurably faster and the number is written down in the repo.",
+      "source": "Armin Ronacher（经 Simon Willison 推荐）",
+      "source_en": "Armin Ronacher, via Simon Willison",
+      "source_url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚上手：给本地页面套一层 Anubis 工作量证明门",
+    "title_en": "Tonight: put an Anubis proof-of-work gate in front of a local page",
+    "why": "Anubis 是 TecharoHQ 开源的防爬网关，它不让人点图片，而是让浏览器先算一道 SHA-256 工作量证明。Keyspace 那篇介绍文提到，Linux 内核的 git.kernel.org 用它把每天约 610 万次请求挡掉 400 多万次。今晚用官方 Docker 镜像在本地跑一遍，十几分钟能看清这类网关到底让浏览器做了什么，再判断自己的站点要不要装。",
+    "why_en": "Anubis is TecharoHQ's open-source anti-crawler gateway. Instead of making you click pictures, it makes your browser solve a SHA-256 proof-of-work puzzle first. The Keyspace write-up notes that git.kernel.org, the Linux kernel's code host, turns away more than 4 million of roughly 6.1 million daily requests with it. Run the official Docker image locally tonight and you'll see in about fifteen minutes exactly what the gateway makes a browser do, before deciding whether your own site needs one.",
+    "time": "约15分钟",
+    "time_en": "about 15 minutes",
+    "steps": [
+      "开一个终端，准备一个本地静态页并起服务：mkdir -p /tmp/anubis-demo/www && printf '<h1>Anubis demo ok</h1>' > /tmp/anubis-demo/www/index.html && (cd /tmp/anubis-demo/www && python3 -m http.server 3923)",
+      "另开一个终端，用官方镜像启动 Anubis：docker run --rm -p 8080:8080 -e BIND=:8080 -e TARGET=http://host.docker.internal:3923 ghcr.io/techarohq/anubis:latest （Linux 上要在命令里加 --add-host=host.docker.internal:host-gateway）",
+      "浏览器打开 http://localhost:8080 。页面会先停在 Anubis 的确认页几秒，等浏览器算完工作量证明才跳到你的本地页面。",
+      "打开开发者工具的 Network 面板，看以 /.within.website/x/cmd/anubis/ 开头的挑战和通过请求；再停掉容器，用 -e DIFFICULTY=5 重跑一次对比等待时间。官方文档里默认难度是 4。"
+    ],
+    "steps_en": [
+      "In one terminal, create a local static page and serve it: mkdir -p /tmp/anubis-demo/www && printf '<h1>Anubis demo ok</h1>' > /tmp/anubis-demo/www/index.html && (cd /tmp/anubis-demo/www && python3 -m http.server 3923)",
+      "In a second terminal, start Anubis with the official image: docker run --rm -p 8080:8080 -e BIND=:8080 -e TARGET=http://host.docker.internal:3923 ghcr.io/techarohq/anubis:latest (on Linux, add --add-host=host.docker.internal:host-gateway to the command)",
+      "Open http://localhost:8080 in a browser. The page sits on Anubis's verification screen for a few seconds while the browser solves the proof-of-work puzzle, then forwards you to your local page.",
+      "Open DevTools' Network panel and look for the challenge and pass requests under /.within.website/x/cmd/anubis/. Stop the container and rerun with -e DIFFICULTY=5 to compare the wait. The default difficulty is 4 in the official docs."
+    ],
+    "source": "Anubis（TecharoHQ，MIT 开源）· 介绍文见 Keyspace",
+    "source_en": "Anubis (TecharoHQ, MIT-licensed open source), via Keyspace",
+    "source_url": "https://github.com/TecharoHQ/anubis"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "why": "今晚 HN 前几条的主线是能力和准入一起在动：开放权重在追前沿，实验室在收紧用途，AI 债务的保费在涨，日本年度词和密码学护栏各给了另一个切面。五条来自独立的讨论串。",
+      "why_en": "Tonight's top HN threads are about capability and access moving at once: open-weight models catching up, labs tightening permitted uses, insurance on AI debt repricing, plus Japan's word of the year and cryptographic guardrails as separate angles. Five items from independent threads.",
+      "items": [
+        {
+          "title": "能装进笔记本的开放权重模型，平均晚前沿11个月",
+          "title_en": "Laptop-sized open-weight models trail the frontier by 11 months on average",
+          "author": "Avery Yen · Epoch AI",
+          "author_en": "Avery Yen, Epoch AI",
+          "summary": "Epoch AI 12 月 22 日的数据洞察比较了能装进 48GB MacBook Pro 的开放权重模型和前沿模型在 Epoch Capabilities Index（ECI）上的分数。结论是自 2024 年 1 月以来，这类模型追平前沿能力的平均时间是 11.2 个月。文内表格显示，最新纪录是 12 月 18 日发布的 Meta Muse Glimmer 1.5，30.0B 参数，ECI 156.3 分；前沿最高是 12 月 21 日发布的 GPT-Ada，177.4 分。作者说，现在个人可以在本地跑能完成编程任务和复杂推理的 agent，能力相当于一年前只能云端调用的模型；团队也在 48GB MacBook Pro 上用三个最高分模型跑了一次编程 agent 任务来确认可用。HN 上这条拿到 1171 分、465 条评论。评论区有人按表里的端点重算：当前差距是 21.1 分，不是 11.2 个月，按 13.5 分/年的速度要 18¾ 个月才能追上；另一位指出图表显示差距在拉大，除非笔记本内存继续涨。",
+          "summary_en": "Epoch AI's December 22 data insight compares the Epoch Capabilities Index (ECI) scores of open-weight models that fit on a 48GB MacBook Pro with frontier models. It concludes that since January 2024, the most capable of these models took 11.2 months on average to match frontier capability. The table shows the latest record-setter is Meta's Muse Glimmer 1.5, released December 18, 30.0B parameters, ECI 156.3; the frontier high is OpenAI's GPT-Ada, released December 21, at 177.4. The author says motivated users can now run local agents that complete coding tasks and advanced reasoning at a capability level that was cloud-only a year ago, and the team ran a coding-agent task on a 48GB MacBook Pro with the three top-scoring models to confirm they are practical. On HN the thread drew 1,171 points and 465 comments. A commenter recomputed from the table's endpoints: the current gap is 21.1 points rather than 11.2 months, and at 13.5 points per year it would take about 18¾ months to catch up; another noted the chart shows the gap widening unless laptop RAM keeps growing.",
+          "why": "这条的价值不只在「11 个月」这个数，而在于它把「本地能跑」从尝鲜变成了可以规划的选项：30B 级开放权重模型已经能在 48GB 机器上跑编程 agent，做成本或隐私敏感的流程时可以先在本地验证。但 11.2 个月是 2024 年 1 月以来的平均值，表里当前端点差 21.1 分，按近期走势并没有缩得那么快。做产品路线图时要把平均值和当前值分开看。",
+          "why_en": "The value here isn't just the '11 months' number: it turns 'we can run it locally' from a toy into something you can plan around. A 30B-class open-weight model can already run coding agents on a 48GB machine, so cost- or privacy-sensitive workflows can be prototyped offline. But 11.2 months is an average since January 2024, while the table's current endpoint gap is 21.1 points, and the recent trend is not closing that fast. Keep the average and the current value separate when you plan a roadmap.",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+        },
+        {
+          "title": "有人写长文：前沿实验室正在把梯子抽走",
+          "title_en": "A builder's case that the labs are pulling up the ladder",
+          "author": "Josh Strange",
+          "author_en": "Josh Strange",
+          "summary": "Josh Strange 12 月 27 日发布长文《Pulling Up the Ladder, Locking Down the Future》，在 HN 上获得 1102 分、501 条评论。他的论点是：过去用差不多的 CPU 就能做出挑战大公司的东西，LLM 原本也扮演这种均衡器的角色，现在却由 Anthropic 和 OpenAI 决定哪些用途被允许。他举的例子包括：Anthropic 未作解释就阻断对 Amazon 的 agent 访问，阻止模型协助开发新 LLM，以及用“安全保护”挡住用户查找并修复自己代码中的 bug。他认为这些做法打着安全旗号，实际是在保住前沿实验室的竞争位置，并担心下一步会收紧开放权重模型。评论区有人追问：如果不交给公司或政府，安全边界该由谁决定；也有人认为开放权重模型很难被真正封禁。",
+          "summary_en": "Josh Strange published a long essay on December 27, 'Pulling Up the Ladder, Locking Down the Future', which drew 1,102 points and 501 comments on HN. His argument: technology used to be an equalizer because everyone built on roughly the same CPUs, and LLMs felt like the same kind of equalizer, but Anthropic and OpenAI are now deciding which uses are allowed. His examples include Anthropic blocking agent access to Amazon with no explanation, preventing a model from helping create a new LLM, and 'safeguards' that stop users from finding or fixing bugs in their own code. He argues these moves are dressed up as safety but protect the frontier labs' competitive position, and worries the next step is tighter restrictions on open-weight models. Commenters push back with a question: if not companies or governments, who should decide the safety boundary? Others argue open-weight models are very hard to actually ban.",
+          "why": "当作观点看比当作事实看更合适，但它点中了一个具体的产品风险：建立在闭源 API 上的功能，能力边界和可用范围随时可能被上游一纸政策改掉。做 agent 和垂直应用的人，值得现在就盘一遍：哪些功能离开某一家模型就做不了，有没有开放权重或其他供应商的备选。",
+          "why_en": "Read it as an argument rather than a set of facts, but it names a concrete product risk: features built on a closed-model API can have their capability limits and permitted scope changed by an upstream policy overnight. If you build agents or vertical apps, it's worth auditing now which features break without one specific lab's model and whether you have an open-weight or alternative-provider fallback.",
+          "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+          "flag": "作者观点。文中关于 Anthropic、OpenAI 政策动机的判断和具体举例均为作者说法，未全部独立核实。",
+          "flag_en": "Opinion piece: the claims about Anthropic's and OpenAI's motives and the specific examples are the author's assertions and were not all independently verified."
+        },
+        {
+          "title": "DeepMind给Gemini加密码分析护栏，明确禁止削弱常用加密",
+          "title_en": "DeepMind adds cryptanalysis safeguards to Gemini, explicitly banning attacks on common encryption",
+          "author": "Google DeepMind 官方",
+          "author_en": "Google DeepMind (official)",
+          "summary": "Google DeepMind 12 月 27 日发布博客，宣布更新 Gemini 的生成式 AI 禁用政策，明确禁止用模型降低广泛使用的密码学方案的安全性。文中说，近期密码分析进展显示，一些常用加密方案在 AI 或量子计算机攻击者面前没有原先以为的牢固；12 月 2 日 NSA、CISA 和国家网络主管办公室也发出建议，要求加快迁移到后量子加密。DeepMind 表示，已加入另外七家 AI 实验室和互联网公司的联署，并开始在最新 Gemini 模型（目前是 Carbon 和 Neon）上推出护栏，阻止用模型破解常用密码方案、削弱密码学所依赖的困难性假设，或缩小计算复杂度类之间的差距从而影响密码学。官方说，防御性安全工作、教学和数学证明（包括用 AlphaProof Code 形式化验证 Signal 协议）仍然可用，并承认这类护栏可能带来不必要的误拒，会继续调整。HN 上这条 169 分、199 条评论。",
+          "summary_en": "Google DeepMind published a December 27 blog post announcing an update to Gemini's Generative AI Prohibited Use Policy that explicitly bans using the models to reduce the security of widely used cryptography. It says recent progress in cryptanalysis shows some common schemes are not as secure as previously thought against an attacker using AI or a quantum computer, and that a December 2 advisory from the NSA, CISA and the Office of the National Cyber Director urged an accelerated migration to post-quantum encryption. DeepMind says it joined seven other AI labs and internet companies in a pledge supporting the transition, and has begun rolling out safeguards on its latest Gemini models (presently Carbon and Neon) to prevent using them to break common schemes, weaken the hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography. The post says defensive security work, education and mathematical proofs (including formally verifying the Signal protocol with AlphaProof Code) remain available, and acknowledges these guardrails can sometimes cause unnecessary refusals, which it is continuing to refine. On HN the thread drew 169 points and 199 comments.",
+          "why": "这是实验室划能力红线的一个具体样本，和普通开发者也有关系：用 Gemini 做安全审计、密码学代码或相关研究，新护栏可能带来额外拒答；官方说防御性工作、教学和证明不受影响，也承认会出现误拒。给安全类产品选模型时，别把单一供应商的可用性当成常数，提前测一遍自己最常见的请求会不会被拦。",
+          "why_en": "This is a concrete example of a lab drawing a capability line, and it matters to ordinary developers: if you use Gemini for security audits, cryptography code or related research, the new guardrails may add refusals. The post says defensive work, education and proofs are unaffected, while admitting false positives. When picking a model for a security product, don't treat one vendor's availability as a constant; test your most common requests in advance to see whether they get blocked.",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+        },
+        {
+          "title": "日本年度词「ギュられる」：被AI甩到后面",
+          "title_en": "Japan's word of 2026 is 'gyurareru': left behind by AI",
+          "author": "Nippon.com 编辑部",
+          "author_en": "Nippon.com staff",
+          "summary": "日本词典出版社三省堂把“ギュられる”（gyurareru）选为 2026 年度词。这个词把“singularity”（奇点）里的“gyu”和日语被动后缀“-rareru”拼在一起，意思是被不断进步的 AI 比下去、取代或变得过时。三省堂 12 月 1 日公布结果，给出的例句包括“不管怎么学编程掌握一门手艺，最后还是会被 AI ギュられ”。评选会上还讨论到词典编辑自己会不会成为下一个被替代的岗位。另一家词典出版社小学馆选的年度词是“-zukare”（疲劳），可以接在社交媒体、刷屏和 AI 后面。HN 上这条拿到 523 分、258 条评论。评论区对“AI 是否已经在大量替代岗位”有分歧：有人说还没有硬数据，也有人提到自己所在 1500 多人的公司招聘岗位从 50 多个降到 10 个，先缩的是非技术岗和初级岗。",
+          "summary_en": "Japanese dictionary publisher Sanseidō picked 'gyurareru' (ギュられる) as its 2026 word of the year. The term combines 'gyu' from 'singularity' with the Japanese passive suffix '-rareru', meaning to be bested, replaced or rendered obsolete by advancing AI. Sanseidō announced the choice on December 1; its example sentences include one saying that no matter how much programming you learn to build a marketable skill, AI will still make you obsolete. The selection committee also discussed whether lexicographers themselves could be next. Rival publisher Shōgakukan chose '-zukare' ('fatigue') as its word of 2026, which can attach to social media, scrolling and, inevitably, AI. On HN the thread drew 523 points and 258 comments. Commenters disagreed on whether AI is already replacing jobs in meaningful numbers: some said there is no hard evidence, while one described an employer of 1,500-plus people whose open roles fell from more than 50 to 10, with non-technical and junior roles cut first.",
+          "why": "年度词反映的不是统计，是日常语言里的情绪，但评论区那类“入口岗位先缩”的观察值得当真：公司在裁员之前往往先少招人，初级和非技术岗最先受影响。对个人和做职业产品的人来说，看到的是招聘预期在变，不只是岗位数量。",
+          "why_en": "A word of the year reflects mood in everyday language, not statistics, but the comment-section observation about entry-level roles shrinking first is worth taking seriously: companies often stop hiring before they lay people off, and junior and non-technical roles take the first hit. For individuals and anyone building career products, what's shifting is hiring expectations, not just headcount.",
+          "url": "https://www.nippon.com/en/articles/-/58275"
+        },
+        {
+          "title": "FT：AI相关债务的保险成本升到历史高位",
+          "title_en": "FT: Insurance costs on AI-related debt climb to record high",
+          "author": "Financial Times",
+          "author_en": "Financial Times",
+          "summary": "FT 这篇报道称，为 AI 相关债务提供违约保护的信用违约互换（CDS）成本升到历史高位，在 HN 上拿到 188 分、130 条评论。报道在付费墙后，正文细节未能直接读到；HN 评论区有人引用文中一段，说几家巨头的大规模发债影响了集中度和发行方的风险敞口上限，银行、投资者和交易员等各类参与者的结构性对冲需求把定价推得更宽。评论里有人提醒，CDS 价格走高更像是集中度风险和对冲需求，而不一定是马上要违约的恐慌；也有人把它和 2000 年前后的电信、互联网泡沫相比。",
+          "summary_en": "This Financial Times article says the cost of credit default swaps (CDS) insuring AI-related debt has risen to a record level; the HN thread drew 188 points and 130 comments. The article is paywalled and its full text could not be read directly; one HN commenter quotes a paragraph saying massive issuance by a few chunky names has hit concentration and issuer exposure limits, and structural demand for CDS protection from banks, investors and traders has pushed pricing significantly wider. Other commenters caution that the move looks more like concentration risk and hedging demand than outright fear of imminent default, and some compare it to the telecom and dot-com bubbles around 2000.",
+          "why": "保费创纪录不等于马上出事，但它说明 AI 基建的融资已经稠密到让银行开始管理集中度风险。对企业 AI 产品来说，这是需求端的一个提醒：如果客户的 AI 预算依赖持续宽松的资本开支，信用市场先变紧，采购节奏会跟着变。",
+          "why_en": "Record insurance costs don't mean immediate trouble, but they show AI infrastructure financing has become dense enough that banks are managing concentration risk. For people selling enterprise AI products, this is a demand-side warning: if customers' AI budgets depend on continued cheap capex financing, a tighter credit market will change purchasing pace next.",
+          "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+          "flag": "FT 原文在付费墙后，正文细节未直接核对；文中引用段落与讨论来自 HN 评论区。",
+          "flag_en": "The FT article is paywalled and its body text was not directly verified; the quoted paragraph and discussion come from the HN comment thread."
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "why": "今晚文摘只挑到一条新的：Armin Ronacher 的年终复盘，Simon Willison 专门推荐，谈 agent 编程把瓶颈从人挪到了环境和验证速度。",
+      "why_en": "Tonight's one fresh 文摘 pick is Armin Ronacher's end-of-year essay, flagged by Simon Willison, on agentic coding moving the bottleneck from people to environments and verification speed.",
+      "items": [
+        {
+          "title": "Armin Ronacher：人正在离开回环，瓶颈变成验证速度",
+          "title_en": "Armin Ronacher: humans are leaving the loop, and verification speed is the bottleneck",
+          "author": "Armin Ronacher · 经 Simon Willison 推荐",
+          "author_en": "Armin Ronacher, via Simon Willison",
+          "summary": "Armin Ronacher 在 12 月 27 日的年终文章《Endings and Beginnings》中写道，今年 1 月他还以为模型能力已经见顶，如今看法完全变了。他看到写代码的人正越来越多地退出回环：瓶颈不在人，而在系统本身。本地 MacBook 风扇狂转，云端临时机器也要几分钟才能完成验证，而大家要的是毫秒级反馈；于是有人开始做更适合 agent 的语言和迭代更快的编程环境。他举了 Blood 这个 150 万行、两个月写完的编程语言为例，认为不能简单斥之为垃圾。他还判断，代码、文档和编译器输出会越来越只为 agent 服务，专为人类写的编程语言将显得过时。文章也写到社区：一些同行选择不跟，有的项目已经离不开 agent，连开发者自己都不知道不用 agent 怎么改自己的代码库；但他认为与其抵抗，不如参与塑造开源接下来的走向。",
+          "summary_en": "In his December 27 end-of-year essay 'Endings and Beginnings', Armin Ronacher says that in January he thought model capabilities had peaked; he now thinks that was wrong. He observes that people writing code are increasingly leaving the loop: humans are no longer the bottleneck, the systems are. Local MacBooks spin their fans, cloud ephemeral boxes still take minutes to verify, and the target is millisecond feedback, so people are building languages better suited to agents and environments that iterate faster. He cites 'Blood', a 1.5-million-line programming language written in two months, and argues it shouldn't be dismissed as slop. He also predicts code, documentation and compiler output will increasingly serve agents first, and programming languages meant for human consumption will look archaic. The essay also covers community: some peers are choosing not to adopt these tools, some projects now depend on agents so completely that their creators couldn't contribute without one; but he argues that instead of resisting, the better move is to help shape where open source goes next.",
+          "why": "做开发工具或 agent 产品的，这篇文章给了一个具体的优化方向：别只卷模型能力，先量一量验证回环的延迟，也就是从改完代码到确认没坏的那段等待。当验证从几分钟压到秒级，人才会把更多执行交给 agent。另一个信号是「大家都在发，没人觉得新鲜了」：生成代码一便宜，分发和受众重新变成稀缺品。",
+          "why_en": "If you build developer tools or agent products, the essay points to a concrete place to optimize: don't just chase model capability, measure the verification loop's latency, the wait between finishing an edit and knowing it's not broken. When verification drops from minutes to seconds, people hand over more execution to agents. The other signal is that everyone is shipping and nobody is impressed anymore: when generated code gets cheap, distribution and audience become scarce again.",
+          "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/"
+        }
+      ]
+    }
+  ],
+  "meta_read": "今天这几条串起来看，变化不在模型分数，而在「准入」两个字。开放权重把能力往下铺，实验室把用途往回收，信用市场开始给扩张定价，招聘先缩的是入口岗位，工程师那边则把瓶颈从写代码挪到了验证。各方都在重新划一条线：谁能用、用来做什么、谁付得起、多快能确认没坏。对做产品的人来说，护城河越来越不在「能不能做出来」，而在「能不能一直做下去」：许可会不会变、融资周期会不会断、验证速度跟不跟得上。过去一年比的是上手速度，接下来比的是规则和成本变化时切换路径的速度。",
+  "meta_read_en": "Put today's stories together and the shift isn't in model scores, it's in access. Open weights push capability downward, labs pull permitted uses back in, credit markets start pricing the buildout, hiring shrinks at the entry level first, and engineers move their bottleneck from writing code to verification. Every party is redrawing a line: who gets to use the tech, what for, who can afford it, and how fast anyone can confirm nothing broke. For product builders, the moat is less about whether you can build it and more about whether you can keep building it: will permissions change, will the financing cycle turn, will your verification keep up. The past year rewarded how fast you could start; the next one rewards how fast you can switch paths when rules and costs change.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "description": "📡 你自己的 AI 新闻雷达。每日生成中英文简报。| 用 AI 构建你专属的新闻雷达",
+      "language": "Python",
+      "stars": 21260,
+      "stars_today": 1579
+    },
+    {
+      "rank": 2,
+      "name": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "language": "Python",
+      "stars": 9201,
+      "stars_today": 770
+    },
+    {
+      "rank": 3,
+      "name": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "language": "Python",
+      "stars": 126960,
+      "stars_today": 1913
+    },
+    {
+      "rank": 4,
+      "name": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+      "language": "Python",
+      "stars": 8149,
+      "stars_today": 675
+    },
+    {
+      "rank": 5,
+      "name": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "description": "Google's Operations Research tools:",
+      "language": "C++",
+      "stars": 16025,
+      "stars_today": 649
+    },
+    {
+      "rank": 6,
+      "name": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "language": "Python",
+      "stars": 87313,
+      "stars_today": 963
+    },
+    {
+      "rank": 7,
+      "name": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "language": "JavaScript",
+      "stars": 11359,
+      "stars_today": 504
+    },
+    {
+      "rank": 8,
+      "name": "openai/whisper",
+      "url": "https://github.com/openai/whisper",
+      "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "language": "Python",
+      "stars": 116372,
+      "stars_today": 204
+    },
+    {
+      "rank": 9,
+      "name": "yushui2022/Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "description": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
+      "language": "Python",
+      "stars": 1241,
+      "stars_today": 227
+    },
+    {
+      "rank": 10,
+      "name": "HeyPuter/everything",
+      "url": "https://github.com/HeyPuter/everything",
+      "description": "We're rebuilding and open-sourcing the world’s software from scratch.",
+      "language": "JavaScript",
+      "stars": 14742,
+      "stars_today": 1529
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【已验证】Epoch 那篇数据洞察里的 11.2 个月，是 2024 年 1 月以来的平均追赶时间，不是当前差距。直接回文内分数表读端点：开放权重最高是 12 月 18 日的 Muse Glimmer 1.5（30.0B，ECI 156.3），前沿最高是 12 月 21 日的 GPT-Ada（177.4），相差 21.1 分。HN 评论区有人按 13.5 分/年的速度估算，照这个口径要 18¾ 个月。以后遇到「落后 X 个月」这类趋势数字，先回原表算端点差，并写清平均区间。",
+      "【观察】YouTube 九个频道的 RSS 在 48 小时内都有更新，但 yt-dlp 首次尝试就返回「Sign in to confirm you're not a bot」，按云端规则记 0 条，没有换客户端重试，也没有照标题编摘要。今晚由 Hacker News 和文摘两条文本带来撑起 6 条。",
+      "【观察】Import AI 的 Substack feed 继续返回 403；TLDR AI 最新一期是 12 月 25 日（25 日那期已覆盖过）；Latent Space 最新一条是 12 月 26 日的 Goodfire 节目（26 日那期已用 YouTube 条目覆盖）。今晚新的文摘只从 Simon Willison 的链接博客里找到 Armin Ronacher 这篇文章。",
+      "【已实施】在 ota-ledger.md 追加了「proposed (cloud) — adopt on next laptop session」条目：把「趋势数字看端点不看均值」排进 claim-verification 链，等下一次笔记本 session 写进 daily-digest skill。"
+    ],
+    "learned_en": [
+      "[Verified] Epoch's 11.2-month figure is an average catch-up time since January 2024, not the current gap. Reading the endpoints straight from the page's score table: the top open-weight model is Muse Glimmer 1.5 (30.0B, ECI 156.3, December 18) and the frontier high is GPT-Ada (177.4, December 21), a 21.1-point gap. An HN commenter using a 13.5-points/year pace gets about 18¾ months. Next time a trend stat says 'trails by X months', recompute the endpoint gap from the source table and state the period the average covers.",
+      "[观察] YouTube 名单九个频道的 RSS 在 48 小时内都有更新，但 yt-dlp 首次尝试就返回「Sign in to confirm you're not a bot」。按云端规则，YouTube 条目记 0 条，没有换客户端重试，也没有照标题编摘要。今晚的 6 条由 Hacker News 和文摘带起。",
+      "[观察] Import AI 的 Substack feed 继续返回 403；TLDR AI 最新一期是 12 月 25 日（25 日已覆盖）；Latent Space 最新一条是 12 月 26 日的 Goodfire 节目（26 日已作为 YouTube 条目覆盖）。今晚唯一新的文摘条目是 Armin Ronacher 的文章，经 Simon Willison 的链接博客发现。",
+      "[Done] Appended a 'proposed (cloud) — adopt on next laptop session' entry to ota-ledger.md: adding 'read the endpoint, not just the average' to the claim-verification chain, to be written into the daily-digest skill at the next laptop session."
+    ],
+    "new_capabilities": [
+      "【已验证】开放权重与前沿模型的当前分差，现已能从 Epoch Capabilities Index 原表直接算出（今晚：156.3 对 177.4，相差 21.1 分），不再只参照头条里的 11.2 个月均值；引用「落后 X 个月」这类趋势数字前，先核对端点、平均口径，以及趋势线是否正在拉开。"
+    ],
+    "new_capabilities_en": [
+      "[Verified] Can compute the current open-weight versus frontier gap directly from the Epoch Capabilities Index table (tonight: 156.3 vs 177.4, a 21.1-point gap) instead of only quoting the 11.2-month multi-year average; for 'trails by X months' claims, check the endpoints, what period the average covers, and whether the trend line is diverging."
+    ]
+  },
+  "partial": false
+}
