@@ -51,11 +51,23 @@ const PROTECTED_KEYS = new Set([
 ]);
 const PROTECTED_PATH = /\bitems\.\d+\.(title|author)$/; // cited source titles
 
+// field-owning key for a path: the last segment that isn't an array index.
+// For a leaf inside an array of strings (e.g. "ota.learned_en.0") the raw
+// last segment is "0", which defeats every check below ("0" never ends with
+// "_en") — walk back to the nearest non-numeric segment instead.
+function fieldKey(p) {
+  const segs = p.split(".");
+  for (let i = segs.length - 1; i >= 0; i--) {
+    if (!/^\d+$/.test(segs[i])) return segs[i];
+  }
+  return segs.at(-1);
+}
+
 function collectFields(d) {
   const out = {};
   (function walk(o, p) {
     if (typeof o === "string") {
-      const key = p.split(".").at(-1);
+      const key = fieldKey(p);
       if (
         o.trim() &&
         /[一-鿿]/.test(o) &&
