@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-30",
+  "banner": "加州立法：AI客服躲不过真人",
+  "banner_en": "California law: AI service can't dodge a human",
+  "image": {
+    "src": "digests/img/2026-12-30.jpg",
+    "caption": "《华盛顿邮报》用一张上世纪的电话接线员照片给这篇报道配图，呼应加州新规要求大企业为AI客服留一条人工通道。（图：Washington Post）",
+    "caption_en": "The Washington Post illustrated its report with an archival photo of telephone operators, echoing the new law's requirement that big companies keep a human customer-service channel open. (Image: Washington Post)"
+  },
+  "actions": [
+    {
+      "text": "如果你在做或卖面向医疗、保险这类受监管行业的 agent 产品，去翻一下对方的服务合同，看有没有明确禁止用 bot 打电话或自动化某个环节的条款，再决定能不能把「全自动」写进承诺里。",
+      "text_en": "If you're building or selling an agent product for a regulated industry like healthcare or insurance, pull the actual service contract and check for a clause banning bot phone calls or automating a specific step, before promising \"fully automated\" to a client.",
+      "source": "Latent Space播客 · Dhruv Parthasarathy（Commure）访谈",
+      "source_en": "Latent Space Podcast · interview with Dhruv Parthasarathy (Commure)",
+      "source_url": "https://www.youtube.com/watch?v=RlczppXDDs8"
+    },
+    {
+      "text": "如果你的产品调用了别家实验室的大模型 API，去读一下对方服务条款里关于数据复用、蒸馏、衍生训练的条款，搞清楚自己产出的内容算谁的，免得哪天被单方面断供。",
+      "text_en": "If your product calls another lab's model API, read their terms of service on data reuse, distillation, and derivative training, know who the output actually belongs to before you get cut off unilaterally.",
+      "source": "路透社援引《纽约时报》报道",
+      "source_en": "Reuters, citing New York Times reporting",
+      "source_url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/"
+    },
+    {
+      "text": "把自己手头对 2027 年 AI 算力开支、监管节奏的判断，拿 Suleyman 这条帖子里的具体数字（3到4吉瓦训练算力、按风险分级的API实名制）对照一遍，看哪条假设站不住。",
+      "text_en": "Compare your own 2027 assumptions on AI compute spend and regulatory pace against the concrete figures in Suleyman's thread (3-4 GW of training compute, risk-tiered API identity checks), and see which assumptions don't hold up.",
+      "source": "Mustafa Suleyman（微软AI CEO）X 长帖",
+      "source_en": "Mustafa Suleyman (CEO, Microsoft AI), X thread",
+      "source_url": "https://threadreaderapp.com/thread/2137942334503370810.html"
+    }
+  ],
+  "hands_on": {
+    "title": "给代理装一个独立的 Git 签名身份，别用自己的私钥",
+    "title_en": "Give your coding agent its own signed Git identity, don't share your private key",
+    "why": "查了一下这个仓库自己的 git 配置，没设 gpg.ssh.program，也没开 commit.gpgsign，最近的提交都是用 zenli0626 本人身份直接签的，Claude 只是在提交信息里加了 Co-Authored-By 这行。按 CLAUDE.md 的要求，BY 那几个仓库是用 zenli-claude-bot 这个独立身份操作 GitHub，但这篇文章里的做法更严格：代理跑在容器里，私钥留在宿主机的一个签名代理（broker）里，容器自己永远拿不到私钥，broker 还会核对提交人字段，只签 bot 身份，不会签成本人。花十几分钟按自己现在的设置对一遍，能看出哪里比这个方法松。",
+    "why_en": "Checked this repo's own git config: no gpg.ssh.program set, no commit.gpgsign enabled, recent commits are authored directly as zenli0626 with Claude only added via a Co-Authored-By trailer. Per CLAUDE.md, the BY repos already use a separate zenli-claude-bot identity for GitHub, but this post's method is stricter: the agent runs in a container, the private key stays in a host-side signing broker the container never touches, and the broker checks the committer field so it only ever signs as the bot, never as the human. Worth 15 minutes checking your actual setup against this.",
+    "time": "15-20分钟",
+    "time_en": "15-20 min",
+    "steps": [
+      "在任意一个你用 Claude 写代码的仓库里跑 `git config --get gpg.format`、`git config --get gpg.ssh.program`、`git config --get commit.gpgsign`，看看现在到底有没有签名机制。",
+      "跑 `git log --show-signature -5` 看最近几次提交是谁签的名、用的什么身份。",
+      "读一下 alexghr 这篇文章里 broker 的做法：host 端起一个签名代理，容器内的 git 配置指向这个 broker（gpg.ssh.program 指到一个脚本），私钥永远不进容器，broker 根据提交人字段决定签不签。",
+      "对照 BY 系列仓库现在用 zenli-claude-bot 身份的方式，想清楚哪个仓库的签名/权限边界最松，值得搬一套类似 broker。"
+    ],
+    "steps_en": [
+      "In any repo where Claude writes code for you, run `git config --get gpg.format`, `git config --get gpg.ssh.program`, and `git config --get commit.gpgsign` to see whether any signing mechanism is actually set up.",
+      "Run `git log --show-signature -5` to see who actually signed the last few commits and under what identity.",
+      "Read how alexghr's broker works: a host-side signing process the container's git points at via gpg.ssh.program, the private key never enters the container, and the broker decides whether to sign based on the commit's committer field.",
+      "Compare it against how the BY repos currently use the zenli-claude-bot identity, and figure out which repo has the loosest signing/permission boundary and would benefit from a similar broker."
+    ],
+    "source": "alexghr（独立开发者，agent 框架 Pact 作者）博客",
+    "source_en": "alexghr (indie developer, author of the Pact agent framework), blog post",
+    "source_url": "https://www.alexghr.me/blog/coding-agent-identity/"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "items": [
+        {
+          "title": "加州立法：大公司AI客服必须留人工通道",
+          "title_en": "California law forces big AI customer-service bots to keep a human option",
+          "author": "The Washington Post（Hannah Knowles）",
+          "author_en": "The Washington Post (Hannah Knowles)",
+          "url": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/",
+          "summary": "加州新法 AB 1609《人工客服权利法案》将于 2027 年 1 月 1 日生效，要求全国年营收超过 5 亿美元、面向加州消费者提供商品或服务的大公司，在正常营业时间内 15 分钟内接通真人客服，接不通就得在一个工作日内给出预约时间。法律还要求企业别把聊天机器人冒充成真人，一个合理的人会被误导的情况下必须明确告知。法律不禁止用 AI 做第一次接触，只是不让企业全程靠 AI 打发顾客。重复违规罚款 1 万美元。州参议院一份委员会备忘录写得很直白：生成式 AI 聊天机器人越来越常见，大家都讨厌它们。",
+          "summary_en": "California's AB 1609, the Right to Human Customer Service Act, takes effect January 1, 2027. It requires large companies — those with over $500 million in national annual revenue selling goods or services to California consumers — to connect a customer to a live human agent within 15 minutes during business hours, or offer an appointment within one business day if they can't. It also bars misrepresenting a chatbot as human when a reasonable person could be misled. The law doesn't ban AI from first contact, it just stops companies from running the whole interaction through AI alone. Repeat violations draw $10,000 fines. A state Senate committee memo put it bluntly: generative AI chatbots have become increasingly prevalent, and everybody hates them.",
+          "why": "这是一条有明确生效日期和罚款金额的合规硬性规定，不是建议性指南。任何给加州消费者提供 AI 客服或客服 agent 产品的团队，现在就要核对自己的流程能不能在 15 分钟内接上真人，以及聊天机器人有没有可能被误认成真人。",
+          "why_en": "This is a hard compliance deadline with a real fine, not guidance. Anyone selling an AI customer-service product to California consumers needs to check now whether their flow can connect a live human within 15 minutes, and whether their chatbot could be mistaken for one."
+        },
+        {
+          "title": "《纽约时报》：SpaceX用Claude的回答训练Grok，Anthropic断了访问权限",
+          "title_en": "NYT: SpaceX used Claude's answers to train Grok, Anthropic cut off access",
+          "author": "《纽约时报》（经路透社转引）",
+          "author_en": "The New York Times (via Reuters)",
+          "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/",
+          "summary": "《纽约时报》报道，SpaceX 工程师一年多以来一直在用 Claude 帮训练 xAI 的 Grok：对比 Grok 和 Claude 的回答，有时候直接拿 Claude 的回答当训练数据用，参与的人有上百个。Anthropic 的条款明确禁止竞争对手拿 Claude 的输出去训练对手模型，发现后切断了 SpaceX 的访问权限，并停掉了相关训练项目；特斯拉也受牵连，不过几天内就恢复了访问，部分没参与 Grok 训练的 SpaceX 工程师也恢复了，但直接参与训练的人被永久断了。有报道说 Anthropic 现在拿到了审查 SpaceX 怎么用自己模型的权利。谁先切断谁，各家报道的时间线不一致。马斯克在 X 上的说法是：「说清楚，不是他们切断我们，是我先切断他们的。」他对路透社的说法是这是一场关于'被污染数据'的争议，Grok 训练用了大约 130 万亿 token，Anthropic 那点编程样本的数量级小到可以忽略，他还说几天内就恢复了，和 Anthropic 的关系「非常正面」。消息传出当天，SpaceX 股价跌了超过 3%。",
+          "summary_en": "The New York Times reports SpaceX engineers spent over a year using Claude to help train xAI's Grok, comparing Grok's answers against Claude's and, at times, directly using Claude's outputs as Grok training data, with hundreds of people involved. Anthropic's terms bar competitors from using Claude's outputs to train rival models; once discovered, it cut SpaceX's access and shut down the training projects. Tesla was also affected but regained access within days, as did some SpaceX engineers who hadn't worked on Grok training — those who had stayed permanently cut off. One report says Anthropic now has the right to audit how SpaceX uses its models. Reports disagree on who cut off whom first and when. Musk wrote on X: \"To be clear, they did not cut us off, I cut them off.\" He told Reuters it was a dispute over \"tainted data,\" that Grok trains on roughly 130 trillion tokens making any Anthropic-derived examples a rounding error, that access was restored within days, and that the Anthropic relationship remains \"very positive.\" SpaceX shares fell more than 3% the day the story broke.",
+          "why": "数据归属和服务条款的纠纷，现在能实打实地砸到股价上。给任何在产品里调用别家大模型的团队提了个醒：合作关系不代表对方不会因为怀疑数据被挪用而断供，真出事时靠的是条款写得够不够清楚，以及你愿不愿意接受对方有审计权。",
+          "why_en": "A data-ownership and ToS dispute that moved an actual stock price. A reminder for anyone building on top of another lab's model: a working relationship doesn't guarantee continuity once a vendor suspects its data is being reused — what matters then is how clearly the contract is written, and whether you'll accept an audit clause.",
+          "flag": "谁先切断谁，各家报道时间线不一致，马斯克的说法目前只有他本人的单方陈述。",
+          "flag_en": "Reports disagree on who cut access first and when; Musk's account is currently his own unverified statement."
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "items": [
+        {
+          "title": "微软AI一把手公开预测：2027年光训练算力就要烧300到400亿美元",
+          "title_en": "Microsoft AI's chief predicts 2027: $30-40B a year on training compute alone",
+          "author": "Mustafa Suleyman（微软AI CEO）",
+          "author_en": "Mustafa Suleyman (CEO, Microsoft AI)",
+          "url": "https://threadreaderapp.com/thread/2137942334503370810.html",
+          "summary": "微软 AI 负责人 Mustafa Suleyman 发了一条长帖，列了一串对 2027 年的具体预测。他说顶级实验室明年光是训练算力一年就要烧掉 3 到 4 吉瓦、300 到 400 亿美元；月之暗面的 Kimi K3.1 11 月份跑到离前沿模型只差约 60 天的水平，但「很大程度靠的是硬核蒸馏」；前沿模型的 API 接口会按风险分级做实名核验，网络安全相关的模型已经先在微软、OpenAI、谷歌 DeepMind、Anthropic 几家内部白名单里跑；他自己团队做的一个医疗 AI，在一项发表在《科学》杂志的研究里，对照过去急诊病例的诊断准确率跑到 80%，普通全科医生是 47%；特拉华州正在起草一项法律，允许一个 AI agent 自己管理一家公司；中美两国今年 9 月已经就 AI 事故热线达成一致，但目前还没真正用过；他重申了今年 2 月就说过的判断，预计到 2027 年 8 月，「数字知识工作者的大多数任务」能被自动化。",
+          "summary_en": "Microsoft AI chief Mustafa Suleyman posted a long thread of specific predictions for 2027: top labs will spend 3-4 gigawatts and $30-40B a year on training compute alone; Moonshot's Kimi K3.1 got within roughly 60 days of frontier benchmarks in November, but \"relied heavily on hardcore distillation\"; frontier model API access will be gated by risk-based identity verification, with cybersecurity-capable models already whitelisted internally at Microsoft, OpenAI, Google DeepMind, and Anthropic; his own team's medical AI scored 80% diagnostic accuracy against past ER cases in a Science study, versus 47% for generalist physicians; Delaware is drafting a law letting an AI agent legally manage a company; the US and China agreed on an AI-incident hotline in September, untested so far; and he repeats a prediction he first made in February, that by August 2027 \"most tasks of a digital knowledge worker\" will be automatable.",
+          "why": "比起大多数泛泛而谈的「2027展望」，这条给了具体数字，可以直接拿来对照自己对 AI 算力开支和监管节奏的判断。不过这些都是 Suleyman 自己的预测和他自家团队的研究结果，不是独立核实的事实，医疗那组数字尤其要当成自我报告看。",
+          "why_en": "More concrete than most \"2027 outlook\" pieces, with real numbers worth stress-testing your own compute-spend and regulatory-pace assumptions against. But these are Suleyman's own predictions and his team's own study results, not independently verified facts — especially the medical-diagnosis figures, which are self-reported.",
+          "flag": "医疗诊断准确率等数字来自 Suleyman 自己团队的研究，预测部分是他个人判断。",
+          "flag_en": "The medical-diagnosis figures come from Suleyman's own team's study; the predictions are his personal judgment."
+        },
+        {
+          "title": "Meta首席AI官私下说法，和公司对外口径对不上",
+          "title_en": "Meta's chief AI officer's private remarks don't match the company's public line",
+          "author": "TechCrunch（Connie Loizos），援引《纽约时报》获得的录音",
+          "author_en": "TechCrunch (Connie Loizos), citing audio obtained by The New York Times",
+          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+          "summary": "《纽约时报》拿到一段录音，是 Meta 首席 AI 官 Alexandr Wang（29岁）去年夏天在 Greenoaks 办的一场创业者活动上的发言。他私下说 AI 会比人更擅长做生意，Meta 这类科技巨头「可能会把整个经济掏空」，各国政府到时候得想办法重新分配 AI 创造的财富，原话是「这世界到时候可能就长得像挪威那样」。这和扎克伯格公开说的「AI 是让人更强，不是取代人」完全是两个版本。Wang 后来在 X 上就录音里一些用词道了歉，但说《纽约时报》摘录的内容是断章取义；采访他的 Greenoaks 投资人 Neil Mehta 替他说话，说自己当时是故意引他讲得更挑衅一点。",
+          "summary_en": "The New York Times obtained audio of Meta's chief AI officer, 29-year-old Alexandr Wang, speaking at a Greenoaks-hosted founder event last summer. Privately, he said AI will outperform people at running businesses, that companies like Meta \"could hollow out the economy,\" and that governments will need to redistribute AI-created wealth — his words, \"the world might end up looking like Norway or something.\" That directly contradicts Zuckerberg's public line that AI will empower workers, not replace them. Wang later apologized on X for some language in the recording, but said the Times excerpts were taken out of context; his interviewer, Greenoaks' Neil Mehta, backed him, saying he'd deliberately pushed Wang to be provocative.",
+          "why": "公司对外叙事和高管私下的真实判断不一样，这种落差本身就是个有用的信号，尤其是判断一家 AI 公司对自动化和裁员的真实预期时，私下说的往往比发布会上说的更接近实情。",
+          "why_en": "The gap between a company's public narrative and its own leadership's private read is itself a useful signal, especially for sizing up what an AI company actually expects on automation and job losses — what's said privately tends to be closer to the real forecast than what's said at a launch event."
+        }
+      ]
+    },
+    {
+      "platform": "YouTube",
+      "platform_en": "YouTube",
+      "items": [
+        {
+          "title": "医疗账单的下一关：AI agent在跟保险公司的AI agent打架",
+          "title_en": "AI agents now fight insurers' own AI agents over medical claims",
+          "author": "Latent Space播客 访 Commure联合创始人/CTO Dhruv Parthasarathy",
+          "author_en": "Latent Space Podcast, with Commure co-founder/CTO Dhruv Parthasarathy",
+          "url": "https://www.youtube.com/watch?v=RlczppXDDs8",
+          "summary": "医疗 IT 公司 Commure 的联合创始人兼 CTO Dhruv Parthasarathy 在播客里讲了医疗账单这门生意的现状。公司 2023 年 10 月由血检设备公司 Athelas 和 General Catalyst 孵化的 Commure 合并而成。他说公司的 agent 现在代写代发约 70% 的保险理赔申诉，还替医生登录保险商门户查约 90% 的理赔结果，这两个数字是公司自己报的，没有第三方审计。保险公司那边也在用 agent 接电话、审案子，双方变成了 agent 对 agent 的拉锯战。大多数保险合同明文禁止用机器人打电话，一旦被发现可能直接取消合约，所以语音通道目前还得靠人工。他还提到陪诊 AI 记笔记这块，曾经是热门的创业赛道，现在被大平台吃掉了，因为电子病历厂商自己也在把同样的功能加进产品里，单点功能型创业公司很难靠一个功能撑住生意。公司给大型医院系统配的「前线工程师」团队已经做了三年多，专门把客户的定制需求收进产品里，他把这个角色类比成 Palantir 在云计算浪潮里扮演的角色，预测 agent 浪潮也会需要类似的人。General Catalyst 直接买下了俄亥俄州的 Summa Health 医院系统，用真金白银推 AI 落地。",
+          "summary_en": "Commure co-founder/CTO Dhruv Parthasarathy described the state of the medical billing business. The company formed in October 2023 when blood-testing startup Athelas merged with Commure, incubated inside General Catalyst. He says the company's agents now write and send about 70% of insurance appeals, and look up about 90% of claim decisions through payer portals — self-reported numbers with no outside audit. Insurers are deploying their own agents to field calls and review appeals, turning it into an agent-versus-agent standoff. Most payer contracts explicitly ban bots from making phone calls, and getting caught can mean losing the contract, so voice still runs through humans. He also described how ambient AI scribing, once a hot wrapper-startup category, has been swallowed by bigger platforms as EHR vendors build the same feature natively — a single-feature startup loses its moat the moment that happens. Commure's three-plus-year forward-deployed-engineering team folds one-off customer builds back into the core product, a role he compares to Palantir's in the cloud/big-data wave, predicting a similar role will matter in the agent wave. General Catalyst bought a hospital system outright, Summa Health in Ohio, to push AI adoption with real money on the line.",
+          "why": "两个直接能用的信号。第一，企业级 agent 产品迟早要碰到「agent 对 agent」这一关，合同层面的限制说明光有技术能力不够，还得算政策和关系风险。第二，陪诊记笔记这类单点功能型创业公司的教训值得记住，大平台一旦把同样功能内置，护城河就没了。70%、90% 这两个数字是公司自己给的，没有第三方审计，当参考不当定论。",
+          "why_en": "Two usable signals. First, enterprise agent products eventually hit an agent-versus-agent wall, where contract and policy risk matters as much as raw capability. Second, a cautionary lesson for single-feature startups: the moat disappears the moment a bigger platform bakes the same feature in natively. The 70%/90% figures are self-reported with no outside audit, treat as a vendor claim, not a verified measurement.",
+          "flag": "70%、90% 为公司自述数字，未经第三方审计。",
+          "flag_en": "The 70%/90% figures are self-reported by the company, not independently audited."
+        }
+      ]
+    }
+  ],
+  "meta_read": "今天几条新闻放一起，有意思的不是技术进展，是摩擦换了位置。加州新规不管 AI 能不能干好客服，直接要求企业留一条人工通道，监管已经不信任纯 AI 的客户体验。Commure 那条里，agent 已经在跟保险公司的 agent 对打电话权限，卡住它们的不是模型能力，是合同条款。SpaceX 和 Anthropic 的纠纷更直接，两家互为客户和对手，数据算谁的，照样能把合作切断，还实打实砸到了股价。这些摩擦都不在模型层面，在合同、政策、监管这些慢变量里。Meta 的 Alexandr Wang 私下说的话和公司对外口径对不上，这种落差本身也值得当一条数据看，比发布会上的话更接近真实判断。",
+  "meta_read_en": "Put together, today's stories aren't really about technical progress, it's about where the friction has moved. California's new law doesn't argue about whether AI can handle customer service well, it just requires a human channel to stay open, meaning regulators no longer trust an all-AI experience. In Commure's case, agents are already fighting insurers' own agents over call permissions, and what's blocking them isn't model capability, it's contract terms. SpaceX and Anthropic's dispute is even more direct: two companies that are each other's customer and rival, where data ownership alone can cut off a working relationship, and it moved an actual stock price. None of this friction sits at the model layer, it's in contracts, policy, and regulation, the slow-moving stuff. And Alexandr Wang's private remarks not matching Meta's public line is itself worth treating as a data point, closer to the real read than anything said at a launch.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "language": "TypeScript",
+      "stars": 32790,
+      "stars_today": 2574
+    },
+    {
+      "rank": 2,
+      "name": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "language": "Python",
+      "stars": 14859,
+      "stars_today": 2326
+    },
+    {
+      "rank": 3,
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 362476,
+      "stars_today": 1689
+    },
+    {
+      "rank": 4,
+      "name": "OpenBMB/VoxCPM",
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+      "language": "Python",
+      "stars": 46760,
+      "stars_today": 495
+    },
+    {
+      "rank": 5,
+      "name": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "language": "Rust",
+      "stars": 134068,
+      "stars_today": 1065
+    },
+    {
+      "rank": 6,
+      "name": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 32183,
+      "stars_today": 2052
+    },
+    {
+      "rank": 7,
+      "name": "infiniflow/ragflow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.",
+      "language": "Go",
+      "stars": 97241,
+      "stars_today": 635
+    },
+    {
+      "rank": 8,
+      "name": "thisnick/agent-wechat",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "description": "Paused. Updates: thisnick.me/updates",
+      "language": "HTML",
+      "stars": 5783,
+      "stars_today": 1024
+    },
+    {
+      "rank": 9,
+      "name": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "description": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+      "language": "JavaScript",
+      "stars": 69977,
+      "stars_today": 313
+    },
+    {
+      "rank": 10,
+      "name": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "language": "Python",
+      "stars": 89799,
+      "stars_today": 403
+    }
+  ],
+  "ota": {
+    "learned": [
+      "没有 Chrome/claude-in-chrome 时，YouTube + 文摘这两条全 headless 的链路照样凑够多样性门槛，今晚实际跑出 3 个平台对象、5 条正文，不用 X/小红书也不用标 partial。",
+      "核对今晚最敏感的一条（SpaceX 用 Claude 训练 Grok，Anthropic 断了访问）时，没有只信 sweep fork 从 HN 评论区转述的版本，自己单独搜了一轮，找到 NYT/路透社/福布斯/雅虎财经等多家独立报道，补上了 fork 没提到的细节：SpaceX 股价跌超 3%、Anthropic 现在有审计权、参与训练的人被永久断了而非全员恢复。一条涉及 Anthropic 自己的新闻，多核实一轮比单信一个转述源更踏实。",
+      "两个 sweep fork 各自给出了一个「这个故事也适合当 hands_on」的候选（alexghr 的 coding-agent GitHub 身份文章、Simon Willison 用 Skydive 语音控制 Bambu Studio 打印），后者要求 ChatGPT Pro 订阅且不确定 Zen 是否订阅，前者不需要任何新订阅、用现成的 git 命令就能核对，选了更稳妥、不依赖未知前提的那个。"
+    ],
+    "learned_en": [
+      "With no Chrome/claude-in-chrome available, the YouTube + 文摘 two headless lanes alone cleared the diversity gate again tonight — 3 platform objects, 5 items, no X/RedNote and no partial flag needed.",
+      "For tonight's most sensitive item (SpaceX using Claude to train Grok, Anthropic cutting access), instead of trusting the sweep fork's HN-comment-sourced summary alone, ran an independent search and found NYT/Reuters/Forbes/Yahoo Finance corroboration, which added details the fork missed: SpaceX shares fell over 3%, Anthropic now holds audit rights, and only the Grok-training staff stayed permanently cut off rather than everyone. A story touching Anthropic itself got the extra verification pass instead of resting on one secondhand source.",
+      "Two sweep forks each proposed a hands_on candidate (alexghr's coding-agent GitHub identity post; Simon Willison's voice-controlled Bambu Studio print via ChatGPT Skydive). The second needs a ChatGPT Pro subscription Zen may not have; the first needs no new subscription and is checkable with plain git commands. Picked the one that doesn't depend on an unverified prerequisite."
+    ],
+    "new_capabilities": [
+      "核对 hands_on 候选时，直接在当前仓库跑了 git 签名配置检查（gpg.ssh.program / commit.gpgsign / git log --show-signature），把真实结果写进了 why 字段，而不是留一句「你自己去查」。"
+    ],
+    "new_capabilities_en": [
+      "When vetting a hands_on candidate, ran an actual git-signing config check in this repo (gpg.ssh.program / commit.gpgsign / git log --show-signature) and wrote the real result into the why field, instead of leaving \"go check yourself\" as a generic prompt."
+    ]
+  }
+}
