@@ -4,7 +4,7 @@
 # reaches Vercel (which deploys the working dir, so a raw `vercel deploy` would
 # bypass a commit-only gate). Prod is never touched here (Zen ships prod manually).
 # Usage: publish.sh [YYYY-MM-DD]   (defaults to today America/New_York)
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.pyenv/shims"
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.pyenv/shims:$HOME/.local/share/fnm/aliases/default/bin"
 cd "${0:a:h}/.." || exit 1
 day=${1:-$(TZ=America/New_York date +%F)}
 f="digests/$day.json"
