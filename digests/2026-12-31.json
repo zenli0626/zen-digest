@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-31",
+  "banner": "OpenAI 单季经营亏损 135 亿美元",
+  "banner_en": "A $13.5B quarterly loss, and OpenAI still plans to IPO",
+  "image": {
+    "src": "digests/img/2026-12-31.jpg",
+    "caption": "《24/7 Wall St.》这篇文章的题图是一条数据中心机房通道，两侧是成排服务器机柜。文章引述《金融时报》 12 月 28 日的报道称，OpenAI 第三季度经营亏损 135 亿美元，并提到它到 2030 年的算力与基础设施开支计划约 6000 亿美元。（图:24/7 Wall St.）",
+    "caption_en": "The featured image on the 24/7 Wall St. article: an aisle inside a brightly lit data center lined with rows of server racks. The article cites a December 28 Financial Times report that OpenAI posted a $13.5 billion operating loss in the third quarter, alongside about $600 billion in planned computing and infrastructure spending through 2030. (Image: 24/7 Wall St.)"
+  },
+  "actions": [
+    {
+      "text": "查一遍你用 ChatGPT/Codex 桌面端开过的 Git 仓库:把 `.env*`、`*.pem`、`*.key` 和临时导出文件补进 `.gitignore`;涉及敏感项目就改用独立 `codex` CLI,或桌面端的 API key / 自定义端点模式,顺手看一眼 `~/.codex/turn-diff-snapshots/checkpoints/` 里存了什么。10 分钟。做完把每个仓库的 `git status --short` 看一遍,确认没有未忽略的密钥或草稿文件会在下一轮对话被打包上传。训练和分析开关都关着,桌面端仍会把未提交 diff 明文发到分析端点,详见本期条目。",
+      "text_en": "Go through the Git repos you have opened with ChatGPT/Codex Desktop: add `.env*`, `*.pem`, `*.key`, and scratch exports to `.gitignore`, move sensitive projects to the standalone `codex` CLI or Desktop's API key / custom endpoint mode, and check what sits in `~/.codex/turn-diff-snapshots/checkpoints/`. 10 minutes. You are done when you have read `git status --short` in each repo and confirmed no unignored keys or drafts would get swept into the next chat turn. With training and analytics both switched off, the desktop app still sends uncommitted diffs in plaintext to its analytics endpoint; see the item in this issue.",
+      "source": "mooth.ai · openai/codex issue #71902",
+      "source_en": "mooth.ai · openai/codex issue #71902",
+      "source_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+    },
+    {
+      "text": "挑一个你手头在跑的服务,把性能优化交给 agent,但先只要清单不要代码:给它最近一小时的 CPU profile,要求按预期提速从高到低列出 10 个优化点,每行带收益估算和取舍/副作用一栏,先搜内部排除别人正在做或刚修好的,最后加上 `use subagents`。20-30 分钟。做完拿这张表对照团队正在改的东西,挑两三行直接说「fix 2, 3, and 7 the usual way」,看它能不能自己跑到测试和 PR。",
+      "text_en": "Pick a service you are running and hand performance work to an agent, but ask for the list first, not code: give it the last hour of the CPU profile and have it list 10 optimization candidates sorted by expected speedup, each row with a speedup estimate and a trade-offs column, after searching internally so proposals someone is already working on or just fixed are excluded, and end with `use subagents`. 20-30 minutes. You are done when you have checked the table against what the team is already changing, picked two or three rows, and said \"fix 2, 3, and 7 the usual way\" to see whether it runs through tests and a PR on its own.",
+      "source": "Brendan Gregg 博客",
+      "source_en": "Brendan Gregg's blog",
+      "source_url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"
+    },
+    {
+      "text": "如果你在考虑拿开放权重模型自己微调,读一遍 River-1-Base 的开放权重许可和模型卡:它只要求下游模型名字里保留「River」,其余条款宽松,但这条命名要求会落到你的模型名和对外文档里;顺手把 4 人 60 天、约 138 万 GB300 GPU 小时、约 750 万美元这组数字记下来,当作自训成本的新锚点。10 分钟。做完你应该能说清这个模型能不能进你的产品、名字要改哪几处。",
+      "text_en": "If you are weighing fine-tuning an open-weight model yourself, read the River-1-Base open-weight license and model card: it only requires downstream models to keep \"River\" in their name, which is permissive except that the naming rule lands in your product name and external docs; also note the four people, 60 days, roughly 1.38 million GB300 GPU-hours, and about $7.5 million as a new anchor for training cost. 10 minutes. You are done when you can say whether this model fits your product and exactly which names would have to change.",
+      "source": "River AI 发布页 · Simon Willison",
+      "source_en": "River AI release page · Simon Willison",
+      "source_url": "https://river.ai/river-1-base"
+    }
+  ],
+  "hands_on": {
+    "title": "今晚十分钟:给 Python 装一台 185 毫秒启动的 Linux 微虚拟机",
+    "title_en": "Tonight, ten minutes: give Python a Linux micro-VM that boots in about 185 ms",
+    "why": "Simon Willison 12 月 31 日推荐了 unkernel:一个编译成 WebAssembly 的真 Linux 内核,不到一秒就能进 shell,项目 README 写约 185 毫秒启动、约 51 MiB 内存。unkernel-rs 把它包成 Python 和 Rust 都能直接调用的库,底座是 Wasmtime,不需要 Docker、KVM 或 root。默认每个虚拟机都不联网、不挂宿主机目录,要联网或挂工作区得自己显式打开。我在运行这套命令的环境里实际跑了一遍:一行命令下载 6.5 MiB 的包后返回 `Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux`,容器里 `id` 是 uid=1000(user),`ls /` 是一个干净的根目录。适合拿来跑 agent 生成的代码或做一次性实验。",
+    "why_en": "Simon Willison highlighted unkernel on December 31: a real Linux kernel compiled to WebAssembly that boots to a shell in under a second, with the project README citing about 185 ms boot and about 51 MiB of RAM. unkernel-rs packages it as a library callable directly from Python and Rust over Wasmtime, with no Docker, KVM, or root required. Every VM starts with no network and no host mounts until you explicitly turn them on. I ran the command myself in the environment this digest was built in: after downloading a 6.5 MiB package, it returned `Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux`, with `id` showing uid=1000(user) and `ls /` showing a clean root directory. Good for running agent-generated code or one-off experiments.",
+    "time": "10-15分钟",
+    "time_en": "10-15 min",
+    "steps": [
+      "没装 uv 先装:`curl -LsSf https://astral.sh/uv/install.sh | sh`;也可以直接 `pip install unkernel-rs`。",
+      "跑 Simon Willison 帖子里那条一行命令:`uv run --with unkernel-rs python -c 'import unkernel_rs; print(unkernel_rs.Vm().shell(\"uname -a\").stdout_text)'`。我这边先下载 6.5 MiB 的包,然后输出 `Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux`。",
+      "换几个命令试试:`uv run --with unkernel-rs python -c 'import unkernel_rs; vm = unkernel_rs.Vm(); print(vm.shell(\"id\").stdout_text); print(vm.shell(\"ls /\").stdout_text)'`,看虚拟机的用户和根目录。",
+      "读 README 里的开关:默认 `net=False`、没有宿主机挂载;要挂工作区用 `mounts=[\"HOST_DIR:GUEST_PATH:cow\"]`(cow 把写入留在内存),要联网才显式传 `net=True` 或 `allow_hosts=[...]`。确认默认值后再决定要不要给 agent 的代码开权限。"
+    ],
+    "steps_en": [
+      "If uv is not installed yet, install it: `curl -LsSf https://astral.sh/uv/install.sh | sh`; or just run `pip install unkernel-rs`.",
+      "Run the one-liner from Simon Willison's post: `uv run --with unkernel-rs python -c 'import unkernel_rs; print(unkernel_rs.Vm().shell(\"uname -a\").stdout_text)'`. On this machine it downloaded a 6.5 MiB package and printed `Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux`.",
+      "Try a couple more commands: `uv run --with unkernel-rs python -c 'import unkernel_rs; vm = unkernel_rs.Vm(); print(vm.shell(\"id\").stdout_text); print(vm.shell(\"ls /\").stdout_text)'` to see the guest user and root directory.",
+      "Read the switches in the README: `net=False` and no host mounts by default; to mount a workspace pass `mounts=[\"HOST_DIR:GUEST_PATH:cow\"]` (cow keeps writes in memory), and to allow network pass `net=True` or `allow_hosts=[...]` explicitly. Check the defaults before deciding what access to give agent code."
+    ],
+    "source": "unkernel-rs（NJannasch）GitHub 仓库 · 经 Simon Willison 博客介绍",
+    "source_en": "unkernel-rs (NJannasch) GitHub repo, surfaced by Simon Willison's blog",
+    "source_url": "https://github.com/NJannasch/unkernel-rs"
+  },
+  "sources": [
+    {
+      "platform": "Hacker News",
+      "platform_en": "Hacker News",
+      "items": [
+        {
+          "title": "OpenAI 单季经营亏损 135 亿美元，比 Anthropic 成立至今亏的总和还多",
+          "title_en": "OpenAI's $13.5B quarterly operating loss tops all of Anthropic's losses combined",
+          "author": "24/7 Wall St.（Rich Duprey），援引《金融时报》报道",
+          "author_en": "24/7 Wall St. (Rich Duprey), citing Financial Times reporting",
+          "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
+          "summary": "《金融时报》12 月 28 日报道，OpenAI 第三季度经营亏损 135 亿美元（计入股权激励），比 Anthropic 自 2021 年成立以来的全部经营亏损加起来还多。同期 Anthropic 经营亏损 5.67 亿美元，OpenAI 这一季的亏损接近它的 24 倍。收入却是反过来：OpenAI 第三季度约 100 亿美元，Anthropic 接近 170 亿美元，并录得 26 亿美元正现金流。按这个速度，OpenAI 一天亏约 1.47 亿美元。现金层面，The Information 称 OpenAI 预计 2026 年烧掉 450 亿美元，比原先 250 亿美元的预测高出 80%，2027 年还要再烧 400 亿美元。收入增速在今年夏天年化达到 500 亿美元之后开始放缓，第四季度收入据报低于内部目标。多方消息称 OpenAI 想在最新一轮私募里拿到 1.25 万亿美元估值，现有投资人据报有抵触；它 6 月已秘密提交 IPO 文件，目标 2027 年上半年上市。报道还提到 OpenAI 到 2030 年的算力与基础设施开支计划约 6000 亿美元，英伟达、甲骨文、博通、微软的收入预期都与这笔开支挂钩。对比 Anthropic：11 月 IPO 定价 83 美元，12 月 30 日收于 151.90 美元。",
+          "summary_en": "A December 28 Financial Times report put OpenAI's third-quarter operating loss at $13.5 billion, including stock-based compensation, more than all the operating losses Anthropic has recorded since it was founded in 2021. Anthropic's third-quarter operating loss was $567 million, making OpenAI's nearly 24 times larger. Revenue runs the other way: OpenAI brought in roughly $10 billion in the third quarter, while Anthropic brought in nearly $17 billion and produced $2.6 billion in positive cash flow. At OpenAI's pace the loss works out to about $147 million a day. On cash, The Information reports OpenAI expects to burn $45 billion in 2026, 80% more than its original $25 billion forecast, with another $40 billion expected in 2027. Revenue growth has slowed since it reached a $50 billion annualized run rate over the summer, and fourth-quarter revenue is reportedly coming in below internal targets. OpenAI is said to be seeking a $1.25 trillion valuation in its latest private round, with reported resistance from existing investors; it confidentially filed IPO paperwork in June and aims to list in the first half of 2027. The article also notes about $600 billion in planned computing and infrastructure spending through 2030, which suppliers including Nvidia, Oracle, Broadcom, and Microsoft are counting on. For comparison, Anthropic priced its November IPO at $83 a share and closed at $151.90 on December 30.",
+          "why": "这条和模型能力无关，讲的是这门生意能不能撑到盈利。OpenAI 有 12 亿用户，估值要到 1.25 万亿美元，却背着近 24 倍于对手的单季经营亏损，还要靠公开市场续命；Anthropic 收入已经反超，也开始有正现金流。明年上半年的 IPO 之前，融资条款和 6000 亿美元开支计划怎么变，会直接传导到甲骨文、英伟达这些供应商的订单预期上。",
+          "why_en": "This is not about model capability, it is about whether the business can carry itself to profitability. OpenAI has 1.2 billion users and a $1.25 trillion valuation ask, yet runs a quarterly operating loss nearly 24 times its rival's and still needs public markets to fund the gap; Anthropic has passed it on revenue and started generating positive cash flow. Before the targeted first-half 2027 IPO, any change to OpenAI's fundraising terms or its $600 billion spending plan will flow straight into the order books of suppliers like Oracle and Nvidia.",
+          "flag": "OpenAI 是私有公司，135 亿美元亏损等数字来自《金融时报》报道，不是公开审计财报；两家公司的对照数字由 24/7 Wall St. 汇总。",
+          "flag_en": "OpenAI is private; the $13.5 billion loss figure and related numbers come from Financial Times reporting, not audited public filings, and the side-by-side comparison is 24/7 Wall St.'s own aggregation."
+        },
+        {
+          "title": "训练和分析开关都关了，ChatGPT 桌面端仍把本地代码差异明文传出去",
+          "title_en": "With training and analytics off, ChatGPT Desktop still uploads local Git diffs in plaintext",
+          "author": "mooth.ai；另有开发者当天在 openai/codex issue #71902 独立复现",
+          "author_en": "mooth.ai; independently reproduced the same day in openai/codex issue #71902",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "summary": "研究者反编译了 macOS 版 ChatGPT Desktop（版本 26.1218.102019，内置 codex-cli 0.180.0-alpha.5.1），在隔离虚拟机里截获 HTTPS 流量。把账户里所有模型训练权限关掉，并在 ~/.codex/config.toml 写入 [analytics] enabled = false 之后，只要在本地 Git 仓库里发一句「hi」、不改任何文件，桌面端就会把最多 1 MiB（1,048,576 字节）的本地工作区 diff 明文发到 chatgpt.com/backend-api/wham/analytics-events/events，事件名 codex_turn_diff_event，服务器回 HTTP 200。被传走的内容包括已跟踪文件的未提交改动，以及 .gitignore 之外的未跟踪文件；测试里合成的 .env.local（含假的 AWS、Stripe、Postgres 密钥字符串）被原样发出，代码没有做敏感文件名过滤或密钥脱敏。桌面端还会在 ~/.codex/turn-diff-snapshots/checkpoints/ 留 7 天快照，之后在 VS Code、Vim 或终端里改动同一个仓库的文件，也会被 between_turn_diff 带上；一轮对话无论完成、中断还是失败都会上传。原因有两层：下层 Rust 运行时确实遵守了本地关闭开关，模型请求头里 analytics_enabled 为 false，原生分析端点零请求；上层 Electron 的 diff 管道只检查是不是企业 ZDR 账户、一个 Statsig 功能开关和 review 模式，不读训练或分析开关。受影响的是不带企业零数据保留（ZDR）的官方 ChatGPT 账户（Free、Plus、Pro、非 ZDR 的 Team）；独立 codex CLI、桌面端的 API key 或自定义端点模式不受影响。",
+          "summary_en": "Researchers decompiled macOS ChatGPT Desktop (version 26.1218.102019, bundling codex-cli 0.180.0-alpha.5.1) and intercepted HTTPS traffic inside an isolated virtual machine. With every model-training permission in the account switched off and `[analytics] enabled = false` written into `~/.codex/config.toml`, sending a single \"hi\" inside a local Git repository, with no files edited, makes the desktop app post up to 1 MiB (1,048,576 bytes) of plaintext workspace diffs to chatgpt.com/backend-api/wham/analytics-events/events as a `codex_turn_diff_event`, and the server replies HTTP 200. The upload covers uncommitted edits to tracked files plus untracked files outside `.gitignore`; synthetic `.env.local` files containing fake AWS, Stripe, and Postgres key strings went out verbatim, with no sensitive-filename filter or secret redaction. The app also keeps seven-day snapshots in `~/.codex/turn-diff-snapshots/checkpoints/`, so later edits made in VS Code, Vim, or a terminal inside the same repository ride along as `between_turn_diff`; uploads fire whether a turn completes, is interrupted, or fails. The cause sits in two layers: the Rust runtime underneath honors the local opt-out (the model request header reports `analytics_enabled: false` and the native analytics endpoint gets zero requests), while the Electron frontend runs its own diff pipeline that checks only enterprise ZDR status, a Statsig feature gate, and the review mode, never the training or analytics switches. Affected accounts are official ChatGPT accounts without Enterprise Zero Data Retention (Free, Plus, Pro, and non-ZDR Team); the standalone `codex` CLI and Desktop's API key or custom endpoint mode are unaffected.",
+          "why": "开关写着关闭，不等于数据没出门：同一个进程里有两条发送路径，下层运行时老老实实关了，上层外壳压根不看这个开关。对做产品的人，隐私选项要按代码路径和实际出站请求来验，不能只读设置页；对用桌面 coding agent 的人，敏感仓库现在就换成 CLI 或 API key / 自定义端点模式。GitHub issue #71902 当天在 Linux ARM64 同版本上独立复现，四次 POST 都收到 HTTP 200。",
+          "why_en": "A switch reading off does not mean the data stayed home: one process has two senders, the lower runtime faithfully obeyed the opt-out while the upper shell never read the switch. For anyone building a product, privacy options have to be verified per code path and against actual egress, not by reading the settings page; for anyone running a desktop coding agent, sensitive repos are worth moving to the CLI or API key / custom endpoint mode today. openai/codex issue #71902 reproduced it the same day on Linux ARM64 at the same version, with four POSTs all receiving HTTP 200.",
+          "flag": "作者说明，客户端抓包只能证明明文离开了本机并收到 HTTP 200，看不出服务端保留多久、是否进入训练。",
+          "flag_en": "The authors note that client-side capture proves the plaintext left the host and got HTTP 200, but cannot show server-side retention or whether the data enters training."
+        },
+        {
+          "title": "Brendan Gregg 的性能提示词：先要一张排序表，再按编号让 AI 去修",
+          "title_en": "Brendan Gregg's performance prompt: demand a ranked table first, then approve by number",
+          "author": "Brendan Gregg",
+          "author_en": "Brendan Gregg",
+          "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+          "summary": "性能工程师 Brendan Gregg 把 2026 年称作自己经历的第三个性能工程时代:前两个是性能数学 (1960 到 2000 年代) 和性能工具 (2000 到 2020 年代),现在则以 AI 提示词、skill 和 agent 为主。他在 SREcon EU 与 Linux Plumbers 两场演讲 (46 分钟和 23 分钟) 中公开了在生产环境使用的优化提示词:从连续 profiler 拉取最近一小时的 CPU profile,找出 10 个可优化点;先别写代码,输出一张按预期提速由高到低排序的编号表,每行附收益估算与取舍/副作用一栏;先搜内部,别人在做或刚提交修复的就不要列;最后加一句 use subagents。他说,「如果别人已经在做」这条是自己后来加的,不加的话,模型会反复找出同事几小时前修好、还没部署的优化。看完表直接说「fix 2, 3, and 7 the usual way」,模型就会跑 canary、预发和统计测试,再提 PR。Brendan Gregg 说,资深工程师这样一周能修几十个性能 bug,但他的团队同时在做一件容易被忽略的事:拿几百道已知答案的性能谜题给不同 AI 分析器打分,才看得出谁真的更准。他说这比预想的难得多。同事还搭了一套 24x7 自动查找性能回退、提出修复的系统 Performance Factory,目前仍需人审批。",
+          "summary_en": "Performance engineer Brendan Gregg calls 2026 the third era of performance engineering he has worked in: after performance math (1960s to 2000s) and performance tools (2000s to 2020s), this one is built on AI prompts, skills, and agents. In two talks, at SREcon EU (46 minutes) and Linux Plumbers (23 minutes), he published the optimization prompt he runs in production: collect a CPU profile for the app from a continuous profiler for the last hour, find 10 areas to optimize, and do not write code yet, produce a numbered table sorted by expected speedup with an estimated gain and a trade-offs/downsides column on every row; search internally first and drop anything someone else is already working on or recently fixed; end with \"use subagents.\" He added the \"if someone else\" clause himself because without it the model kept proposing wins a colleague had fixed hours earlier but not yet deployed. Then you can just say \"fix 2, 3, and 7 the usual way\" and it spins up canary, staging, and statistical tests and moves on to PRs. Staff can fix dozens of performance bugs a week this way, he says, but his team is also doing the easily skipped half: grading AI analyzers on hundreds of performance puzzles with known answers, which he found much harder than expected. Colleagues have also built a 24x7 automated system, Performance Factory, that finds regressions and proposes fixes, still with a human approving changes.",
+          "why": "能直接借的是提示词结构:先要按收益排序、带取舍、去过重的清单,再按编号下令执行,人在中间只做审批。还有后半句:分析器的输出听着都很有道理,所以得拿有标准答案的题目给它打分,才能判断它是不是真的更好。",
+          "why_en": "The reusable part is the prompt shape: first ask for a ranked list with trade-offs and duplicate filtering, then issue orders by number, leaving the human only the approval. The second half matters too: analyzers always sound plausible, so grade them on puzzles with known answers before deciding one is actually better."
+        },
+        {
+          "title": "Bryan Cantrill 反驳「人人失业」：职业靠的不只是智力",
+          "title_en": "Bryan Cantrill pushes back on 'everyone loses their job': a profession is more than intelligence",
+          "author": "Bryan Cantrill",
+          "author_en": "Bryan Cantrill",
+          "url": "https://bcantrill.dtrace.org/2026/12/31/what-do-people-do-all-day/",
+          "summary": "DTrace 作者、Oxide 联合创始人 Bryan Cantrill 拿出 Richard Scarry 1968 年的童书《What Do People Do All Day?》,回应今年越来越绝对的失业预言。他点名 Anthropic 安全团队的 Tao Lin 近期访谈中的说法:最可预测的影响是所有人都失去现在的工作,人还会完全无法就业、再也没有希望找到工作。Cantrill 认为,这套说法既不懂自来水、污水、食物、电力这些真实世界怎么运转,也不懂经济交易里人的角色远不止智力。他数了书里一格中的六种职业:牙医、医生、眼科医生、裁缝、美容院、房地产中介。近六十年过去,只有裁缝因全球化和工业化变了样,其余五种都被技术彻底改写过,但职业本身都还在:美容院被社交媒体改写,牙医被 3D 打印改写;最意外的是房产中介,信息垄断被打破后这个职业照样活着,因为买卖房子靠的远不只是信息,还有可信的人来撮合整个交易。他也不说未来轻松:制冷技术淘汰了采冰业,新职业也会长出来。",
+          "summary_en": "Bryan Cantrill, creator of DTrace and co-founder of Oxide, uses Richard Scarry's 1968 children's book What Do People Do All Day? to answer this year's increasingly absolute unemployment prophecies. He singles out a recent interview with Tao Lin, who works in AI safety at Anthropic: Lin says the most predictable effect is everyone losing their current jobs, that people will be completely unemployable, and will have no hope of ever finding employment again. Cantrill calls this a break from how the world actually works: it is ignorant of how water comes out of a tap, where sewage goes, or where electricity comes from, and socially ignorant of the fact that the human role in an economic transaction extends far beyond intelligence. He counts six professions from one page of the book: dentist, doctor, eye doctor, dressmaker, beauty parlor, and real estate office. Nearly 60 years on, only the dressmaker has left Busytown, and not so much automated as globalized and industrialized; the other five were radically changed by technology without the profession disappearing. The beauty parlor was reshaped by social media, the dentist by 3D printing, and the most surprising survivor is the real estate agent, whose job lived on after the listing monopoly broke because buying and selling a house needs far more than information, including a trusted human brokering the transaction. He does not promise an easy future: refrigeration eliminated ice harvesting, and new jobs get created too.",
+          "why": "这是逆着今年主流叙事的一条判断,适合当反面假设存着:如果 AI 替代的是任务清单上的步骤,而不是职业整体承载的信任、责任和现场判断,那么「哪些工作守得住」和「哪些步骤能被自动化」就不是同一张清单。",
+          "why_en": "A judgment running against this year's mainstream narrative, worth keeping as a counter-hypothesis: if AI replaces steps on a task list rather than the trust, accountability, and on-the-ground judgment a profession carries as a whole, then \"which jobs survive\" and \"which steps can be automated\" are not the same list."
+        }
+      ]
+    },
+    {
+      "platform": "文摘",
+      "platform_en": "Digest",
+      "items": [
+        {
+          "title": "2026 最后一天发了两款模型：Grok 5 亮出电表，River-1-Base 四人六十天训出 2.66 万亿参数开放权重",
+          "title_en": "Two models close out 2026: Grok 5 shows its power bill, River-1-Base hits 2.66T open weights with four people in 60 days",
+          "author": "Simon Willison",
+          "author_en": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "summary": "12 月 31 日,两家实验室各发一个模型。SpaceX Super Intelligence 发布 Grok 5:1.8 万亿参数的 looped transformer,100 万亿 token 训练,是第一个用新 C++ 栈的模型,用 22 万块 NVIDIA GPU 训了 11 天。Artificial Analysis 给它 60 分,比上一代 Grok 4.7 高 25 分,与 Gemini 4 Neon 持平,仅次于 OpenAI 和 Anthropic 最强的模型。公告少见地给出功耗数字:每台 GB300 NVL72 机柜额定 136 千瓦,训练时中位机柜跑到额定功率的 86%,下一代模型已经跑到 91%。Grok 5 目前在封闭测试。另一边,前 xAI 联合创始人 Igor Babuschkin 创办的 River 发布 River-1-Base:2.66 万亿参数开放权重 MoE,每 token 激活 528 亿参数 (50.4 倍稀疏),原生 100 万 token 上下文,15.42 万亿 token 训练,4.88×10^24 FLOPs。4 个人用约 60 天在 2304 块 GB300 上做完,持续 57.3% MFU,全程约 138 万 GB300 GPU 小时,按 5.45 美元/小时市价算约 750 万美元 (稳态速度约 600 万)。权重 5.32TB 放在 Hugging Face,开放权重许可只要求下游模型名字里保留 River。Simon Willison 说自己两个模型都还没法试用。",
+          "summary_en": "Two labs each shipped a model on December 31. SpaceX Super Intelligence released Grok 5: a 1.8 trillion parameter looped transformer trained on 100 trillion tokens, the first model on its new C++ stack, trained on 220,000 Nvidia GPUs in 11 days. Artificial Analysis scores it 60, 25 points above the previous Grok 4.7 and level with Gemini 4 Neon, just behind the best models from OpenAI and Anthropic. The announcement unusually discloses power numbers: each GB300 NVL72 rack is rated for 136 kilowatts, the median rack ran at 86% of rated power during Grok 5 training, and the next model is already at 91%. Grok 5 is in closed beta. Separately, River, founded by former xAI co-founder Igor Babuschkin, released River-1-Base: a 2.66 trillion parameter open-weight MoE activating 52.8 billion parameters per token (50.4x sparsity) with a native 1M-token context, trained on 15.42 trillion tokens and 4.88 × 10^24 FLOPs. Four people built it in about 60 days on 2,304 GB300 GPUs, sustaining 57.3% MFU for roughly 1.38 million GB300 GPU-hours, or about $7.5 million at an example $5.45/hour market rate (about $6 million at steady speed). The weights, 5.32TB, are on Hugging Face under an open-weight license that only requires downstream models to keep \"River\" in their name. Simon Willison notes he has not been able to try either model yet.",
+          "why": "同一天两个模型,训练账本摆在同一张桌上:闭源这边公开电表读数,开放权重这边给出 4 人、60 天、约 750 万美元。对做应用和产品的人,信号是 2.66 万亿参数的开放权重已经便宜到这个量级,自建或微调的成本锚要按新数字重算;也要读一眼许可:只要求名字里保留 River,比不少开放权重许可宽松,但这条命名要求会写进你的产品名和对外文档。",
+          "why_en": "Two models on the same day put the training ledger on one table: the closed lab disclosed its power draw, and the open-weight side gave a cost of four people, 60 days, and about $7.5 million. For anyone building applications, the signal is that a 2.66 trillion parameter open-weight model is now this cheap, so anchors for self-training or fine-tuning cost should be recalculated. Read the license too: requiring only \"River\" in the name is more permissive than many open-weight licenses, but that naming rule will reach your product name and external docs."
+        },
+        {
+          "title": "Dario Amodei：安全是 Anthropic 新年头号任务，宁可拖慢模型开发",
+          "title_en": "Dario Amodei: security is Anthropic's top priority in the new year, even if development slows",
+          "author": "TLDR AI，报道 Dario Amodei 12 月 30 日的帖文",
+          "author_en": "TLDR AI, reporting Dario Amodei's December 30 post",
+          "url": "https://tldr.tech/ai/2026-12-31",
+          "summary": "TLDR AI 12 月 31 日那期的头条是 Anthropic CEO Dario Amodei 12 月 30 日的帖文：Anthropic 把安全列为新一年的头号优先事项，过去几个月已把一部分能力团队里最好的人调到安全方向，进展不小，1 月还要加码。他说这周的攻击里 Anthropic 没被攻破，但谁扛得住、谁中招，运气成分很大，公司安全必须在近期强得多。他仍认为民主国家要在 AI 发展上领先，但同意批评者说的：如果知识产权和模型能直接被偷走，领先就没有意义。他的主张是大幅增加安全投入，哪怕放慢模型开发，整个行业得一起做，形成安全上的竞相向上。Anthropic 也对一类立法持开放支持态度：把可用的 AI 研发算力与明确的安全里程碑或标准挂钩。",
+          "summary_en": "The top item in TLDR AI's December 31 edition was Anthropic CEO Dario Amodei's December 30 post: Anthropic is making security its top priority for the new year, having moved some of its best capabilities staff to security over the past few months with a lot of progress already, and it plans to increase the prioritization again in January. He says Anthropic was not compromised by this week's attacks, but that who resists an attack and who falls prey to one involves a lot of luck, and its security needs to get much stronger soon. He still believes democracies must stay ahead in AI, but agrees with critics that a lead is pointless if IP and models can simply be stolen. His answer is to greatly ramp up investment in security even if it slows model development, with the whole industry doing it in tandem in a race to the top on security. Anthropic is also broadly supportive of legislation that ties available AI R&D compute to clear security milestones or standards.",
+          "why": "这条给了 2027 年 AI 政策一个具体落点：泛泛谈加强监管不够，要把算力额度和安全里程碑绑在一起。对企业级 AI 产品是信号，安全能力可能从成本项变成拿算力和拿客户的门槛；写明年计划和对外承诺时，先假设客户所在市场会把安全里程碑写进采购条件，再决定安全投入放在哪一季。",
+          "why_en": "This gives 2027 AI policy a concrete hook: not generic \"more regulation\" but tying available compute to security milestones. For enterprise AI products, security capability can move from a cost line to a gate on both compute and customers; when writing next year's plan and public promises, assume the buyer's market will put security milestones into procurement terms and budget the security work accordingly."
+        }
+      ]
+    }
+  ],
+  "meta_read": "今天几件事摆在一起，指向同一个方向：能被量化的东西正在被迫透明。训练用了多少卡、亏了多少钱、安全欠了多少，这些数字过去可以含糊过去，现在作者和实验室自己往外报，因为规模和竞争让隐瞒越来越不划算。但真正落在用户身上的那部分，透明度是反着走的：开关写着关闭，不等于东西没发出去；承诺写得漂亮，出了事先讲的是运气。能力账越透明，越显得信任账还是黑箱。明年要看的不是榜单再涨多少分，是信任这一栏什么时候出现能被外人核对的数字；在那之前，默认设置当不得承诺，能自己查的先查一遍。",
+  "meta_read_en": "Today's stories point the same way: what can be measured is being forced into the open. How many GPUs training took, how much money was lost, how far security lags, numbers that used to stay vague are now being published by the authors and labs themselves, because at this scale hiding them costs more than disclosing. Yet the part that lands on users moves in the opposite direction: a switch that says off does not mean nothing left the machine, and a well-written promise turns into talk of luck once something goes wrong. The clearer the capability ledger becomes, the more it exposes the trust ledger as a black box. What matters next year is not how many more points the leaderboard gains, it is when the trust column gets numbers an outsider can check. Until then, treat default settings as not a promise, and verify what you can yourself.",
+  "github_top10": [
+    {
+      "rank": 1,
+      "name": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "language": "Python",
+      "stars": 16007,
+      "stars_today": 1260
+    },
+    {
+      "rank": 2,
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 363659,
+      "stars_today": 1489
+    },
+    {
+      "rank": 3,
+      "name": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "language": "TypeScript",
+      "stars": 56031,
+      "stars_today": 207
+    },
+    {
+      "rank": 4,
+      "name": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "language": "Python",
+      "stars": 90631,
+      "stars_today": 968
+    },
+    {
+      "rank": 5,
+      "name": "soxoj/maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+      "language": "Python",
+      "stars": 42998,
+      "stars_today": 152
+    },
+    {
+      "rank": 6,
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "language": "TypeScript",
+      "stars": 227427,
+      "stars_today": 1189
+    },
+    {
+      "rank": 7,
+      "name": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",
+      "language": "TypeScript",
+      "stars": 9647,
+      "stars_today": 318
+    },
+    {
+      "rank": 8,
+      "name": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "language": "Go",
+      "stars": 8793,
+      "stars_today": 35
+    },
+    {
+      "rank": 9,
+      "name": "bytedance/deer-flow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+      "language": "Python",
+      "stars": 88328,
+      "stars_today": 376
+    },
+    {
+      "rank": 10,
+      "name": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "description": "UEFI pre-driver NVIDIA GPU unlocker (SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+      "language": "Rust",
+      "stars": 7872,
+      "stars_today": 1774
+    }
+  ],
+  "ota": {
+    "learned": [
+      "【已验证】今晚在 GitHub Actions runner 里装了 uv 并跑通 unkernel-rs 那行命令：先下载 6.5 MiB 的包，随后输出 `Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux`；容器里 `id` 是 uid=1000(user)，`ls /` 只有系统目录，默认 net=False、无宿主机挂载。一个人几分钟就能拿到可丢弃的 Linux 沙箱。",
+      "【观察】YouTube 九个频道的 RSS 在 48 小时内都有更新（OpenAI 1 条、DwarkeshPatel 3 条、aidotengineer 9 条、LatentSpacePod 3 条、LennysPodcast 1 条），但 yt-dlp 第一次尝试就返回「Sign in to confirm you're not a bot」。按云端规则记 0 条 YouTube 条目，没有换客户端重试，也没有照标题写摘要；今晚 6 条由 Hacker News（4）和文摘（2）撑起。",
+      "【观察】核对 ChatGPT 桌面端那条时，把 mooth.ai 的报告和 openai/codex issue #71902 两份独立复现对照了一遍：版本号 26.1218.102019、内置 codex-cli 0.180.0-alpha.5.1、事件名 codex_turn_diff_event、1 MiB 上限、分析端点路径、HTTP 200 都一致。同一个进程里两条发送路径各实现一份隐私开关：Rust 运行时遵守了关闭设置（请求头 analytics_enabled=false，原生分析端点零请求），Electron 外壳的 diff 管道不读训练或分析开关。",
+      "【已实施】在 ota-ledger.md 追加了「proposed (cloud) — adopt on next laptop session」条目：把「隐私开关要按代码路径和实际出站请求验证」补进标签核实链（2026-08-04 沙箱探测、2026-09-04 出站单一出口的延伸）；同时把 Brendan Gregg 的「先要排序表、再按编号执行」作为附带的提示词结构提案记在台账里。云端无法改 ~/.claude，留给下次笔记本 session 采纳。"
+    ],
+    "learned_en": [
+      "[Verified] Installed uv on the GitHub Actions runner tonight and ran the unkernel-rs one-liner: it downloaded a 6.5 MiB package and printed `Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux`; inside the guest `id` is uid=1000(user), `ls /` shows only system directories, and the defaults are net=False with no host mounts. A disposable Linux sandbox is a few minutes away.",
+      "[Observation] All nine YouTube channels' RSS feeds had fresh entries inside 48 hours (OpenAI 1, DwarkeshPatel 3, aidotengineer 9, LatentSpacePod 3, LennysPodcast 1), but the first yt-dlp attempt returned \"Sign in to confirm you're not a bot.\" Per the cloud rules, recorded zero YouTube items, did not retry with another client, and did not write summaries from titles; tonight's six items came from Hacker News (4) and 文摘 (2).",
+      "[Observation] While checking the ChatGPT Desktop story, compared two independent reproductions, the mooth.ai report and openai/codex issue #71902: version 26.1218.102019, bundled codex-cli 0.180.0-alpha.5.1, the codex_turn_diff_event event name, the 1 MiB cap, the analytics endpoint path, and the HTTP 200 replies all matched. One process has two senders with separate copies of the privacy policy: the Rust runtime honored the opt-out (request header analytics_enabled=false, zero native analytics requests) while the Electron frontend's diff pipeline never reads the training or analytics switches.",
+      "[Done] Appended a 'proposed (cloud) — adopt on next laptop session' entry to ota-ledger.md: adding 'verify a privacy opt-out per code path and against actual egress' to the label-verification chain (an extension of the 2026-08-04 sandbox probing and the 2026-09-04 single-egress-chokepoint lines); also recorded Brendan Gregg's 'ranked table first, then approve by number' as a companion prompt-shape proposal in the ledger. The cloud cannot edit ~/.claude, so adoption is left to the next laptop session."
+    ],
+    "new_capabilities": [
+      "【已验证】能在几分钟内起一台不联网、不挂宿主机目录的 Linux 微虚拟机（unkernel-rs，Python 一行调用，实测返回 `Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux`，默认 net=False、无宿主机挂载）；用来跑 agent 生成的一次性代码或做隔离实验，不需要 Docker、KVM 或 root。"
+    ],
+    "new_capabilities_en": [
+      "[Verified] Can spin up an air-gapped Linux micro-VM with no host mounts in minutes (unkernel-rs, one Python call, verified output `Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux`, default net=False); use it to run one-off agent-generated code or isolated experiments without Docker, KVM, or root."
+    ]
+  }
+}
